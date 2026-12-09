@@ -204,6 +204,15 @@ footer{padding-block:28px;color:var(--muted);font-size:.84rem}
 .windhead{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:14px;align-items:start;margin-bottom:10px}
 .windhead svg{width:120px;height:120px}
 .sim-msg.err{border-color:var(--warn);color:var(--warn)}
+
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.quick button{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-family:var(--f-mono);font-size:.85rem;padding:6px 10px}
+.quick button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.shot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.shot{grid-template-columns:1fr}}
+.shot-art svg{width:100%;height:auto;display:block}
+.shot-steps .big-n{font-family:var(--f-display);font-size:1.6rem;color:var(--accent);line-height:1}
+.shot-steps .dir{font-weight:700;color:var(--warn)}
 </style>
 
 <header class="top">
@@ -222,6 +231,7 @@ footer{padding-block:28px;color:var(--muted);font-size:.84rem}
 
 <nav class="sec" aria-label="Bölümler">
   <div class="wrap">
+    <a href="#atis">Atış asistanı</a>
     <a href="#uygula">Görsel rehber</a>
     <a href="#katalog">Dürbün kataloğu</a>
     <a href="#rehber">Yazılı adımlar</a>
@@ -233,6 +243,34 @@ footer{padding-block:28px;color:var(--muted);font-size:.84rem}
     <a href="#guvenlik">Güvenlik</a>
   </div>
 </nav>
+
+<section id="atis">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Sahada · hedef mesafesini seç, adımları uygula</div>
+      <h2>Atış asistanı</h2>
+      <p class="lede">Dürbün <b id="sZeroTxt">50 m</b>'ye sıfırlı. Hedefin mesafesini seç; program hangi kuleyi hangi yöne kaç klik çevireceğini, rüzgar dahil, söyler. Sonra retikülün tam ortasını hedefin ortasına koyup ateş edersin.</p>
+    </div>
+    <div class="panel">
+      <div class="fields">
+        <label for="sDist">Hedef mesafesi (m)<input id="sDist" type="number" value="100" min="5" max="150" step="1"></label>
+        <label for="sSide">Rüzgar nereden esiyor<select id="sSide"><option value="r">Sağdan</option><option value="l">Soldan</option></select></label>
+        <label for="sWind">Yan rüzgar (km/s)<input id="sWind" type="number" value="10" min="0" step="1"></label>
+      </div>
+      <div class="quick" id="sQuick"></div>
+      <p class="small" id="sWindNote" style="margin-top:6px"></p>
+    </div>
+    <div class="shot">
+      <div class="panel shot-steps">
+        <ol class="steps" id="sSteps"></ol>
+      </div>
+      <div class="panel shot-art">
+        <svg id="sDials" viewBox="0 0 320 160" role="img" aria-label="Kulelerin çevrileceği yön ve klik sayısı"></svg>
+        <div id="sAlt" class="small"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="uygula">
   <div class="wrap">
@@ -656,7 +694,7 @@ function opts(){
   const T=+$("bTemp").value||15,alt=+$("bAlt").value||0,e=env(T,alt);
   return{v0:+$("bV").value||1,bc:Math.max(0.005,+$("bBC").value||0.04),h:(+$("bH").value||5)/100,rho:e.rho,c:e.c,
     gr:PELLETS[+$("bPellet").value].gr,zero:Math.max(5,+$("bZero").value||30),unit:$("bUnit").value,
-    wind:(+$("bWind").value||0)/3.6,max:Math.min(150,Math.max(20,+$("bMax").value||80)),kill:+$("bKill").value||3};
+    wind:(+$("bWind").value||0)/3.6,_s:(()=>{const sw=document.getElementById("sWind");if(sw&&document.activeElement!==sw)sw.value=$("bWind").value;const ss=document.getElementById("sSide");if(ss&&typeof windFromLeft!=="undefined")ss.value=windFromLeft?"l":"r";})(),max:Math.min(150,Math.max(20,+$("bMax").value||80)),kill:+$("bKill").value||3};
 }
 function compute(o){
   const r=solve(o,o.zero,o.max);
@@ -696,6 +734,7 @@ function renderBal(){
   $("bTable").innerHTML=h;
   $("bNote").innerHTML=`Tut: retikülde ${uL} olarak · Klik: ${o.unit==="mrad"?"0,1 MRAD":"1/4 MOA"} · ↑ yukarı çevir · Rüzgar: ${fmt(o.wind*3.6,0)} km/s tam yan rüzgarda sürüklenme. ${PELLETS[+$("bPellet").value].src==="tahmin"?'<span class="pill est">BC tahmini</span>':""}`;
   drawChart(o,near);
+  renderShot();
   if(selD===null||selD>o.max)selD=Math.min(100,o.max);
   drawReticle(o);
 }
@@ -1188,6 +1227,46 @@ $("wRefresh").addEventListener("click",()=>{if(windSrc)fetchWind(windSrc.lat,win
 ["wShot","wGround"].forEach(id=>{const v=store.get(id);if(v==null)return;if(id==="wShot"&&![...$("wShot").options].some(o=>o.value===v)){const o=document.createElement("option");o.dataset.c="1";o.value=v;o.textContent=`Pusula: ${v}°`;$("wShot").appendChild(o);}$(id).value=v;});
 {const c=store.get("windCity");if(c)$("wCity").value=c;}
 $("bWind").addEventListener("input",()=>{if(windData){windData=null;clearInterval(windTimer);$("wOut").className="sim-msg";$("wOut").textContent="Rüzgarı elle değiştirdin; otomatik güncelleme durdu. Tekrar başlatmak için düğmelerden birine bas.";drawCompass();}});
+
+/* ---------- Atış asistanı ---------- */
+function renderShot(){
+  if(!$("sDist"))return;
+  const base=opts();const d=Math.max(5,Math.min(150,Math.round(+$("sDist").value||100)));
+  $("sZeroTxt").textContent=base.zero+" m";
+  $("sQuick").innerHTML=[20,30,40,50,60,75,100,125,150].map(x=>`<button type="button" data-d="${x}" class="${x===d?"on":""}">${x} m</button>`).join("");
+  const windKmh=+$("sWind").value||0,fromLeft=$("sSide").value==="l";
+  const o=Object.assign({},base,{max:Math.max(d,base.zero),wind:windKmh/3.6});
+  const r=compute(o).find(x=>x.d===d);if(!r)return;
+  const u=o.unit,uL=u==="mrad"?"MRAD":"MOA",per=u==="mrad"?0.1:0.25;
+  const elev=Math.round(r.clicks);                       // + yukarı
+  const windU=u==="mrad"?r.drift/(d*0.1):r.drift/(d*0.1)*3.43775;
+  const wc=Math.round(Math.abs(windU)/per);             // klik
+  const wDir=fromLeft?"SOLA (L)":"SAĞA (R)";            // saçma rüzgarla sürüklenir, kule rüzgarın geldiği yöne
+  const back=(n,dir)=>n?`${n} klik ${dir}`:"";
+  const eDirTxt=elev>0?"YUKARI (UP)":"AŞAĞI (DOWN)",eBack=elev>0?"AŞAĞI":"YUKARI";
+  const gust=windData?Math.round(Math.abs(Math.sin(((windData.dir-(+$("wShot").value))%360)*Math.PI/180))*windData.gust*(+$("wGround").value)):null;
+  let gustTxt="";
+  if(gust&&gust>windKmh+2){const og=Object.assign({},o,{wind:gust/3.6});const rg=compute(og).find(x=>x.d===d);const gu=u==="mrad"?rg.drift/(d*0.1):rg.drift/(d*0.1)*3.43775;gustTxt=` Hamlede (${gust} km/s) ${Math.round(Math.abs(gu)/per)} klik gerekir; rüzgarın dindiği anı bekle.`;}
+  const steps=[
+    `<h3>Paralaksı ${d} m'ye getir</h3><p>Sol yandaki çarkı hedef net olana kadar çevir. Büyütme 16–24x.</p>`,
+    `<h3>Üst kule: <span class="big-n">${Math.abs(elev)}</span> klik ${elev===0?"— çevirme":`<span class="dir">${eDirTxt}</span>`}</h3><p>${elev===0?`Hedef sıfır mesafende (${base.zero} m), yükseklik doğru.`:`Saçma bu mesafede ${fmt(Math.abs(r.path),1)} cm ${r.path<0?"aşağı düşer":"yukarı çıkar"}. Tıkları sayarak çevir.`}</p>`,
+    `<h3>Sağ kule: <span class="big-n">${wc}</span> klik ${wc===0?"— çevirme":`<span class="dir">${wDir}</span>`}</h3><p>${wc===0?"Rüzgar yok ya da çok zayıf.":`Rüzgar ${fromLeft?"soldan":"sağdan"} ${windKmh} km/s; saçmayı ${fmt(Math.abs(r.drift),1)} cm ${fromLeft?"sağa":"sola"} iter.`}${gustTxt}</p>`,
+    `<h3>Retikülün tam ortasını hedefin ortasına koy, ateş et</h3><p>Yukarı ya da yana tutma yapma; kuleler düzeltmeyi yaptı.</p>`,
+    `<h3>Atıştan sonra kuleleri 0'a döndür</h3><p>${[back(Math.abs(elev),eBack+" (üst kule)"),back(wc,(fromLeft?"SAĞA":"SOLA")+" (sağ kule)")].filter(Boolean).join(", ")||"Kule çevirmedin."}. Zero Stop varsa üst kule 0'da kendiliğinden durur.</p>`
+  ];
+  $("sSteps").innerHTML=steps.map(x=>`<li><div>${x}</div></li>`).join("");
+  const wc2=fromLeft?-wc:wc;
+  $("sDials").innerHTML=dial(85,"Üst kule (yükseklik)",elev,elev>0?"YUKARI":"AŞAĞI")+dial(235,"Sağ kule (yan)",wc2,wc2>0?"SAĞA":"SOLA");
+  const hold=Math.abs(r.hold)<0.05?"merkez":`${fmt(Math.abs(r.hold),1)} ${uL} ${r.hold>0?"aşağıdaki":"yukarıdaki"} çizgi`;
+  $("sAlt").innerHTML=`<b>Kule çevirmeden (tutma ile):</b> ${hold} hedefte, rüzgar için ${fmt(Math.abs(windU),1)} ${uL} ${fromLeft?"sola":"sağa"} tut. ${d} m'de saçma hızı ${Math.round(r.v)} m/s, enerji ${fmt(r.E,0)} J.`;
+  $("sWindNote").innerHTML=windData?`Rüzgar otomatik alındı (${esc(windData.place)}). Değiştirmek için kutuyu elle düzenleyebilirsin.`:`Rüzgarı otomatik almak için Mesafe tablosu bölümündeki <a href="#balistik">Rüzgarı otomatik al</a> panelini kullan (telefon uygulamasında).`;
+  store.set("sDist",d);
+}
+$("sQuick").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;$("sDist").value=b.dataset.d;renderShot();});
+$("sDist").addEventListener("input",renderShot);
+$("sWind").addEventListener("input",()=>{$("bWind").value=$("sWind").value;renderBal();});
+$("sSide").addEventListener("change",()=>{windFromLeft=$("sSide").value==="l";renderBal();});
+{const v=store.get("sDist");if(v)$("sDist").value=v;}
 
 /* ---------- init ---------- */
 $("bPellet").innerHTML=PELLETS.map((p,i)=>`<option value="${i}">${p.n} · ${fmt(p.gr,2)} gr</option>`).join("");
