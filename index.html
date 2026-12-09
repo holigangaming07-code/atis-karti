@@ -293,7 +293,7 @@ footer{padding-block:28px;color:var(--muted);font-size:.84rem}
     <div>
       <div class="eyebrow">Sırasıyla uygula</div>
       <h2>Dürbün nasıl sıfırlanır</h2>
-      <p class="lede">"Sıfırlamak" şu demek: belirli bir mesafede (önerimiz 30 m) retikülün ortası neredeyse saçma tam oraya gitsin. Bu mesafe senin referansın olur; diğer tüm mesafeleri tabloya göre ayarlarsın.</p>
+      <p class="lede">"Sıfırlamak" şu demek: belirli bir mesafede (senin ayarın 50 m) retikülün ortası neredeyse saçma tam oraya gitsin. Bu mesafe senin referansın olur; diğer tüm mesafeleri tabloya göre ayarlarsın.</p>
     </div>
     <ol class="steps">
       <li><div>
@@ -321,8 +321,8 @@ footer{padding-block:28px;color:var(--muted);font-size:.84rem}
         <p>Büyük bir hedef kağıdı as. Paralaks düğmesini 10'a getir, retikül ortasıyla hedef merkezine 3–5 atış yap. Tek atışa göre değil, <b>grubun ortasına</b> göre ayar yap. Grubun ortasının hedef merkezinden kaç cm yukarı/aşağı ve sağa/sola olduğunu ölç ve <a href="#duzeltme">klik hesaplayıcıya</a> gir.</p>
       </div></li>
       <li><div>
-        <h3>Sıfır mesafesinde ince ayar (30 m önerilir)</h3>
-        <p>Hedefi 30 m'ye taşı, paralaksı 30'a ayarla. 5 atışlık grup at, ölç, hesaplayıcıyla düzelt, tekrar at. Grup merkezi hedef merkezine yarım santim yaklaşana kadar devam et.</p>
+        <h3>Sıfır mesafesinde ince ayar (50 m)</h3>
+        <p>Hedefi 50 m'ye taşı, paralaksı 50'ye ayarla. 5 atışlık grup at, ölç, hesaplayıcıyla düzelt, tekrar at. Grup merkezi hedef merkezine yarım santim yaklaşana kadar devam et.</p>
         <ul>
           <li>Her düzeltmeden sonra yeni bir grup at; düzeltmeyi birkaç kez üst üste ekleme.</li>
           <li>Regülatörlü tüfekte hız tüp basıncı düşene kadar sabittir. Yine de sıfırlamayı tüp doluyken ve aynı saçmayla yap.</li>
@@ -351,7 +351,7 @@ footer{padding-block:28px;color:var(--muted);font-size:.84rem}
     <div class="grid2">
       <div class="panel">
         <div class="fields">
-          <label for="cDist">Hedef mesafesi (m)<input id="cDist" type="number" value="30" min="1" step="1"></label>
+          <label for="cDist">Hedef mesafesi (m)<input id="cDist" type="number" value="50" min="1" step="1"></label>
           <label for="cUnit">Kule birimi<select id="cUnit">
             <option value="mrad">0,1 MRAD / klik</option>
             <option value="moa">1/4 MOA / klik</option>
@@ -382,14 +382,14 @@ footer{padding-block:28px;color:var(--muted);font-size:.84rem}
         <label for="bPellet">Saçma<select id="bPellet"></select></label>
         <label for="bV">Namlu çıkış hızı (m/s)<input id="bV" type="number" step="1"></label>
         <label for="bBC">Balistik katsayı (G1)<input id="bBC" type="number" step="0.001"></label>
-        <label for="bZero">Sıfır mesafesi (m)<input id="bZero" type="number" value="30" step="1" min="5"></label>
+        <label for="bZero">Sıfır mesafesi (m)<input id="bZero" type="number" value="50" step="1" min="5"></label>
         <label for="bH">Dürbün yüksekliği (cm)<input id="bH" type="number" value="5.5" step="0.1"></label>
         <label for="bUnit">Kule / retikül birimi<select id="bUnit">
           <option value="mrad">MRAD (0,1 klik)</option>
           <option value="moa">MOA (1/4 klik)</option>
         </select></label>
         <label for="bWind">Yan rüzgar (km/s)<input id="bWind" type="number" value="10" step="1" min="0"></label>
-        <label for="bMax">Tablo sonu (m)<input id="bMax" type="number" value="80" step="5" min="20" max="150"></label>
+        <label for="bMax">Tablo sonu (m)<input id="bMax" type="number" value="150" step="5" min="20" max="150"></label>
         <label for="bTemp">Sıcaklık (°C)<input id="bTemp" type="number" value="15" step="1"></label>
         <label for="bAlt">Rakım (m)<input id="bAlt" type="number" value="100" step="50"></label>
         <label for="bKill">Vuruş bölgesi çapı (cm)<input id="bKill" type="number" value="3" step="0.5" min="1"></label>
@@ -696,7 +696,7 @@ function renderBal(){
   $("bTable").innerHTML=h;
   $("bNote").innerHTML=`Tut: retikülde ${uL} olarak · Klik: ${o.unit==="mrad"?"0,1 MRAD":"1/4 MOA"} · ↑ yukarı çevir · Rüzgar: ${fmt(o.wind*3.6,0)} km/s tam yan rüzgarda sürüklenme. ${PELLETS[+$("bPellet").value].src==="tahmin"?'<span class="pill est">BC tahmini</span>':""}`;
   drawChart(o,near);
-  if(selD===null||selD>o.max)selD=Math.min(50,o.max);
+  if(selD===null||selD>o.max)selD=Math.min(100,o.max);
   drawReticle(o);
 }
 function drawChart(o,near){
@@ -740,7 +740,7 @@ function drawReticle(o){
   $("reticle").innerHTML=g;
   $("rTitle").textContent=`Retikül görüntüsü · ${r.d} m`;
   const hv=Math.abs(r.hold)<0.05?"Merkezle nişan al":(r.hold>0?`Merkezin ${fmt(r.hold,1)} ${uL} altındaki işareti hedefe koy (yukarı tutma)`:`Merkezin ${fmt(-r.hold,1)} ${uL} üstündeki işareti hedefe koy (aşağı tutma)`);
-  $("rText").innerHTML=`${hv}. Rüzgar ${windFromLeft?"soldan":"sağdan"} ${fmt(o.wind*3.6,0)} km/s eserse ek olarak ${fmt(Math.abs(r.driftHold),1)} ${uL} ${windFromLeft?"sola":"sağa"} tut (kırmızı halka). Kule ile: ${Math.round(Math.abs(r.clicks))} klik ${r.clicks>=0?"yukarı":"aşağı"}.`;
+  $("rText").innerHTML=`${hv}. Rüzgar ${windFromLeft?"soldan":"sağdan"} ${fmt(o.wind*3.6,0)} km/s eserse ek olarak ${fmt(Math.abs(r.driftHold),1)} ${uL} ${windFromLeft?"sola":"sağa"} tut (kırmızı halka). Kule ile: ${Math.round(Math.abs(r.clicks))} klik ${r.clicks>=0?"yukarı":"aşağı"}.${Math.abs(r.hold)>(o.unit==="mrad"?5:18)?" <b>Bu mesafede tutma retikülün alt çizgilerini aşabilir; kuleyi çevirmek daha doğru olur.</b> 100 m üstünde rüzgar ve mesafe hatası büyür, sadece sabit hedefte dene.":""}`;
 }
 $("bTable").addEventListener("click",e=>{const tr=e.target.closest("tr");if(!tr)return;selD=+tr.dataset.d;
   document.querySelectorAll("#bTable tr").forEach(x=>x.classList.toggle("sel",x===tr));drawReticle(opts());});
@@ -816,7 +816,7 @@ const cap=(x,y,t,anchor="middle",col=MUT)=>`<text x="${x}" y="${y}" font-size="1
 
 const SIM={};
 function simInit(k,dist,v,h){SIM[k]={dist,v,h,cv:0,ch:0,shots:[],fresh:false};}
-simInit(7,10,-3.0,2.0);simInit(8,30,1.8,0.6);
+simInit(7,10,-3.0,2.0);simInit(8,50,-2.5,0.8);
 function rnd(){return (Math.random()+Math.random()+Math.random()-1.5)/1.5;}
 function simShoot(k){const s=SIM[k],sp=s.dist<=10?0.35:0.8;s.shots=Array.from({length:5},()=>({x:s.h+rnd()*sp,y:s.v+rnd()*sp}));s.fresh=true;}
 function dial(x,label,clicks,dirTxt){
@@ -850,7 +850,7 @@ function simPanel(k){
   else{
     const mx=s.shots.reduce((a,p)=>a+p.x,0)/5,my=s.shots.reduce((a,p)=>a+p.y,0)/5;
     const nv=Math.round(Math.abs(my)/cpc),nh=Math.round(Math.abs(mx)/cpc);
-    if(Math.abs(my)<=cpc*2.5+0.25&&Math.abs(mx)<=cpc*2.5+0.25)msg=`<span>Tamam! Grup hedefin ortasında. ${k===7?"10 m kaba sıfır bitti, İleri'ye geç.":"Dürbün 30 m'ye sıfırlandı!"}</span>`;
+    if(Math.abs(my)<=cpc*2.5+0.25&&Math.abs(mx)<=cpc*2.5+0.25)msg=`<span>Tamam! Grup hedefin ortasında. ${k===7?"10 m kaba sıfır bitti, İleri'ye geç.":"Dürbün 50 m'ye sıfırlandı!"}</span>`;
     else msg=`Grubun ortası (sarı artı) <b>${fmt(Math.abs(my),1)} cm ${my<0?"aşağıda":"yukarıda"}</b> ve <b>${fmt(Math.abs(mx),1)} cm ${mx>0?"sağda":"solda"}</b>.<br>Yapman gereken: üst kule <b>${nv} klik ${my<0?"YUKARI":"AŞAĞI"}</b>, sağ kule <b>${nh} klik ${mx>0?"SOLA":"SAĞA"}</b>.`;
   }
   const ok=msg.startsWith("<span>");
@@ -889,9 +889,9 @@ const STEPS=[
  {t:"Kuleyi çevir (10 m deneme)",sim:7,
   l:["Önce <b>5 atış yap</b>.","Mesajda yazan yöne ve sayıda kuleyi çevir (▲ yukarı, ◀ sola…).","Tekrar 5 atış yap. Grup ortaya gelene kadar tekrarla."],
   c:"<b>Kural:</b> Kulenin ok yönü saçmanın gideceği yöndür. Grup aşağıdaysa YUKARI (UP), sağdaysa SOLA (L) çevir."},
- {t:"30 metrede ince ayar",sim:8,
-  l:["Hedefi 30 m'ye taşı, paralaksı 30'a getir.","Aynı işlemi yap: 5 atış, ölç, çevir, tekrar.","Bu sefer grup yukarıda çıkacak; kuleyi AŞAĞI çevireceksin."],
-  c:"<b>Doğru:</b> 30 m'de grup ortası hedef merkezine yarım santimden yakın. Artık dürbünün 30 m'ye sıfırlı."},
+ {t:"50 metrede ince ayar",sim:8,
+  l:["Hedefi 50 m'ye taşı, paralaksı 50'ye getir. Rüzgarsız bir saat seç.","Aynı işlemi yap: 5 atış, ölç, çevir, tekrar.","Bu mesafede grup biraz aşağıda çıkacak; kuleyi YUKARI çevireceksin."],
+  c:"<b>Doğru:</b> 50 m'de grup ortası hedef merkezine 1 santimden yakın. Artık dürbünün 50 m'ye sıfırlı."},
  {t:"Kule skalasını 0'a getir",art:()=>{let t="";for(let i=0;i<40;i++){const a=i*9*Math.PI/180,l=i%5===0?14:8;t+=`<line x1="${Math.sin(a)*(80-l)}" y1="${-Math.cos(a)*(80-l)}" x2="${Math.sin(a)*80}" y2="${-Math.cos(a)*80}" stroke="${INK}" stroke-width="${i%5===0?2:1}"/>`;if(i%5===0)t+=`<text x="${Math.sin(a)*54}" y="${-Math.cos(a)*54+4}" font-size="11" text-anchor="middle" fill="${INK}">${i/10}</text>`;}
    return `<svg viewBox="-110 -110 220 230" role="img" aria-label="Kule skalasının sıfırlanması"><circle r="88" fill="${TGT}" stroke="${INK}" stroke-width="3"/><g class="a-spin">${t}</g><circle r="16" fill="${MUT}"/><circle r="5" fill="${INK}"/><path d="M0 -94 l-7 -12 h14z" fill="${RED}"/>${cap(0,118,"vidayı gevşet → skalayı 0'a çevir → sık")}</svg>`;},
   l:["Kulenin üst kapağındaki vidayı (veya kilit halkasını) gevşet.","Ayarı bozmadan sadece skala halkasını çevir, \"0\" yazısı işarete gelsin.","Vidayı sık.","Dürbünün Gen 2 Zero Stop ise: kule başlığının içindeki durdurucuyu da bu sıfır konumunda sabitle. Yöntem modele göre değişir; kutudaki kılavuza bak."],
@@ -919,7 +919,7 @@ $("wNext").addEventListener("click",()=>{wDone.add(wStep);if(wStep<STEPS.length-
 $("wSim").addEventListener("click",e=>{const b=e.target.closest("[data-sim]");if(!b)return;const k=+b.dataset.sim,a=b.dataset.a,s=SIM[k];
   const cpc=cmPerClick(s.dist,$("bUnit").value);
   if(a==="shoot")simShoot(k);
-  else if(a==="reset"){simInit(k,s.dist,k===7?-3.0:1.8,k===7?2.0:0.6);}
+  else if(a==="reset"){simInit(k,s.dist,k===7?-3.0:-2.5,k===7?2.0:0.8);}
   else{const n=+a.slice(1),d=a[0];
     if(d==="u"){s.v+=n*cpc;s.cv+=n;}if(d==="d"){s.v-=n*cpc;s.cv-=n;}
     if(d==="r"){s.h+=n*cpc;s.ch+=n;}if(d==="l"){s.h-=n*cpc;s.ch-=n;}
@@ -1038,7 +1038,7 @@ document.getElementById("katalog").addEventListener("click",e=>{const t=e.target
   if(window.matchMedia("(max-width:860px)").matches)$("katDetail").scrollIntoView({block:"start"});});
 
 /* ---------- Sözlük ---------- */
-const GLOSS=[["Retikül","Dürbünde gördüğün nişan çizgileri (artı işareti ve üstündeki küçük çizgiler)."],["Klik","Kuleyi çevirirken hissettiğin her bir tık. Vuruş noktasını küçük bir miktar kaydırır."],["MRAD (mil)","Açı birimi. 1 MRAD = 100 m'de 10 cm, 10 m'de 1 cm. 0,1 MRAD klik = 10 m'de 1 mm."],["MOA","Başka bir açı birimi. 1 MOA ≈ 100 m'de 2,9 cm. 1/4 MOA klik ≈ 100 m'de 7 mm."],["Sıfır mesafesi","Retikül ortasının tam vurduğu mesafe. Bu programda önerilen 30 m."],["Grup","Aynı noktaya nişan alarak yapılan 3–5 atışın kağıttaki delikleri. Ayar grubun ortasına göre yapılır."],["Paralaks","Başını oynattığında retikülün hedef üzerinde kayması. Yan düğmeyle giderilir."],["FFP","Ön odak düzlemi. Retikül büyütmeyle birlikte büyür; çizgi değerleri her büyütmede aynıdır."],["Tutma (holdover)","Kuleyi çevirmeden, retiküldeki alt çizgiyi hedefe koyarak saçmanın düşüşünü karşılamak."],["Zero Stop","Kulenin sıfırın altına inmesini engelleyen durdurucu. Hep aynı sıfıra dönmeni sağlar."],["Diyoptri","Göz merceğindeki halka. Retikül çizgilerini gözüne göre netler."],["BC (balistik katsayı)","Saçmanın havayı ne kadar iyi yardığı. Büyük BC = daha az yavaşlar, daha az düşer."],["Grain (gr)","Saçma ağırlık birimi. 1 grain ≈ 0,065 gram. 25,39 gr ≈ 1,65 g."],["Joule (J)","Saçmanın enerjisi. Mesafe arttıkça azalır."],["Kronograf","Saçmanın hızını ölçen cihaz. Gerçek hızı bilmek tabloyu çok doğru yapar."],["Regülatör","PCP tüfekte tüp basıncı düşse de her atışta aynı basıncı veren parça; hız sabit kalır."]];
+const GLOSS=[["Retikül","Dürbünde gördüğün nişan çizgileri (artı işareti ve üstündeki küçük çizgiler)."],["Klik","Kuleyi çevirirken hissettiğin her bir tık. Vuruş noktasını küçük bir miktar kaydırır."],["MRAD (mil)","Açı birimi. 1 MRAD = 100 m'de 10 cm, 10 m'de 1 cm. 0,1 MRAD klik = 10 m'de 1 mm."],["MOA","Başka bir açı birimi. 1 MOA ≈ 100 m'de 2,9 cm. 1/4 MOA klik ≈ 100 m'de 7 mm."],["Sıfır mesafesi","Retikül ortasının tam vurduğu mesafe. Bu programda 50 m."],["Grup","Aynı noktaya nişan alarak yapılan 3–5 atışın kağıttaki delikleri. Ayar grubun ortasına göre yapılır."],["Paralaks","Başını oynattığında retikülün hedef üzerinde kayması. Yan düğmeyle giderilir."],["FFP","Ön odak düzlemi. Retikül büyütmeyle birlikte büyür; çizgi değerleri her büyütmede aynıdır."],["Tutma (holdover)","Kuleyi çevirmeden, retiküldeki alt çizgiyi hedefe koyarak saçmanın düşüşünü karşılamak."],["Zero Stop","Kulenin sıfırın altına inmesini engelleyen durdurucu. Hep aynı sıfıra dönmeni sağlar."],["Diyoptri","Göz merceğindeki halka. Retikül çizgilerini gözüne göre netler."],["BC (balistik katsayı)","Saçmanın havayı ne kadar iyi yardığı. Büyük BC = daha az yavaşlar, daha az düşer."],["Grain (gr)","Saçma ağırlık birimi. 1 grain ≈ 0,065 gram. 25,39 gr ≈ 1,65 g."],["Joule (J)","Saçmanın enerjisi. Mesafe arttıkça azalır."],["Kronograf","Saçmanın hızını ölçen cihaz. Gerçek hızı bilmek tabloyu çok doğru yapar."],["Regülatör","PCP tüfekte tüp basıncı düşse de her atışta aynı basıncı veren parça; hız sabit kalır."]];
 function renderGloss(){$("gloss").innerHTML=GLOSS.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");}
 
 /* ---------- Yurt dışı av ---------- */
