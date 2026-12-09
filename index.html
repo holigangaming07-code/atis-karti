@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="tr">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Atış Kartı">
+<meta name="theme-color" content="#4f6a2a">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Puncher Mega Sıfırlama Kartı</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: atış poligonu kartı — üstte ekipman şeridi, yapışkan bölüm menüsü, tek kolon akış; hesaplayıcılarda iki kolon grid */
+:root{
+  --bg:#eef0e9; --surface:#fbfcf8; --ink:#1e2419; --muted:#5b6553; --line:#cdd3c3;
+  --accent:#4f6a2a; --accent-ink:#ffffff; --brass:#8f6312; --warn:#a8401c; --good:#2f7a3b;
+  --tgt:#f6f3e8; --tgt-ring:#2a2f25; --metal:#2f362a; --metal2:#56604b;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141912; --surface:#1c2319; --ink:#e4e9dc; --muted:#9ba68f; --line:#343e2d;
+  --accent:#a2bf68; --accent-ink:#141912; --brass:#dcaa4a; --warn:#f08a62; --good:#79c987;
+  --tgt:#262d22; --tgt-ring:#c9d1bd; --metal:#56634c; --metal2:#7f8c73; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141912; --surface:#1c2319; --ink:#e4e9dc; --muted:#9ba68f; --line:#343e2d;
+  --accent:#a2bf68; --accent-ink:#141912; --brass:#dcaa4a; --warn:#f08a62; --good:#79c987;
+  --tgt:#262d22; --tgt-ring:#c9d1bd; --metal:#56634c; --metal2:#7f8c73; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.1;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:.01em}
+h2{font-size:1.9rem;margin-bottom:.4rem}
+h3{font-size:1.25rem}
+p{margin:0}
+.lede{color:var(--muted);max-width:65ch}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+header.top{padding-block:28px 20px;border-bottom:1px solid var(--line)}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.kit div{border-left:3px solid var(--accent);padding:4px 12px}
+.kit b{display:block;font-weight:600}
+.kit span{color:var(--muted);font-size:.88rem}
+nav.sec{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.sec .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+nav.sec a{flex:none;font-family:var(--f-display);font-weight:600;font-size:1.05rem;letter-spacing:.02em;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:4px}
+nav.sec a:hover,nav.sec a:focus-visible{color:var(--ink);background:var(--bg);outline:none}
+section{padding-block:36px;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+section > .wrap{display:flex;flex-direction:column;gap:18px}
+ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+ol.steps li::before{content:counter(s);font-family:var(--f-display);font-weight:700;font-size:1.6rem;color:var(--accent-ink);background:var(--accent);width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+ol.steps li > div{min-width:0;max-width:72ch}
+ol.steps h3{margin-bottom:4px}
+ol.steps ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+ol.steps ul li{display:list-item;color:inherit}
+ol.steps ul li::before{content:none}
+.note{border:1px solid var(--line);background:var(--surface);padding:10px 14px;border-radius:6px;font-size:.92rem}
+.note.warn{border-color:var(--warn)}
+.note.warn b{color:var(--warn)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--muted);font-weight:500}
+input,select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:7px 9px;width:100%;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input[type=number]{font-family:var(--f-mono)}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:5px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:7px 14px}
+button.ghost{background:transparent;color:var(--accent)}
+.out{font-family:var(--f-mono);font-size:1rem;display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big strong{font-family:var(--f-display);font-size:2.2rem;color:var(--accent);line-height:1}
+.big em{font-style:normal;color:var(--muted);font-family:var(--f-body);font-size:.92rem}
+svg text{font-family:var(--f-mono)}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.9rem}
+th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg);position:sticky;top:0}
+td:first-child,th:first-child{text-align:left}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--bg)}
+tbody tr.sel{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+tbody tr.zero td:first-child{font-weight:600;color:var(--accent)}
+td.lo{color:var(--warn)} td.hi{color:var(--good)}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:.7rem;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.pill.est{border-color:var(--brass);color:var(--brass)}
+.pill.best{border-color:var(--good);color:var(--good)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stats div{border-top:2px solid var(--line);padding-top:6px}
+.stats b{display:block;font-family:var(--f-display);font-size:1.6rem;line-height:1.1}
+.stats span{font-size:.8rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.cols > div{min-width:0}
+.cols ul{margin:6px 0 0;padding-left:18px}
+.small{font-size:.84rem;color:var(--muted)}
+footer{padding-block:28px;color:var(--muted);font-size:.84rem}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* görsel rehber */
+.wiz{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:760px){.wiz{grid-template-columns:1fr}}
+.wiz-art{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.wiz-art svg{width:100%;height:auto;display:block}
+.wiz-text{display:flex;flex-direction:column;gap:12px;min-width:0}
+.wiz-text .stepno{font-family:var(--f-mono);font-size:.78rem;color:var(--brass);letter-spacing:.1em;text-transform:uppercase}
+.wiz-text h3{font-size:1.7rem}
+.wiz-text ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.check{border-left:3px solid var(--good);background:var(--surface);padding:8px 12px;font-size:.92rem;border-radius:0 6px 6px 0}
+.check b{color:var(--good)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:34px;height:34px;padding:0;border-radius:50%;background:var(--surface);color:var(--muted);border:1px solid var(--line);font-family:var(--f-mono);font-size:.85rem}
+.dots button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.dots button.done{border-color:var(--accent);color:var(--accent)}
+.wiz-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sim{display:flex;flex-direction:column;gap:10px}
+.sim-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sim-row .lbl{font-size:.82rem;color:var(--muted);min-width:96px}
+.sim-row button{padding:6px 10px;font-family:var(--f-mono);font-size:.85rem}
+.sim-msg{font-size:.95rem;padding:8px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface)}
+.sim-msg.ok{border-color:var(--good);color:var(--good);font-weight:600}
+@keyframes blurIn{0%,15%{filter:blur(5px)}70%,100%{filter:blur(0)}}
+@keyframes levelIn{0%,15%{transform:rotate(-14deg)}70%,100%{transform:rotate(0)}}
+@keyframes vignette{0%,15%{stroke-width:70}70%,100%{stroke-width:4}}
+@keyframes toDot{0%,15%{transform:translate(38px,-30px)}75%,100%{transform:translate(0,0)}}
+@keyframes beam{to{stroke-dashoffset:-24}}
+@keyframes pop{0%,8%{opacity:0;transform:scale(2.2)}16%,100%{opacity:1;transform:scale(1)}}
+@keyframes spin{0%,20%{transform:rotate(0)}70%,100%{transform:rotate(-120deg)}}
+@keyframes holdDown{0%,20%{transform:translate(0,0)}70%,100%{transform:translate(0,var(--hold,-40px))}}
+@keyframes push{0%,20%{transform:translateX(0)}60%,100%{transform:translateX(-26px)}}
+.a-blur{animation:blurIn 4s ease-in-out infinite alternate}
+.a-level{animation:levelIn 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.a-vig{animation:vignette 4s ease-in-out infinite alternate}
+.a-dot{animation:toDot 4.5s ease-in-out infinite alternate}
+.a-beam{stroke-dasharray:10 6;animation:beam .6s linear infinite}
+.a-pop{transform-box:fill-box;transform-origin:center;animation:pop 6s ease-out infinite}
+.a-spin{transform-box:fill-box;transform-origin:center;animation:spin 4s ease-in-out infinite alternate}
+.a-hold{animation:holdDown 4.5s ease-in-out infinite alternate}
+.a-push{animation:push 4s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.a-blur,.a-level,.a-vig,.a-dot,.a-beam,.a-pop,.a-spin,.a-hold,.a-push{animation:none}}
+
+/* video kartları */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.vcard .vh{display:flex;gap:12px;align-items:center}
+.vcard .play{flex:none;width:42px;height:42px;border-radius:50%;background:var(--warn);display:grid;place-items:center}
+.vcard .vno{font-family:var(--f-mono);font-size:.72rem;color:var(--brass);letter-spacing:.08em}
+.vcard h4{margin:0;font-family:var(--f-display);font-size:1.2rem;line-height:1.15}
+.vcard p{font-size:.88rem;color:var(--muted)}
+.vcard ul{margin:0;padding-left:18px;font-size:.88rem;display:flex;flex-direction:column;gap:3px}
+.vcard .q{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);background:var(--bg);padding:4px 8px;border-radius:4px;overflow-wrap:anywhere}
+.vcard a.vbtn{align-self:flex-start;text-decoration:none;font-weight:600;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:7px 14px;border-radius:5px;margin-top:auto}
+/* katalog */
+.kat{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.kat{grid-template-columns:1fr}}
+.kat-art svg{width:100%;height:auto;display:block}
+.kat-detail{display:flex;flex-direction:column;gap:10px;position:sticky;top:64px}
+@media (max-width:860px){.kat-detail{position:static}}
+.kat-detail h3{font-size:1.6rem}
+.kat-detail h4{margin:4px 0 0;font-size:.78rem;font-family:var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brass);font-weight:500}
+.kat-detail ol,.kat-detail ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:.93rem}
+.kat-detail svg{width:100%;max-width:280px;height:auto;display:block;margin:4px auto}
+.kat-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kat-list button{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:500;font-size:.85rem;padding:5px 10px;display:flex;gap:6px;align-items:center}
+.kat-list button i{font-style:normal;font-family:var(--f-mono);font-size:.75rem;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--metal);color:var(--surface)}
+.kat-list button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,transparent)}
+.kat-list button.on i{background:var(--accent);color:var(--accent-ink)}
+.part{cursor:pointer}
+.part > *{transition:stroke .2s,stroke-width .2s}
+.part.sel > :not(text){stroke:var(--accent);stroke-width:3}
+.callout{cursor:pointer}
+.callout circle{fill:var(--metal);stroke:var(--surface);stroke-width:2}
+.callout text{fill:var(--surface);font-size:13px;font-weight:600;text-anchor:middle}
+.callout.sel circle{fill:var(--accent)}
+.callout.sel text{fill:var(--accent-ink)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 22px;margin:0}
+.gloss div{border-top:1px solid var(--line);padding-top:6px}
+.gloss dt{font-weight:600}
+.gloss dd{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+
+.avgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.avcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.avcard.no{border-color:var(--warn)}
+.avcard h3{font-size:1.45rem}
+.avcard svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.avcard .meta{display:flex;flex-wrap:wrap;gap:6px}
+.avcard table{font-size:.85rem}
+.avcard td,.avcard th{padding:5px 6px}
+.avcard tbody tr{cursor:default}
+.avcard p{font-size:.9rem}
+.avcard .legal{font-size:.84rem;color:var(--warn)}
+
+.windhead{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:14px;align-items:start;margin-bottom:10px}
+.windhead svg{width:120px;height:120px}
+.sim-msg.err{border-color:var(--warn);color:var(--warn)}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">6.35 mm PCP · FFP dürbün · saha programı</div>
+    <h1>Puncher Mega Sıfırlama Kartı</h1>
+    <p class="lede">Dürbünü sıfırlamak, vuruş düzeltmek ve mesafeye göre ne kadar yukarı tutacağını (veya kaç klik çevireceğini) hesaplamak için adım adım rehber ve hesaplayıcılar.</p>
+    <div class="kit">
+      <div><b>Kral Puncher Mega W2 RG</b><span>6.35 mm (.25) PCP tüfek</span></div>
+      <div><b>Swampdeer HD Pro 6-24x50 SFIR FFP</b><span>Yan paralaks, ışıklı retikül, ön odak düzlemi</span></div>
+      <div><b>Vormex sıfırlama lazeri</b><span>Kaba (kağıda vurdurma) ayar için</span></div>
+      <div><b>11 çeşit saçma / slug</b><span>25,39 – 46 grain</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="sec" aria-label="Bölümler">
+  <div class="wrap">
+    <a href="#uygula">Görsel rehber</a>
+    <a href="#katalog">Dürbün kataloğu</a>
+    <a href="#rehber">Yazılı adımlar</a>
+    <a href="#duzeltme">Klik hesaplayıcı</a>
+    <a href="#balistik">Mesafe tablosu</a>
+    <a href="#mesafe">Mesafeye göre ayar</a>
+    <a href="#sacma">Saçma seçimi</a>
+    <a href="#yurtdisi">Yurt dışı av</a>
+    <a href="#guvenlik">Güvenlik</a>
+  </div>
+</nav>
+
+<section id="uygula">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Ekrandakini sırayla yap · <span id="wCount"></span></div>
+      <h2>Görsel rehber: dürbünü birlikte sıfırlayalım</h2>
+      <p class="lede">Her adımda bir çizim, yapacakların ve "doğru yaptın mı" kontrolü var. 7. ve 8. adımlarda sanal hedefte kuleyi kendin çevirip deneyeceksin; gerçek atışta aynısını yapacaksın.</p>
+    </div>
+    <div class="dots" id="wDots" aria-label="Adımlar"></div>
+    <div class="wiz">
+      <div class="wiz-art" id="wArt"></div>
+      <div class="wiz-text">
+        <div class="stepno" id="wNo"></div>
+        <h3 id="wTitle"></h3>
+        <ol id="wList"></ol>
+        <div class="check" id="wCheck"></div>
+        <div id="wSim"></div>
+        <div class="wiz-nav">
+          <button type="button" class="ghost" id="wPrev">← Geri</button>
+          <button type="button" id="wNext">İleri →</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom:8px">Videolu anlatım: sırayla izle</h3>
+      <p class="small" style="margin-bottom:12px;max-width:70ch">Başka sitelerin videoları bu sayfanın içinde oynatılamıyor. Her kart YouTube'da Türkçe bir aramayı yeni sekmede açar. Listeden <b>kısa (5–15 dk), çok izlenmiş ve yakın tarihli</b> bir video seç. Kartlarda izlerken nelere bakman gerektiği yazıyor; videoyu izledikten sonra bu sayfadaki ilgili adıma dön.</p>
+      <div class="vgrid" id="vGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section id="katalog">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Swampdeer HD Pro 6-24x50 SFIR FFP · 30 mm gövde</div>
+      <h2>Dürbün kataloğu: hangi düğme ne işe yarar</h2>
+      <p class="lede">Dürbünün üstten görünüşü. Bir parçaya ya da numarasına dokun; sağda ne işe yaradığı, nasıl kullanılacağı ve dikkat edilecekler çıkar. Tüfek arkasından bakıyormuş gibi düşün: göz merceği solda, namlu tarafı sağda.</p>
+    </div>
+    <div class="kat">
+      <div class="panel kat-art">
+        <svg id="katSvg" viewBox="0 0 760 300" role="img" aria-label="Dürbünün üstten görünüşü, numaralı parçalar"></svg>
+        <div class="kat-list" id="katList"></div>
+      </div>
+      <div class="panel kat-detail" id="katDetail" aria-live="polite"></div>
+    </div>
+    <div class="note small">Not: Swampdeer'in bu modelinin farklı üretim yıllarında (ör. Gen 2 "Zero Stop") düğme yerleri ve kule birimi değişebiliyor. Çizim bu sınıf dürbünlerin tipik düzenidir. Özellikle <b>aydınlatma düğmesinin yeri</b> ve <b>kule birimi (MRAD/MOA)</b> için kendi dürbününe ve kutusundaki kılavuza bak.</div>
+
+    <div>
+      <h3 style="margin-bottom:10px">Terimler sözlüğü</h3>
+      <dl class="gloss" id="gloss"></dl>
+    </div>
+  </div>
+</section>
+
+<section id="rehber">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Sırasıyla uygula</div>
+      <h2>Dürbün nasıl sıfırlanır</h2>
+      <p class="lede">"Sıfırlamak" şu demek: belirli bir mesafede (önerimiz 30 m) retikülün ortası neredeyse saçma tam oraya gitsin. Bu mesafe senin referansın olur; diğer tüm mesafeleri tabloya göre ayarlarsın.</p>
+    </div>
+    <ol class="steps">
+      <li><div>
+        <h3>Montaj ve göz ayarı</h3>
+        <p>Dürbünü kelepçelere oturt, tüfeği kum torbası veya sehpa üstünde sabitle.</p>
+        <ul>
+          <li><b>Göz mesafesi:</b> 24x büyütmede gözünü normal atış pozisyonuna koy; görüntü kenarları siyah değil tam daire olana kadar dürbünü ileri/geri kaydır.</li>
+          <li><b>Tesviye:</b> Retikülün dikey çizgisi tüfekle tam dik olmalı. Tüfeği düz koy, dürbünü döndürerek hizala. Eğik retikül uzak mesafede yana kaçırır.</li>
+          <li><b>Vidalar:</b> Kelepçe vidalarını çapraz sırayla, azar azar ve eşit sık. Fazla sıkmak dürbün gövdesini ezebilir.</li>
+          <li><b>Diyoptri (göz merceği halkası):</b> Açık renk bir duvara bak, retikül çizgileri jilet gibi keskin olana kadar halkayı çevir. Bir kez yapılır, sonra dokunma.</li>
+        </ul>
+      </div></li>
+      <li><div>
+        <h3>Lazerle kaba ayar (10–15 m)</h3>
+        <p>Amaç sadece ilk atışların kağıda gelmesi. Kesin ayar atışla yapılır.</p>
+        <ul>
+          <li>Tüfeğin <b>boş</b> olduğundan emin ol, şarjörü çıkar, emniyete al.</li>
+          <li>Vormex lazeri uygun adaptörle namlu ağzına tak ve aç. 10–15 m'deki bir duvara veya hedefe kırmızı nokta düşsün.</li>
+          <li>Tüfeği kıpırdatmadan, dürbünün üst (yükseklik) ve yan (rüzgar) kulelerini çevirerek retikülün ortasını kırmızı noktaya getir.</li>
+          <li><b>Lazeri namludan çıkar.</b> Lazer takılıyken asla atış yapma.</li>
+        </ul>
+      </div></li>
+      <li><div>
+        <h3>10 metrede ilk grup</h3>
+        <p>Büyük bir hedef kağıdı as. Paralaks düğmesini 10'a getir, retikül ortasıyla hedef merkezine 3–5 atış yap. Tek atışa göre değil, <b>grubun ortasına</b> göre ayar yap. Grubun ortasının hedef merkezinden kaç cm yukarı/aşağı ve sağa/sola olduğunu ölç ve <a href="#duzeltme">klik hesaplayıcıya</a> gir.</p>
+      </div></li>
+      <li><div>
+        <h3>Sıfır mesafesinde ince ayar (30 m önerilir)</h3>
+        <p>Hedefi 30 m'ye taşı, paralaksı 30'a ayarla. 5 atışlık grup at, ölç, hesaplayıcıyla düzelt, tekrar at. Grup merkezi hedef merkezine yarım santim yaklaşana kadar devam et.</p>
+        <ul>
+          <li>Her düzeltmeden sonra yeni bir grup at; düzeltmeyi birkaç kez üst üste ekleme.</li>
+          <li>Regülatörlü tüfekte hız tüp basıncı düşene kadar sabittir. Yine de sıfırlamayı tüp doluyken ve aynı saçmayla yap.</li>
+        </ul>
+      </div></li>
+      <li><div>
+        <h3>Kuleleri sıfıra işaretle</h3>
+        <p>Swampdeer kulelerinin çoğunda üst kapak bir vida veya kilitle gevşetilip skala döndürülebilir. Ayarı bozmadan skalayı "0" çizgisine getir ve kilitle (modeline göre kılavuzu kontrol et). Böylece başka mesafe için çevirdikten sonra her zaman 0'a geri dönebilirsin.</p>
+      </div></li>
+      <li><div>
+        <h3>Diğer mesafelerde doğrula</h3>
+        <p>20, 40 ve 50 m'de atış yap ve <a href="#balistik">mesafe tablosundaki</a> değerlerle karşılaştır. Tablo ile gerçek vuruş farklıysa tablodaki "Sahada düzelt" kutusuna gerçek sonucu gir; program saçmanın balistik katsayısını sana göre ayarlar.</p>
+      </div></li>
+    </ol>
+    <div class="note"><b>Saçma değiştirirsen tekrar sıfırla.</b> Her saçmanın ağırlığı ve hızı farklıdır, vuruş noktası değişir. En iyi saçmayı <a href="#sacma">saçma seçimi</a> bölümünde belirle, sonra sıfırlamayı o saçmayla yap.</div>
+  </div>
+</section>
+
+<section id="duzeltme">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Hedefte ölç, kuleyi çevir</div>
+      <h2>Klik hesaplayıcı</h2>
+      <p class="lede">Grubun ortası hedef merkezinden ne kadar uzaktaysa onu gir. Program kuleyi hangi yöne kaç klik çevireceğini söyler.</p>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <div class="fields">
+          <label for="cDist">Hedef mesafesi (m)<input id="cDist" type="number" value="30" min="1" step="1"></label>
+          <label for="cUnit">Kule birimi<select id="cUnit">
+            <option value="mrad">0,1 MRAD / klik</option>
+            <option value="moa">1/4 MOA / klik</option>
+          </select></label>
+          <label for="cV">Dikey sapma (cm)<input id="cV" type="number" value="-2.4" step="0.1"></label>
+          <label for="cH">Yatay sapma (cm)<input id="cH" type="number" value="1.5" step="0.1"></label>
+        </div>
+        <p class="small" style="margin-top:8px">Yukarıdaysa <b>+</b>, aşağıdaysa <b>−</b>. Sağdaysa <b>+</b>, soldaysa <b>−</b>. Kule birimini dürbün kulesinin üstündeki yazıdan kontrol et ("0.1 MRAD" ya da "1/4 MOA").</p>
+        <div class="out" id="cOut"></div>
+      </div>
+      <div class="panel">
+        <svg id="cTarget" viewBox="-110 -110 220 220" role="img" aria-label="Hedef üzerinde grup merkezi" style="width:100%;max-width:420px;display:block;margin:0 auto"></svg>
+        <p class="small" style="text-align:center">Kareler 1 cm. Nokta: grubun ortası.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="balistik">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Balistik hesap · G1 sürüklenme modeli</div>
+      <h2>Mesafe tablosu</h2>
+      <p class="lede">Saçmayı seç, sıfır mesafeni gir. Tablo her mesafede saçmanın nişan çizgisinin ne kadar üstünde/altında olduğunu, retikülde ne kadar tutman veya kaç klik çevirmen gerektiğini gösterir. Bir satıra dokununca o mesafenin retikül görüntüsü çıkar.</p>
+    </div>
+    <div class="panel">
+      <div class="fields">
+        <label for="bPellet">Saçma<select id="bPellet"></select></label>
+        <label for="bV">Namlu çıkış hızı (m/s)<input id="bV" type="number" step="1"></label>
+        <label for="bBC">Balistik katsayı (G1)<input id="bBC" type="number" step="0.001"></label>
+        <label for="bZero">Sıfır mesafesi (m)<input id="bZero" type="number" value="30" step="1" min="5"></label>
+        <label for="bH">Dürbün yüksekliği (cm)<input id="bH" type="number" value="5.5" step="0.1"></label>
+        <label for="bUnit">Kule / retikül birimi<select id="bUnit">
+          <option value="mrad">MRAD (0,1 klik)</option>
+          <option value="moa">MOA (1/4 klik)</option>
+        </select></label>
+        <label for="bWind">Yan rüzgar (km/s)<input id="bWind" type="number" value="10" step="1" min="0"></label>
+        <label for="bMax">Tablo sonu (m)<input id="bMax" type="number" value="80" step="5" min="20" max="150"></label>
+        <label for="bTemp">Sıcaklık (°C)<input id="bTemp" type="number" value="15" step="1"></label>
+        <label for="bAlt">Rakım (m)<input id="bAlt" type="number" value="100" step="50"></label>
+        <label for="bKill">Vuruş bölgesi çapı (cm)<input id="bKill" type="number" value="3" step="0.5" min="1"></label>
+      </div>
+      <p class="small" style="margin-top:10px" id="bNote"></p>
+      <p class="small">Dürbün yüksekliği: namlu merkezinden dürbün merkezine olan dikey mesafe. Cetvelle ölç; yüksek kelepçede genelde 5–6 cm.</p>
+    </div>
+
+    <div class="panel windbox">
+      <div class="windhead">
+        <div>
+          <h3>Rüzgarı otomatik al</h3>
+          <p class="small">Konumundaki anlık rüzgar, sıcaklık ve rakım hava durumu servisinden (Open-Meteo) alınır ve tabloya otomatik yazılır. Açık kaldıkça 10 dakikada bir yenilenir. Konumun sadece hava durumu için gönderilir.</p>
+        </div>
+        <svg id="wCompass" viewBox="-60 -60 120 120" role="img" aria-label="Rüzgar ve atış yönü pusulası"></svg>
+      </div>
+      <div class="fields">
+        <label for="wShot">Atış yönün (hedefe bakış)<select id="wShot">
+          <option value="0">Kuzey</option><option value="45">Kuzeydoğu</option><option value="90">Doğu</option><option value="135">Güneydoğu</option>
+          <option value="180">Güney</option><option value="225">Güneybatı</option><option value="270">Batı</option><option value="315">Kuzeybatı</option>
+        </select></label>
+        <label for="wGround">Arazi<select id="wGround">
+          <option value="0.7">Açık arazi, tarla</option>
+          <option value="0.55">Ağaçlık, çalılık</option>
+          <option value="0.4">Orman içi, korunaklı</option>
+          <option value="1">Düzeltme yok (10 m yükseklik rüzgarı)</option>
+        </select></label>
+        <label for="wCity">Ya da şehir / yer adı<input id="wCity" type="text" placeholder="ör. Bursa ya da Edinburgh"></label>
+      </div>
+      <div class="sim-row" style="margin-top:10px">
+        <button type="button" id="wLoc">Konumumu kullan</button>
+        <button type="button" class="ghost" id="wSearch">Yer adıyla al</button>
+        <button type="button" class="ghost" id="wCompassBtn">Atış yönünü pusuladan al</button>
+        <button type="button" class="ghost" id="wRefresh" hidden>Yenile</button>
+      </div>
+      <div class="sim-row" style="margin-top:8px">
+        <label for="wAuto" style="flex-direction:row;align-items:center;gap:8px;font-size:.9rem"><input id="wAuto" type="checkbox" style="width:auto"> Açılışta konumu ve rüzgarı otomatik al</label>
+      </div>
+      <div class="sim-msg" id="wOut" style="margin-top:10px">Henüz rüzgar alınmadı. Tablo şu an elle girdiğin "Yan rüzgar" değerini kullanıyor.</div>
+      <p class="small">Atış yönünü telefonundaki pusuladan bakarak seç. Program rüzgarın atış yönüne göre ne kadarının yandan estiğini hesaplar. Hava durumu rüzgarı 10 m yükseklikte ölçülür; yerde daha zayıftır, "Arazi" seçimi bunu düzeltir.</p>
+    </div>
+
+    <div class="stats" id="bStats"></div>
+
+    <div class="panel">
+      <h3 style="margin-bottom:6px">Saçmanın yolu</h3>
+      <svg id="bChart" viewBox="0 0 720 230" role="img" aria-label="Mesafeye göre nişan çizgisine göre saçma yüksekliği" style="width:100%;display:block"></svg>
+    </div>
+
+    <div class="grid2">
+      <div class="tablebox" style="max-height:520px">
+        <table>
+          <thead><tr><th>Mesafe</th><th>Vuruş</th><th>Tut</th><th>Klik</th><th>Rüzgar</th><th>Hız</th><th>Enerji</th></tr></thead>
+          <tbody id="bTable"></tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h3 id="rTitle">Retikül görüntüsü</h3>
+        <svg id="reticle" viewBox="-120 -120 240 240" role="img" aria-label="FFP retikülde tutma noktası" style="width:100%;max-width:360px;display:block;margin:8px auto"></svg>
+        <p class="small" id="rText"></p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Sahada düzelt</h3>
+      <p class="small" style="margin:4px 0 10px">Sıfırdan uzak bir mesafede (ör. 50 m) retikül ortasıyla atış yap ve grubun nişan noktasına göre ne kadar aşağıda kaldığını ölç. Program balistik katsayıyı bu sonuca göre ayarlar ve tabloyu yeniler.</p>
+      <div class="fields">
+        <label for="tDist">Atış mesafesi (m)<input id="tDist" type="number" value="50" step="1"></label>
+        <label for="tDrop">Ölçülen vuruş (cm, aşağıdaysa −)<input id="tDrop" type="number" value="" placeholder="ör. -9.5" step="0.1"></label>
+        <label style="justify-content:flex-end"><span>&nbsp;</span><button id="tBtn" type="button">BC'yi ayarla</button></label>
+      </div>
+      <p class="small" id="tOut" style="margin-top:8px"></p>
+    </div>
+  </div>
+</section>
+
+<section id="mesafe">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Sahada kullanım</div>
+      <h2>Mesafeye göre ayar</h2>
+      <p class="lede">Sıfır mesafesinin dışındaki hedeflerde iki yolun var. İkisi de tablodaki aynı değeri kullanır.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>1. Retikülle tutma (hızlı)</h3>
+        <p>Dürbünün FFP olduğu için retikül çizgilerinin değeri her büyütmede aynıdır. Tablodaki <b>Tut</b> değeri kadar retikül çizgisini hedefe koy. Örneğin "▲ 1.2" ise merkezden 1,2 çizgi aşağıdaki işareti hedefe koyarsın, saçma yukarı tutmuş gibi gider. Sahada hızlı atış için en pratik yöntem.</p>
+      </div>
+      <div>
+        <h3>2. Kule çevirme (hassas)</h3>
+        <p>Elevasyon kulesini tablodaki <b>Klik</b> sayısı kadar çevir (yukarı için "UP" yönüne), sonra retikül ortasıyla nişan al. İşin bitince kuleyi 0'a geri döndür. Sabit hedefte ve uzun mesafede daha isabetli.</p>
+      </div>
+      <div>
+        <h3>Mesafeyi bulmak</h3>
+        <p>Yan paralaks düğmesi kaba bir mesafe ölçer gibi çalışır: 20x üstü büyütmede hedefi netleştir, düğmedeki rakam yaklaşık mesafedir. Düğmeyi bilinen mesafelerde (10, 20, 30… m) netleyip bant ve kalemle kendin işaretlersen çok daha doğru olur.</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h3>Retikülle mesafe ölçme</h3>
+        <p class="small" style="margin:4px 0 10px">Boyunu bildiğin bir hedefi retikülde ölç. Mesafe = boy (cm) × 10 ÷ okunan MRAD.</p>
+        <div class="fields">
+          <label for="rSize">Hedef boyu (cm)<input id="rSize" type="number" value="10" step="0.5"></label>
+          <label for="rMil">Retikülde okunan (MRAD)<input id="rMil" type="number" value="2.5" step="0.1"></label>
+        </div>
+        <div class="out"><div class="big"><strong id="rDist">40 m</strong><em>tahmini mesafe</em></div></div>
+        <p class="small">MOA retikülde: mesafe = boy (cm) × 34,4 ÷ okunan MOA.</p>
+      </div>
+      <div class="panel">
+        <h3>Diğer etkenler</h3>
+        <ul class="small" style="padding-left:18px;margin:6px 0 0;display:flex;flex-direction:column;gap:6px">
+          <li><b>Rüzgar:</b> Tablodaki rüzgar sütunu, girdiğin hızda tam yandan esen rüzgarın saçmayı ne kadar sürüklediğini gösterir. Rüzgar sağdan esiyorsa sağa tut.</li>
+          <li><b>Yukarı/aşağı açılı atış:</b> Ağaç tepesine ya da aşağıya atışta gerçek mesafe yerine yatay mesafeyi kullan. Saçma biraz yüksek vurur.</li>
+          <li><b>Sıcaklık:</b> Soğukta hava yoğunlaşır, saçma biraz daha fazla düşer. Tabloyu o günün sıcaklığıyla yenile.</li>
+          <li><b>Paralaks:</b> Her atışta paralaksı hedef mesafesine ayarla. Başını hafif oynattığında retikül hedef üzerinde kaymıyorsa doğrudur.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sacma">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Namlun hangisini seviyor</div>
+      <h2>Saçma seçimi</h2>
+      <p class="lede">Her namlu farklı saçmayı sever; bunu ancak atarak öğrenirsin. Sıfırlamadan önce 30 m'de her saçmadan 5'er atışlık 2 grup at, en büyük grubun çapını (en uzak iki deliğin merkezleri arası, mm) yaz. En küçük grup senin saçman.</p>
+    </div>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Saçma</th><th>Ağırlık</th><th>BC (G1)</th><th>Tah. hız</th><th>30 m enerji</th><th>Grup çapı (mm)</th><th></th></tr></thead>
+        <tbody id="pTable"></tbody>
+      </table>
+    </div>
+    <div class="note"><b>Referans hız:</b> <span id="refText"></span> Diğer saçmaların hızı buna göre tahmin edilir. Bir kronograf (hız ölçer) ile gerçek hızı ölçüp mesafe tablosuna girersen sonuçlar çok daha doğru olur.</div>
+    <div class="note warn"><b>Ağır slug'lara dikkat (32–46 gr).</b> Slug'lar namlu yiv bükümüne (twist) duyarlıdır. Hedef kağıdında yuvarlak değil uzunlamasına, yan yatmış delikler görürsen o slug bu namluda dengesizdir; kullanma. "Tahmin" etiketli BC değerleri üretici verisi değildir, sahada düzeltme ile doğrula.</div>
+  </div>
+</section>
+
+<section id="yurtdisi">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Yalnızca havalı tüfekle avın yasal olduğu ülkelerde</div>
+      <h2>Yurt dışında av: hangi saçma hangi hayvana</h2>
+      <p class="lede">Türkiye'de havalı tüfekle av yasaktır. Bu bölüm, avın yasal olduğu bir ülkede elindeki saçmalardan hangisini hangi hayvana, en fazla kaç metreden kullanacağını gösterir. Mesafeler tahmini hız ve enerjiye, grup testi yaptıysan senin grup çaplarına göre hesaplanır.</p>
+    </div>
+    <div class="note warn"><b>Gitmeden önce kontrol et.</b>
+      <ul class="small" style="margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px">
+        <li><b>Güç sınırı:</b> Puncher Mega 6.35 yaklaşık 50–65 J üretir. Birçok ülkede bu güçte havalı tüfek ruhsat ister (ör. İngiltere'de 16 J üstü ateşli silah ruhsatı gerekir, Almanya'da 7,5 J üstü ruhsat ister).</li>
+        <li><b>Tür ve sezon:</b> O ülkede hangi hayvanın, hangi aylarda, havalı tüfekle avlanabildiğini yazılı olarak öğren. Av lisansı ve arazi sahibinin izni gerekir.</li>
+        <li><b>Yolculuk:</b> Tüfeği yurt dışına çıkarmak ve o ülkeye sokmak için izin gerekir. Havayolları PCP tüpünün tamamen boşaltılmasını ister; saçma taşıma kuralını havayoluna sor. Türkiye'den çıkışta ve dönüşte gümrükte beyan et.</li>
+      </ul>
+    </div>
+    <div class="note small"><b>Her av türü için geçerli kurallar:</b> Sadece duran hayvana ateş et. Mesafeyi paralaks düğmesiyle ya da mesafe ölçerle bul. Emin değilsen atma. Gövdeye değil, kafaya (veya belirtilen bölgeye) nişan al. Ağaçtaki kuşa yukarı doğru atışta saçma yüzlerce metre gidebilir; arkasında dal ve gövde olmayan kuşa ateş etme.</div>
+    <div class="avgrid" id="avGrid"></div>
+    <p class="small">Enerji alt sınırları ve mesafe üst sınırları yaygın av önerilerine dayanan genel değerlerdir, yasal sınır değildir. Saçma seçimi bölümüne grup çaplarını girersen "en fazla mesafe" senin isabetine göre hesaplanır: grubun vuruş bölgesinin %80'ine sığdığı son mesafe.</p>
+  </div>
+</section>
+
+<section id="guvenlik">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Her atıştan önce</div>
+      <h2>Güvenlik</h2>
+    </div>
+    <div class="cols small">
+      <div><ul>
+        <li>Hedefin arkasında saçmayı durduracak bir tutucu (kutu, toprak set) olsun. Taş ve metal yüzeyden seken saçma geri döner.</li>
+        <li>Lazeri asla bir insanın ya da hayvanın gözüne tutma. Lazer namludayken atış yapma.</li>
+      </ul></div>
+      <div><ul>
+        <li>Tüpü kılavuzda yazan maksimum basıncın üstünde doldurma.</li>
+        <li>Ayar yaparken tüfeği boşalt ve emniyete al. Namluyu her zaman güvenli yöne tut.</li>
+      </ul></div>
+      <div><ul>
+        <li>Türkiye'de havalı tüfekle av yasaktır; ülkede yalnızca hedef atışı yap. Yurt dışında o ülkenin av ve silah kurallarına uy.</li>
+        <li>Göz koruması kullan; seken saçma ve kırılan hedef parçası göze gelebilir.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Hesaplar G1 sürüklenme modeli ve tahmini değerlerle yapılır; kesin sonuç her zaman hedef kağıdındadır. Hız ve BC değerlerini kendi ölçümlerinle güncelle.</div></footer>
+
+<script>
+(function(){
+const GR=6.479891e-5;
+// ad, grain, BC (G1), kaynak: "veri" yaygın ölçüm / "tahmin"
+const PELLETS=[
+  {n:"JSB Exact King",gr:25.39,bc:0.040,src:"veri"},
+  {n:"H&N Baracuda Hunter",gr:31.02,bc:0.042,src:"veri"},
+  {n:"JSB Hades",gr:26.54,bc:0.034,src:"veri"},
+  {n:"H&N Slug HP II",gr:32,bc:0.080,src:"tahmin"},
+  {n:"Skypellets Hunter Premium",gr:44,bc:0.075,src:"tahmin"},
+  {n:"Spot On Zeus",gr:39,bc:0.070,src:"tahmin"},
+  {n:"Spot On Ghost",gr:32,bc:0.060,src:"tahmin"},
+  {n:"Spot On Hercules",gr:44,bc:0.075,src:"tahmin"},
+  {n:"Spot On Mercur46",gr:46,bc:0.080,src:"tahmin"},
+  {n:"H&N Baracuda Hunter",gr:27.47,bc:0.038,src:"tahmin"},
+  {n:"Hatsan Flash",gr:32,bc:0.050,src:"tahmin"}
+];
+const REF={i:0,v:265}; // JSB King 25,39 gr için varsayılan tahmini hız
+const vFor=p=>Math.round(REF.v*Math.pow(PELLETS[REF.i].gr/p.gr,0.4));
+const $=id=>document.getElementById(id);
+const fmt=(x,d=1)=>(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace(".",",");
+const sgn=(x,d=1)=>(x>0?"+":x<0?"−":"")+fmt(Math.abs(x),d);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- G1 ---------- */
+const GM=[0,.05,.1,.15,.2,.25,.3,.35,.4,.45,.5,.55,.6,.7,.725,.75,.775,.8,.825,.85,.875,.9,.925,.95,.975,1];
+const GC=[.2629,.2558,.2487,.2413,.2344,.2278,.2214,.2155,.2104,.2061,.2032,.2020,.2034,.2165,.2230,.2313,.2417,.2546,.2706,.2901,.3136,.3415,.3734,.4084,.4448,.4805];
+function cd(m){if(m>=1)return GC[GC.length-1];for(let i=1;i<GM.length;i++){if(m<=GM[i]){const f=(m-GM[i-1])/(GM[i]-GM[i-1]);return GC[i-1]+f*(GC[i]-GC[i-1]);}}return GC[0];}
+
+function env(T,alt){return{rho:1.225*Math.exp(-alt/8434)*(288.15/(273.15+T)),c:331.3*Math.sqrt(1+T/273.15)};}
+
+// açı theta ile atış; maxX'e kadar her 1 m'de kayıt
+function fly(o,theta,maxX){
+  const dt=0.0002,k=Math.PI/8*o.rho/(o.bc*703.0696);
+  let x=0,y=0,vx=o.v0*Math.cos(theta),vy=o.v0*Math.sin(theta),t=0,next=0;const out=[];
+  let px=0,py=0,pv=o.v0,pt=0;
+  while(next<=maxX&&t<4){
+    const v=Math.hypot(vx,vy);
+    if(x>=next){const f=x>px?(next-px)/(x-px):0;out.push({x:next,y:py+f*(y-py),v:pv+f*(v-pv),t:pt+f*(t-pt)});next+=1;continue;}
+    px=x;py=y;pv=v;pt=t;
+    const a=k*v*v*cd(v/o.c);
+    vx+=-a*vx/v*dt;vy+=(-a*vy/v-9.80665)*dt;x+=vx*dt;y+=vy*dt;t+=dt;
+  }
+  return out;
+}
+function solve(o,zero,maxX){
+  let lo=-0.02,hi=0.06;
+  for(let i=0;i<40;i++){const m=(lo+hi)/2;const r=fly(o,m,zero);const p=r[r.length-1].y-o.h;if(p>0)hi=m;else lo=m;}
+  return fly(o,(lo+hi)/2,maxX);
+}
+
+/* ---------- Klik hesaplayıcı ---------- */
+function cmPerClick(d,u){return u==="mrad"?d*0.01:d*0.02908/4;}
+function renderCorr(){
+  const d=+$("cDist").value||0,u=$("cUnit").value,v=+$("cV").value||0,h=+$("cH").value||0;
+  const cpc=cmPerClick(d,u);
+  const nv=cpc?Math.round(Math.abs(v)/cpc):0,nh=cpc?Math.round(Math.abs(h)/cpc):0;
+  const vDir=v<0?"YUKARI (UP)":"AŞAĞI (DOWN)",hDir=h>0?"SOLA (L)":"SAĞA (R)";
+  $("cOut").innerHTML=
+    `<div class="big"><strong>${nv}</strong><em>klik ${v===0?"— yükseklik doğru":"yükseklik kulesi "+vDir}</em></div>`+
+    `<div class="big"><strong>${nh}</strong><em>klik ${h===0?"— yan doğru":"yan kule "+hDir}</em></div>`+
+    `<div class="small">${d} m'de 1 klik ≈ ${fmt(cpc*10,1)} mm vuruşu kaydırır. Kule ok yönü saçmanın gideceği yönü gösterir.</div>`;
+  // hedef
+  const s=10;let g="";
+  g+=`<rect x="-105" y="-105" width="210" height="210" fill="var(--tgt)" stroke="var(--line)"/>`;
+  for(let i=-10;i<=10;i++){const w=i%5===0?0.6:0.25;g+=`<line x1="${i*s}" y1="-100" x2="${i*s}" y2="100" stroke="var(--line)" stroke-width="${w}"/><line x1="-100" y1="${i*s}" x2="100" y2="${i*s}" stroke="var(--line)" stroke-width="${w}"/>`;}
+  [80,55,30,10].forEach((r,i)=>g+=`<circle r="${r}" fill="none" stroke="var(--tgt-ring)" stroke-width="${i===3?1.2:0.7}"/>`);
+  g+=`<circle r="3" fill="var(--tgt-ring)"/>`;
+  const cx=Math.max(-100,Math.min(100,h*s)),cy=Math.max(-100,Math.min(100,-v*s));
+  g+=`<line x1="${cx}" y1="${cy}" x2="0" y2="0" stroke="var(--brass)" stroke-dasharray="3 3" stroke-width="1"/>`;
+  g+=`<circle cx="${cx}" cy="${cy}" r="6" fill="var(--warn)"/>`;
+  [[-1.6,-1],[1.8,1.2],[0.4,-1.9],[-0.9,1.5],[0.6,0.4]].forEach(([a,b])=>g+=`<circle cx="${cx+a*5}" cy="${cy+b*5}" r="2.4" fill="none" stroke="var(--warn)" stroke-width="0.8"/>`);
+  g+=`<text x="-100" y="-90" font-size="8" fill="var(--muted)">yukarı</text>`;
+  $("cTarget").innerHTML=g;
+}
+
+/* ---------- Balistik ---------- */
+let rows=[],selD=null;
+function opts(){
+  const T=+$("bTemp").value||15,alt=+$("bAlt").value||0,e=env(T,alt);
+  return{v0:+$("bV").value||1,bc:Math.max(0.005,+$("bBC").value||0.04),h:(+$("bH").value||5)/100,rho:e.rho,c:e.c,
+    gr:PELLETS[+$("bPellet").value].gr,zero:Math.max(5,+$("bZero").value||30),unit:$("bUnit").value,
+    wind:(+$("bWind").value||0)/3.6,max:Math.min(150,Math.max(20,+$("bMax").value||80)),kill:+$("bKill").value||3};
+}
+function compute(o){
+  const r=solve(o,o.zero,o.max);
+  const m=o.gr*GR;
+  return r.map(p=>{
+    const path=(p.y-o.h)*100; // cm, + = nişan çizgisi üstü
+    const mrad=p.x>0?-path/(p.x*0.1):0;
+    const moa=mrad*3.43775;
+    const clicks=o.unit==="mrad"?mrad/0.1:moa*4;
+    const drift=o.wind*(p.t-p.x/o.v0)*100;
+    return{d:p.x,path,hold:o.unit==="mrad"?mrad:moa,clicks,drift,driftHold:p.x>0?(o.unit==="mrad"?drift/(p.x*0.1):drift/(p.x*0.1)*3.43775):0,v:p.v,E:0.5*m*p.v*p.v};
+  });
+}
+function renderBal(){
+  const o=opts();rows=compute(o);
+  const uL=o.unit==="mrad"?"MRAD":"MOA";
+  // yakın sıfır ve PBR
+  let near=null;for(let i=1;i<rows.length&&rows[i].d<o.zero;i++){if(rows[i-1].path<0&&rows[i].path>=0){near=rows[i].d;break;}}
+  const half=o.kill/2;let a=null,b=null;
+  for(const r of rows){if(r.d<3)continue;if(Math.abs(r.path)<=half){if(a===null)a=r.d;b=r.d;}else if(a!==null&&r.path<-half)break;}
+  const peak=rows.reduce((m,r)=>r.d<=o.zero&&r.path>m.path?r:m,{path:-1e9,d:0});
+  const z=rows.find(r=>r.d===o.zero)||rows[rows.length-1];
+  $("bStats").innerHTML=
+    `<div><b>${near?near+" m":"—"}</b><span>Yakın sıfır: saçma nişan çizgisini ilk kez burada keser</span></div>`+
+    `<div><b>${o.zero} m</b><span>Uzak sıfır: senin sıfırladığın mesafe</span></div>`+
+    `<div><b>${a!==null?a+"–"+b+" m":"—"}</b><span>Bu aralıkta ${fmt(o.kill,1)} cm'lik bölgeye ortadan nişan alarak vurursun</span></div>`+
+    `<div><b>${fmt(z.E,1)} J</b><span>${o.zero} m'de enerji · en yüksek nokta ${sgn(peak.path)} cm (${peak.d} m)</span></div>`;
+  // tablo
+  const step=5;let h="";
+  rows.filter(r=>r.d>0&&(r.d%step===0||r.d===o.zero||r.d===near)).forEach(r=>{
+    if(r.d!==o.zero&&r.d!==near&&r.d%step) return;
+    const cls=Math.abs(r.path)<0.25?"":(r.path<0?"lo":"hi");
+    const hold=Math.abs(r.hold)<0.05?"0":(r.hold>0?"▲ ":"▼ ")+fmt(Math.abs(r.hold),1);
+    const cl=Math.round(r.clicks);
+    h+=`<tr data-d="${r.d}" class="${r.d===o.zero?"zero ":""}${r.d===selD?"sel":""}"><td>${r.d} m</td><td class="${cls}">${sgn(r.path)} cm</td><td>${hold}</td><td>${cl===0?"0":(cl>0?"↑ ":"↓ ")+Math.abs(cl)}</td><td>${fmt(Math.abs(r.drift),1)} cm</td><td>${Math.round(r.v)}</td><td>${fmt(r.E,1)}</td></tr>`;
+  });
+  $("bTable").innerHTML=h;
+  $("bNote").innerHTML=`Tut: retikülde ${uL} olarak · Klik: ${o.unit==="mrad"?"0,1 MRAD":"1/4 MOA"} · ↑ yukarı çevir · Rüzgar: ${fmt(o.wind*3.6,0)} km/s tam yan rüzgarda sürüklenme. ${PELLETS[+$("bPellet").value].src==="tahmin"?'<span class="pill est">BC tahmini</span>':""}`;
+  drawChart(o,near);
+  if(selD===null||selD>o.max)selD=Math.min(50,o.max);
+  drawReticle(o);
+}
+function drawChart(o,near){
+  const W=720,H=230,L=48,R=12,T=14,B=30;
+  const maxD=o.max;const ys=rows.map(r=>r.path);
+  let yMax=Math.max(2,...ys),yMin=Math.min(-2,...ys);
+  const niceStep=v=>{const c=[1,2,5,10,20,50];return c.find(s=>v/s<=6)||100;};
+  const ystep=niceStep(yMax-yMin);yMax=Math.ceil(yMax/ystep)*ystep;yMin=Math.floor(yMin/ystep)*ystep;
+  const X=d=>L+(d/maxD)*(W-L-R),Y=v=>T+(yMax-v)/(yMax-yMin)*(H-T-B);
+  let g="";
+  for(let v=yMin;v<=yMax+1e-9;v+=ystep){g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="${v===0?0:1}"/><text x="${L-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="var(--muted)">${v>0?"+":""}${v}</text>`;}
+  const xs=maxD>100?20:10;
+  for(let d=0;d<=maxD;d+=xs)g+=`<text x="${X(d)}" y="${H-10}" font-size="11" text-anchor="middle" fill="var(--muted)">${d}</text>`;
+  g+=`<text x="${W-R}" y="${H-10}" font-size="11" text-anchor="end" fill="var(--muted)" dx="0" dy="-14">m</text>`;
+  const half=o.kill/2;
+  g+=`<rect x="${L}" y="${Y(half)}" width="${W-L-R}" height="${Y(-half)-Y(half)}" fill="var(--accent)" opacity="0.12"/>`;
+  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="6 4"/>`;
+  g+=`<text x="${W-R}" y="${Y(0)-6}" font-size="11" text-anchor="end" fill="var(--ink)">nişan çizgisi</text>`;
+  const pts=rows.map(r=>`${X(r.d).toFixed(1)},${Y(r.path).toFixed(1)}`).join(" ");
+  g+=`<polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
+  [near,o.zero].forEach(d=>{if(d)g+=`<circle cx="${X(d)}" cy="${Y(0)}" r="4.5" fill="var(--brass)"/><text x="${X(d)}" y="${Y(0)+18}" font-size="11" text-anchor="middle" fill="var(--brass)">${d} m</text>`;});
+  g+=`<text x="${L}" y="${T-2}" font-size="11" fill="var(--muted)">cm</text>`;
+  $("bChart").innerHTML=g;
+}
+function drawReticle(o){
+  const r=rows.find(x=>x.d===selD)||rows[rows.length-1];
+  const uL=o.unit==="mrad"?"MRAD":"MOA";
+  const per=o.unit==="mrad"?18:5.2; // px per unit
+  const maxU=o.unit==="mrad"?6:20,minor=o.unit==="mrad"?0.5:2,major=o.unit==="mrad"?1:4;
+  let g=`<circle r="116" fill="var(--tgt)" stroke="var(--tgt-ring)" stroke-width="2"/>`;
+  g+=`<line x1="-116" y1="0" x2="116" y2="0" stroke="var(--tgt-ring)" stroke-width="1"/><line x1="0" y1="-116" x2="0" y2="116" stroke="var(--tgt-ring)" stroke-width="1"/>`;
+  for(let u=minor;u<=maxU+1e-9;u+=minor){const isM=Math.abs(u/major-Math.round(u/major))<1e-6,l=isM?7:4,p=u*per;
+    if(p>110)break;
+    g+=`<line x1="${-l}" y1="${p}" x2="${l}" y2="${p}" stroke="var(--tgt-ring)" stroke-width="1"/><line x1="${-l}" y1="${-p}" x2="${l}" y2="${-p}" stroke="var(--tgt-ring)" stroke-width="1"/><line x1="${p}" y1="${-l}" x2="${p}" y2="${l}" stroke="var(--tgt-ring)" stroke-width="1"/><line x1="${-p}" y1="${-l}" x2="${-p}" y2="${l}" stroke="var(--tgt-ring)" stroke-width="1"/>`;
+    if(isM&&p<100)g+=`<text x="10" y="${p+3}" font-size="8" fill="var(--muted)">${u}</text>`;}
+  // tutma noktası: retikülde hedefe konacak işaret (aşağıda = yukarı tutma)
+  const hx=Math.max(-110,Math.min(110,r.driftHold*per*(o.unit==="mrad"?1:1))),hy=Math.max(-110,Math.min(110,r.hold*per));
+  // rüzgar soldan/sağdan: varsayılan sağdan esen rüzgar -> saçma sola kayar -> sağa tut -> retikülde soldaki işaret hedefe
+  const hxx=windFromLeft?Math.abs(hx):-Math.abs(hx);
+  g+=`<circle cx="${hxx}" cy="${hy}" r="9" fill="none" stroke="var(--warn)" stroke-width="2.2"/><circle cx="${hxx}" cy="${hy}" r="2" fill="var(--warn)"/>`;
+  $("reticle").innerHTML=g;
+  $("rTitle").textContent=`Retikül görüntüsü · ${r.d} m`;
+  const hv=Math.abs(r.hold)<0.05?"Merkezle nişan al":(r.hold>0?`Merkezin ${fmt(r.hold,1)} ${uL} altındaki işareti hedefe koy (yukarı tutma)`:`Merkezin ${fmt(-r.hold,1)} ${uL} üstündeki işareti hedefe koy (aşağı tutma)`);
+  $("rText").innerHTML=`${hv}. Rüzgar ${windFromLeft?"soldan":"sağdan"} ${fmt(o.wind*3.6,0)} km/s eserse ek olarak ${fmt(Math.abs(r.driftHold),1)} ${uL} ${windFromLeft?"sola":"sağa"} tut (kırmızı halka). Kule ile: ${Math.round(Math.abs(r.clicks))} klik ${r.clicks>=0?"yukarı":"aşağı"}.`;
+}
+$("bTable").addEventListener("click",e=>{const tr=e.target.closest("tr");if(!tr)return;selD=+tr.dataset.d;
+  document.querySelectorAll("#bTable tr").forEach(x=>x.classList.toggle("sel",x===tr));drawReticle(opts());});
+
+function setPellet(i){const p=PELLETS[i];$("bV").value=vFor(p);$("bBC").value=p.bc;}
+// sahada düzeltme
+$("tBtn").addEventListener("click",()=>{
+  const o=opts(),D=+$("tDist").value,meas=parseFloat(String($("tDrop").value).replace(",","."));
+  if(!(D>o.zero+5)||isNaN(meas)){$("tOut").textContent=`Sıfır mesafesinden en az 5 m uzak bir mesafe (ör. ${o.zero+20} m) ve ölçülen vuruşu gir.`;return;}
+  if(D>o.max){$("bMax").value=Math.min(150,Math.ceil(D/5)*5);}
+  let lo=0.008,hi=0.3;const at=bc=>{const r=solve(Object.assign({},o,{bc}),o.zero,D);return(r[r.length-1].y-o.h)*100;};
+  if(meas<at(lo)||meas>at(hi)){$("tOut").textContent="Bu sonuç BC ile açıklanamıyor. Önce hızı (kronografla) ve sıfırı kontrol et.";return;}
+  for(let i=0;i<30;i++){const m=(lo+hi)/2;if(at(m)<meas)lo=m;else hi=m;}
+  const bc=(lo+hi)/2,old=o.bc;$("bBC").value=bc.toFixed(3);
+  const i=+$("bPellet").value;PELLETS[i].bc=+bc.toFixed(3);saveBC();renderBal();renderPellets();
+  $("tOut").textContent=`BC ${fmt(old,3)} → ${fmt(bc,3)} olarak güncellendi. Bu saçma için tarayıcında saklandı.`;
+});
+function saveBC(){store.set("bcOverrides",PELLETS.map(p=>p.bc));}
+const ov=store.get("bcOverrides");if(Array.isArray(ov)&&ov.length===PELLETS.length)ov.forEach((b,i)=>{if(b>0)PELLETS[i].bc=b;});
+
+/* ---------- Saçma tablosu ---------- */
+let groups=store.get("groups")||{};
+function renderPellets(){
+  const base=opts();
+  const vals=Object.values(groups).map(Number).filter(x=>x>0);const best=vals.length?Math.min(...vals):null;
+  let h="";
+  PELLETS.forEach((p,i)=>{
+    const v=vFor(p);const r=compute(Object.assign({},base,{v0:v,bc:p.bc,gr:p.gr,zero:base.zero,max:30}));const e=r[r.length-1].E;
+    const g=groups[i]||"";
+    h+=`<tr data-i="${i}"><td>${p.n} ${p.src==="tahmin"?'<span class="pill est">tahmin</span>':""}</td><td>${fmt(p.gr,2)} gr</td><td>${fmt(p.bc,3)}</td><td>${v} m/s</td><td>${fmt(e,1)} J</td>`+
+       `<td style="width:120px"><input id="g${i}" type="number" min="0" step="0.5" value="${g}" aria-label="${p.n} grup çapı" style="width:90px"></td>`+
+       `<td>${best!==null&&+g===best?'<span class="pill best">en iyi</span>':`<button class="ghost" type="button" data-use="${i}">Tabloda aç</button>`}</td></tr>`;
+  });
+  $("pTable").innerHTML=h;
+  $("refText").textContent=`${PELLETS[REF.i].n} ${fmt(PELLETS[REF.i].gr,2)} gr için ${REF.v} m/s varsayıldı (fabrika değeri değil).`;
+}
+$("pTable").addEventListener("change",e=>{if(e.target.id&&e.target.id[0]==="g"){const i=e.target.id.slice(1);const v=parseFloat(e.target.value);if(v>0)groups[i]=v;else delete groups[i];store.set("groups",groups);renderPellets();renderAv();}});
+$("pTable").addEventListener("click",e=>{const b=e.target.closest("[data-use]");if(!b)return;const i=+b.dataset.use;$("bPellet").value=i;setPellet(i);renderBal();location.hash="balistik";});
+
+/* ---------- Mesafe ölçme ---------- */
+function renderRange(){const s=+$("rSize").value||0,m=+$("rMil").value||0;$("rDist").textContent=m>0?Math.round(s*10/m)+" m":"—";}
+
+/* ---------- Görsel rehber ---------- */
+const INK="var(--ink)",MUT="var(--muted)",LINE="var(--line)",ACC="var(--accent)",BR="var(--brass)",RED="var(--warn)",TGT="var(--tgt)",RING="var(--tgt-ring)";
+function rifle(){ // yan görünüş, 420x150 koordinat
+  return `<g>
+  <path d="M10 92 L120 78 L150 78 L158 104 L128 108 L78 126 L14 130 Z" fill="${BR}" opacity=".85"/>
+  <rect x="148" y="72" width="92" height="22" rx="3" fill="${INK}"/>
+  <path d="M176 94 q6 18 18 18 l4 -4 q-10 -2 -12 -14z" fill="${INK}"/>
+  <path d="M196 94 v14 q6 6 14 0" fill="none" stroke="${INK}" stroke-width="2.5"/>
+  <rect x="240" y="86" width="120" height="11" rx="5" fill="${MUT}"/>
+  <rect x="240" y="74" width="168" height="7" rx="2" fill="${INK}"/>
+  <rect x="188" y="58" width="10" height="16" fill="${MUT}"/><rect x="270" y="58" width="10" height="16" fill="${MUT}"/>
+  <rect x="166" y="44" width="148" height="14" rx="7" fill="${INK}"/>
+  <path d="M296 40 h34 v22 h-34 z" fill="${INK}"/>
+  <path d="M150 42 h22 v18 h-22 z" fill="${INK}"/>
+  <rect x="226" y="32" width="14" height="13" rx="2" fill="${ACC}"/>
+  <circle cx="246" cy="51" r="7" fill="${ACC}"/>
+  </g>`;
+}
+function scope(inner,clipId){
+  return `<defs><clipPath id="${clipId}"><circle r="92"/></clipPath></defs>
+  <circle r="96" fill="${INK}"/><g clip-path="url(#${clipId})"><rect x="-100" y="-100" width="200" height="200" fill="${TGT}"/>${inner}</g>`;
+}
+function reticle(per=14,col=RING){
+  let g=`<line x1="-92" y1="0" x2="92" y2="0" stroke="${col}" stroke-width="1.2"/><line x1="0" y1="-92" x2="0" y2="92" stroke="${col}" stroke-width="1.2"/>`;
+  for(let i=1;i<=6;i++){const p=i*per;g+=`<line x1="-5" y1="${p}" x2="5" y2="${p}" stroke="${col}"/><line x1="-5" y1="${-p}" x2="5" y2="${-p}" stroke="${col}"/><line x1="${p}" y1="-5" x2="${p}" y2="5" stroke="${col}"/><line x1="${-p}" y1="-5" x2="${-p}" y2="5" stroke="${col}"/>`;
+    if(i<=5)g+=`<text x="8" y="${p+3}" font-size="7" fill="${col}">${i}</text>`;}
+  return g;
+}
+function bull(r=60){return `<circle r="${r}" fill="none" stroke="${RING}" stroke-width=".8"/><circle r="${r*.6}" fill="none" stroke="${RING}" stroke-width=".8"/><circle r="${r*.25}" fill="${RING}" opacity=".85"/>`;}
+const cap=(x,y,t,anchor="middle",col=MUT)=>`<text x="${x}" y="${y}" font-size="12" text-anchor="${anchor}" fill="${col}">${t}</text>`;
+
+const SIM={};
+function simInit(k,dist,v,h){SIM[k]={dist,v,h,cv:0,ch:0,shots:[],fresh:false};}
+simInit(7,10,-3.0,2.0);simInit(8,30,1.8,0.6);
+function rnd(){return (Math.random()+Math.random()+Math.random()-1.5)/1.5;}
+function simShoot(k){const s=SIM[k],sp=s.dist<=10?0.35:0.8;s.shots=Array.from({length:5},()=>({x:s.h+rnd()*sp,y:s.v+rnd()*sp}));s.fresh=true;}
+function dial(x,label,clicks,dirTxt){
+  const rot=clicks*6;let t="";for(let i=0;i<40;i++){const a=i*9*Math.PI/180,l=i%5===0?9:5;t+=`<line x1="${Math.sin(a)*(40-l)}" y1="${-Math.cos(a)*(40-l)}" x2="${Math.sin(a)*40}" y2="${-Math.cos(a)*40}" stroke="${INK}" stroke-width="${i%5===0?1.6:.8}"/>`;}
+  return `<g transform="translate(${x},70)"><circle r="44" fill="${TGT}" stroke="${INK}" stroke-width="2"/>
+    <g style="transition:transform .3s" transform="rotate(${rot})">${t}<text y="-20" font-size="10" text-anchor="middle" fill="${INK}">0</text></g>
+    <path d="M0 -52 l-6 -10 h12z" fill="${RED}"/>
+    <text y="62" font-size="11" text-anchor="middle" fill="${MUT}">${label}</text>
+    <text y="78" font-size="12" text-anchor="middle" fill="${INK}" font-weight="600">${Math.abs(clicks)} klik ${clicks===0?"":dirTxt}</text></g>`;
+}
+function simArt(k){
+  const s=SIM[k],S=15;let g=`<svg viewBox="-110 -110 220 220" role="img" aria-label="Sanal hedef ${s.dist} m">`;
+  g+=`<rect x="-108" y="-108" width="216" height="216" fill="${TGT}" stroke="${LINE}"/>`;
+  for(let i=-7;i<=7;i++)g+=`<line x1="${i*S}" y1="-105" x2="${i*S}" y2="105" stroke="${LINE}" stroke-width=".4"/><line x1="-105" y1="${i*S}" x2="105" y2="${i*S}" stroke="${LINE}" stroke-width=".4"/>`;
+  g+=bull(70);
+  s.shots.forEach(p=>{const cx=Math.max(-104,Math.min(104,p.x*S)),cy=Math.max(-104,Math.min(104,-p.y*S));
+    g+=`<circle cx="${cx}" cy="${cy}" r="4.5" fill="${s.fresh?RED:MUT}" opacity="${s.fresh?1:.35}" stroke="${TGT}" stroke-width="1"/>`;});
+  if(s.shots.length&&s.fresh){const mx=s.shots.reduce((a,p)=>a+p.x,0)/5,my=s.shots.reduce((a,p)=>a+p.y,0)/5;
+    g+=`<g stroke="${BR}" stroke-width="1.5"><line x1="${mx*S-9}" y1="${-my*S}" x2="${mx*S+9}" y2="${-my*S}"/><line x1="${mx*S}" y1="${-my*S-9}" x2="${mx*S}" y2="${-my*S+9}"/></g>`;}
+  g+=`<text x="-102" y="-94" font-size="8" fill="${MUT}">${s.dist} m · kare 1 cm</text></svg>`;
+  const u=$("bUnit").value;
+  g+=`<svg viewBox="0 0 320 160" style="margin-top:8px" role="img" aria-label="Kuleler">${dial(85,"Üst kule (yükseklik)",s.cv,s.cv>0?"YUKARI":"AŞAĞI")}${dial(235,"Sağ kule (yan)",s.ch,s.ch>0?"SAĞA":"SOLA")}</svg>`;
+  return g;
+}
+function simPanel(k){
+  const s=SIM[k],u=$("bUnit").value,cpc=cmPerClick(s.dist,u);
+  const b=(a,t)=>`<button type="button" class="ghost" data-sim="${k}" data-a="${a}">${t}</button>`;
+  let msg;
+  if(!s.shots.length)msg=`Önce <b>5 atış yap</b> düğmesine bas, saçmaların nereye gittiğini gör.`;
+  else if(!s.fresh)msg=`Kuleyi çevirdin. Şimdi tekrar <b>5 atış yap</b> ve sonucu kontrol et.`;
+  else{
+    const mx=s.shots.reduce((a,p)=>a+p.x,0)/5,my=s.shots.reduce((a,p)=>a+p.y,0)/5;
+    const nv=Math.round(Math.abs(my)/cpc),nh=Math.round(Math.abs(mx)/cpc);
+    if(Math.abs(my)<=cpc*2.5+0.25&&Math.abs(mx)<=cpc*2.5+0.25)msg=`<span>Tamam! Grup hedefin ortasında. ${k===7?"10 m kaba sıfır bitti, İleri'ye geç.":"Dürbün 30 m'ye sıfırlandı!"}</span>`;
+    else msg=`Grubun ortası (sarı artı) <b>${fmt(Math.abs(my),1)} cm ${my<0?"aşağıda":"yukarıda"}</b> ve <b>${fmt(Math.abs(mx),1)} cm ${mx>0?"sağda":"solda"}</b>.<br>Yapman gereken: üst kule <b>${nv} klik ${my<0?"YUKARI":"AŞAĞI"}</b>, sağ kule <b>${nh} klik ${mx>0?"SOLA":"SAĞA"}</b>.`;
+  }
+  const ok=msg.startsWith("<span>");
+  return `<div class="sim">
+    <div class="sim-msg ${ok?"ok":""}">${msg}</div>
+    <div class="sim-row"><span class="lbl">Üst kule</span>${b("u1","▲ 1")}${b("u5","▲ 5")}${b("d1","▼ 1")}${b("d5","▼ 5")}</div>
+    <div class="sim-row"><span class="lbl">Sağ kule</span>${b("l1","◀ 1")}${b("l5","◀ 5")}${b("r1","▶ 1")}${b("r5","▶ 5")}</div>
+    <div class="sim-row"><button type="button" data-sim="${k}" data-a="shoot">5 atış yap</button>${b("reset","Baştan başla")}</div>
+    <p class="small">${s.dist} m'de 1 klik vuruşu ${fmt(cpc*10,1)} mm kaydırır (${u==="mrad"?"0,1 MRAD":"1/4 MOA"}).</p></div>`;
+}
+const STEPS=[
+ {t:"Tüfeği sabitle",art:()=>`<svg viewBox="0 0 420 170" role="img" aria-label="Kum torbaları üstünde tüfek">${rifle()}
+   <ellipse cx="330" cy="108" rx="40" ry="14" fill="${MUT}" opacity=".5"/><ellipse cx="60" cy="140" rx="38" ry="12" fill="${MUT}" opacity=".5"/>
+   <line x1="0" y1="152" x2="420" y2="152" stroke="${LINE}" stroke-width="2"/>${cap(330,140,"ön destek")}${cap(60,166,"arka kum torbası")}${cap(233,26,"üst kule","middle",ACC)}</svg>`,
+  l:["Tüfeği masa üstünde, önü sehpa veya kum torbası, dipçiği arkada ikinci bir torba üzerinde olacak şekilde yatır.","Elinle tutmadan durabilmeli. Ayar sırasında tüfek kıpırdamamalı.","Tüp dolu, şarjör çıkarılmış ve emniyet kapalı (atışa kapalı) olsun."],
+  c:"<b>Doğru:</b> Tüfeğe dokunmadan dürbünden bakınca retikül hedefte sabit duruyor."},
+ {t:"Göz mesafesini ayarla",art:()=>`<svg viewBox="-110 -110 220 230" role="img" aria-label="Dürbün görüntüsü kenar gölgesi">${scope(reticle()+`<circle r="96" fill="none" stroke="${INK}" class="a-vig"/>`,"c2")}${cap(0,116,"siyah halka küçülene kadar ileri/geri kaydır")}</svg>`,
+  l:["Büyütmeyi en yükseğe (24) getir.","Normal atış pozisyonunda dürbüne bak.","Kenarlarda siyah halka varsa kelepçeleri hafif gevşetip dürbünü ileri/geri kaydır."],
+  c:"<b>Doğru:</b> Görüntü kenara kadar tam daire, kafanı zorlamadan bakabiliyorsun."},
+ {t:"Retikülü düz yap",art:()=>`<svg viewBox="-110 -110 220 230" role="img" aria-label="Eğik retikülün düzeltilmesi">${scope(`<g class="a-level">${reticle()}</g><line x1="-92" y1="60" x2="92" y2="60" stroke="${ACC}" stroke-dasharray="4 4"/>`,"c3")}${cap(0,116,"dikey çizgi tüfekle tam dik olmalı")}</svg>`,
+  l:["Tüfeği düz zemine koy (varsa ray üstüne su terazisi koy).","Dürbünü kelepçede döndürerek retikülün yatay çizgisini ufka paralel yap.","Kelepçe vidalarını çapraz sırayla azar azar sık."],
+  c:"<b>Doğru:</b> Uzaktaki bir direk veya kapı kenarı retikülün dikey çizgisiyle paralel."},
+ {t:"Retikülü netleştir (diyoptri)",art:()=>`<svg viewBox="-110 -110 220 230" role="img" aria-label="Retikülün netleşmesi">${scope(`<g class="a-blur">${reticle(14,INK)}</g>`,"c4")}${cap(0,116,"göz merceğindeki halkayı çevir")}</svg>`,
+  l:["Açık renk düz bir duvara veya gökyüzüne bak (hedefe değil).","Dürbünün arka ucundaki göz merceği halkasını çevir.","Çizgiler keskinleşince bırak. Bunu bir kez yaparsın."],
+  c:"<b>Doğru:</b> Gözünü açar açmaz retikül çizgileri hemen keskin görünüyor."},
+ {t:"Lazerle kaba ayar",art:()=>`<svg viewBox="0 0 640 240" role="img" aria-label="Lazer ile kaba sıfırlama"><g transform="translate(0,40) scale(.82)">${rifle()}</g>
+   <line x1="336" y1="103" x2="440" y2="103" stroke="${RED}" stroke-width="2" class="a-beam"/><rect x="440" y="30" width="8" height="160" fill="${MUT}" opacity=".6"/>${cap(392,94,"lazer ışını","middle",RED)}${cap(160,210,"lazer namlu ağzında")}
+   <g transform="translate(548,115)">${scope(`<circle cx="0" cy="0" r="5" fill="${RED}"/><circle r="10" fill="${RED}" opacity=".25"/><g class="a-dot">${reticle(12)}</g>`,"c5").replace('r="96"','r="80"').replace('<circle r="92"/>','<circle r="76"/>')}</g>${cap(548,226,"dürbünde: kuleleri çevir, artıyı noktaya getir")}</svg>`,
+  l:["Tüfeğin <b>boş</b> olduğunu kontrol et.","Vormex lazeri adaptörüyle namlu ağzına tak, aç. 10–15 m'deki duvara kırmızı nokta düşsün.","Tüfeğe dokunmadan üst kule ve sağ kuleyi çevirerek retikülün ortasını kırmızı noktaya getir.","<b>Lazeri çıkar.</b>"],
+  c:"<b>Doğru:</b> Retikül ortası kırmızı noktanın tam üstünde. Lazer namludan çıkarıldı."},
+ {t:"10 metrede ilk 5 atış",art:()=>{let g=`<svg viewBox="-110 -110 220 230" role="img" aria-label="Hedefte 5 atış"><rect x="-108" y="-108" width="216" height="216" fill="${TGT}" stroke="${LINE}"/>${bull(70)}`;
+   [[30,45],[42,38],[35,52],[26,40],[38,47]].forEach(([x,y],i)=>g+=`<circle cx="${x}" cy="${y}" r="4.5" fill="${RED}" class="a-pop" style="animation-delay:${i*.6}s"/>`);
+   g+=`<g stroke="${BR}" stroke-width="1.5"><line x1="25" y1="44" x2="43" y2="44"/><line x1="34" y1="35" x2="34" y2="53"/></g><line x1="0" y1="0" x2="34" y2="44" stroke="${BR}" stroke-dasharray="3 3"/>${cap(0,118,"grubun ortası: 3 cm aşağı, 2 cm sağ")}</svg>`;return g;},
+  l:["Hedefi 10 m'ye as. Paralaks düğmesini 10'a getir.","Her seferinde retikülün ortasını hedefin tam merkezine koyarak 5 atış yap.","Tek tek deliklere değil, 5 deliğin <b>ortasına</b> bak. Bu noktanın merkezden kaç cm aşağı/yukarı ve sağa/sola olduğunu cetvelle ölç."],
+  c:"<b>Doğru:</b> 5 delik birbirine yakın (bir bozuk para içine sığıyor). Dağınıksa tüfeği daha sağlam sabitle."},
+ {t:"Kuleyi çevir (10 m deneme)",sim:7,
+  l:["Önce <b>5 atış yap</b>.","Mesajda yazan yöne ve sayıda kuleyi çevir (▲ yukarı, ◀ sola…).","Tekrar 5 atış yap. Grup ortaya gelene kadar tekrarla."],
+  c:"<b>Kural:</b> Kulenin ok yönü saçmanın gideceği yöndür. Grup aşağıdaysa YUKARI (UP), sağdaysa SOLA (L) çevir."},
+ {t:"30 metrede ince ayar",sim:8,
+  l:["Hedefi 30 m'ye taşı, paralaksı 30'a getir.","Aynı işlemi yap: 5 atış, ölç, çevir, tekrar.","Bu sefer grup yukarıda çıkacak; kuleyi AŞAĞI çevireceksin."],
+  c:"<b>Doğru:</b> 30 m'de grup ortası hedef merkezine yarım santimden yakın. Artık dürbünün 30 m'ye sıfırlı."},
+ {t:"Kule skalasını 0'a getir",art:()=>{let t="";for(let i=0;i<40;i++){const a=i*9*Math.PI/180,l=i%5===0?14:8;t+=`<line x1="${Math.sin(a)*(80-l)}" y1="${-Math.cos(a)*(80-l)}" x2="${Math.sin(a)*80}" y2="${-Math.cos(a)*80}" stroke="${INK}" stroke-width="${i%5===0?2:1}"/>`;if(i%5===0)t+=`<text x="${Math.sin(a)*54}" y="${-Math.cos(a)*54+4}" font-size="11" text-anchor="middle" fill="${INK}">${i/10}</text>`;}
+   return `<svg viewBox="-110 -110 220 230" role="img" aria-label="Kule skalasının sıfırlanması"><circle r="88" fill="${TGT}" stroke="${INK}" stroke-width="3"/><g class="a-spin">${t}</g><circle r="16" fill="${MUT}"/><circle r="5" fill="${INK}"/><path d="M0 -94 l-7 -12 h14z" fill="${RED}"/>${cap(0,118,"vidayı gevşet → skalayı 0'a çevir → sık")}</svg>`;},
+  l:["Kulenin üst kapağındaki vidayı (veya kilit halkasını) gevşet.","Ayarı bozmadan sadece skala halkasını çevir, \"0\" yazısı işarete gelsin.","Vidayı sık.","Dürbünün Gen 2 Zero Stop ise: kule başlığının içindeki durdurucuyu da bu sıfır konumunda sabitle. Yöntem modele göre değişir; kutudaki kılavuza bak."],
+  c:"<b>Doğru:</b> Kule 0'da gösteriyor ve atış yine merkeze gidiyor. Başka mesafe için çevirdikten sonra hep 0'a dönersin."},
+ {t:"Uzak hedefte yukarı tut",art:()=>{const o=opts();const r=rows.find(x=>x.d===50)||rows[rows.length-1];const h=Math.max(0,r.hold),per=16;
+   return `<svg viewBox="-110 -110 220 230" role="img" aria-label="Retikülle yukarı tutma">${scope(`<circle r="12" fill="none" stroke="${RED}" stroke-width="2"/><circle r="3" fill="${RED}"/><g class="a-hold" style="--hold:${-h*per}px">${reticle(per)}</g>`,"c10")}${cap(0,118,`${r.d} m: ${fmt(h,1)} çizgi aşağıdaki işaret hedefte`)}</svg>`;},
+  l:["Sıfır mesafesinden uzak hedefte saçma aşağı düşer.","<a href=\"#balistik\">Mesafe tablosunda</a> o mesafenin <b>Tut</b> değerine bak (örnek: ▲ 1,0).","Retikülü yukarı kaldır: merkezin o kadar altındaki işaret hedefin üstüne gelsin, öyle ateş et."],
+  c:"<b>Doğru:</b> Retikül ortası hedefin üstünde, işaret çizgisi hedefte. Saçma düşerek hedefe gelir."}
+];
+let wStep=0;const wDone=new Set();
+function renderWiz(){
+  const s=STEPS[wStep];
+  $("wDots").innerHTML=STEPS.map((x,i)=>`<button type="button" data-w="${i}" class="${i===wStep?"on":wDone.has(i)?"done":""}" aria-label="${i+1}. adım: ${x.t}">${i+1}</button>`).join("");
+  $("wNo").textContent=`Adım ${wStep+1} / ${STEPS.length}`;$("wCount").textContent=`${STEPS.length} adım`;
+  $("wTitle").textContent=s.t;
+  $("wList").innerHTML=s.l.map(x=>`<li>${x}</li>`).join("");
+  $("wCheck").innerHTML=s.c;
+  $("wArt").innerHTML=s.sim?simArt(s.sim):s.art();
+  $("wSim").innerHTML=s.sim?simPanel(s.sim):"";
+  $("wPrev").disabled=wStep===0;$("wNext").textContent=wStep===STEPS.length-1?"Mesafe tablosuna git →":"İleri →";
+}
+$("wDots").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;wStep=+b.dataset.w;renderWiz();});
+$("wPrev").addEventListener("click",()=>{if(wStep>0){wStep--;renderWiz();}});
+$("wNext").addEventListener("click",()=>{wDone.add(wStep);if(wStep<STEPS.length-1){wStep++;renderWiz();$("uygula").scrollIntoView({block:"start"});}else location.hash="balistik";});
+$("wSim").addEventListener("click",e=>{const b=e.target.closest("[data-sim]");if(!b)return;const k=+b.dataset.sim,a=b.dataset.a,s=SIM[k];
+  const cpc=cmPerClick(s.dist,$("bUnit").value);
+  if(a==="shoot")simShoot(k);
+  else if(a==="reset"){simInit(k,s.dist,k===7?-3.0:1.8,k===7?2.0:0.6);}
+  else{const n=+a.slice(1),d=a[0];
+    if(d==="u"){s.v+=n*cpc;s.cv+=n;}if(d==="d"){s.v-=n*cpc;s.cv-=n;}
+    if(d==="r"){s.h+=n*cpc;s.ch+=n;}if(d==="l"){s.h-=n*cpc;s.ch-=n;}
+    s.fresh=false;}
+  renderWiz();});
+$("bUnit").addEventListener("change",renderWiz);
+
+/* ---------- Videolar ---------- */
+const PLAY=`<svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="#fff"/></svg>`;
+const VIDS=[
+ {t:"PCP havalı tüfek nedir, nasıl doldurulur",q:"pcp havalı tüfek nasıl doldurulur yeni başlayanlar",learn:"Tüfeğin tüpüne hava basma, manometre okuma ve güvenli kullanım. Hiç bilmiyorsan buradan başla.",w:["Manometrede hangi bar değerine kadar doldurduğuna bak (kendi kılavuzundaki değeri aşma).","Dolum ucunun nasıl takılıp söküldüğünü izle.","Tüfeğin nasıl emniyete alındığını ve boşaltıldığını öğren."]},
+ {t:"Dürbün montajı: kelepçe ve göz mesafesi",q:"tüfek dürbünü montajı nasıl yapılır kelepçe",learn:"Dürbünün kelepçeyle raya takılması, ileri-geri ayarı ve düz (tesviyeli) oturtulması.",w:["Kelepçe vidalarının çapraz sırayla sıkıldığına dikkat et.","Retikülün dik durması için kullanılan küçük su terazisine bak.","Göz ile dürbün arasındaki mesafenin nasıl ayarlandığını izle."]},
+ {t:"Dürbün düğmeleri ne işe yarar",q:"tüfek dürbünü kullanımı kule paralaks büyütme anlatım",learn:"Yükseklik ve yan kule, paralaks düğmesi, büyütme halkası ve aydınlatmanın ne işe yaradığı. Aşağıdaki katalogla birlikte izle.",w:["Kule üstündeki 'UP' ve 'R' oklarına bak: ok, saçmanın gideceği yön.","Klik sesini ve tık hissini dinle; her tık bir klik.","Diyoptri (göz merceği) ile paralaks düğmesinin farkını not et."]},
+ {t:"Lazerle kaba sıfırlama",q:"dürbün sıfırlama lazeri nasıl kullanılır",learn:"Namluya takılan lazerle dürbünün ilk ayarı. Bu adım saçmayı kağıda getirmek içindir.",w:["Lazerin namlu ağzına nasıl takıldığına bak.","Tüfeğe dokunmadan sadece kulelerin çevrildiğini gör.","Atıştan önce lazerin mutlaka çıkarıldığına dikkat et."]},
+ {t:"Havalı tüfekte atışla sıfırlama",q:"havalı tüfek dürbün sıfırlama nasıl yapılır",learn:"10 m ve 30 m'de grup atışı, grup merkezini ölçme ve klik çevirme. Bu sayfadaki simülatörün gerçek hali.",w:["Tek atışa değil, 3–5 atışlık grubun ortasına göre ayar yapıldığını gör.","Tüfeğin kum torbasında nasıl sabitlendiğine bak.","Kaç klik çevrildiğini ve sonucun nasıl değiştiğini izle."]},
+ {t:"Paralaks ayarı ve mesafe bulma",q:"dürbün paralaks ayarı nasıl yapılır havalı tüfek",learn:"Yan düğmeyle hedefi netleme, paralaksı giderme ve düğmeden yaklaşık mesafe okuma.",w:["Başını hafif oynattığında retikülün hedefte kayıp kaymadığını nasıl kontrol ettiklerine bak.","En yüksek büyütmede netleme yapıldığına dikkat et.","Düğmenin bilinen mesafelerde nasıl işaretlendiğini izle."]},
+ {t:"FFP dürbün ve retikülle yukarı tutma",q:"ffp dürbün nedir mil retikül kullanımı",learn:"Ön odak düzlemli (FFP) retikülde çizgilerin anlamı ve uzak hedefte ne kadar yukarı tutulacağı.",w:["Büyütme değişince retikül çizgilerinin de büyüyüp küçüldüğünü gör.","1 MRAD'ın 10 m'de 1 cm, 50 m'de 5 cm olduğunu not et.","Hedefin üstüne değil, alttaki çizginin hedefe konduğunu izle."]},
+ {t:"Saçma seçimi ve grup testi",q:"havalı tüfek saçma seçimi grup testi 6.35",learn:"Farklı saçmaları aynı mesafede deneyip en iyi grubu veren saçmayı bulma.",w:["Her saçmadan aynı sayıda atış yapıldığına dikkat et.","Grup çapının nasıl ölçüldüğüne bak (en uzak iki delik arası).","Slug ile diabolo saçma farkını not et."]},
+ {t:"Kral Puncher Mega 6.35 inceleme",q:"kral puncher mega 6.35 inceleme",learn:"Kendi tüfeğine özel incelemeler: güç ayarı, şarjör, dolum ve atış testleri.",w:["Varsa güç ayar düğmesinin yerine ve kademelerine bak.","Şarjörün nasıl doldurulup takıldığını izle.","Hangi saçmalarla iyi grup verdiğini not et."]},
+ {t:"Swampdeer dürbün incelemesi",q:"swampdeer hd pro 6-24x50 ffp inceleme",learn:"Kendi dürbün modelinin düğmeleri, aydınlatması ve zero stop ayarı.",w:["Aydınlatma düğmesinin yerine ve pilin nereye takıldığına bak.","Zero stop (sıfır durdurucu) ayarının nasıl yapıldığını izle.","Kule biriminin MRAD mı MOA mı olduğunu kontrol et."]}
+];
+function renderVids(){
+  $("vGrid").innerHTML=VIDS.map((v,i)=>`<div class="vcard"><div class="vh"><span class="play">${PLAY}</span><div><div class="vno">VİDEO ${i+1}</div><h4>${v.t}</h4></div></div>
+   <p>${v.learn}</p><ul>${v.w.map(x=>`<li>${x}</li>`).join("")}</ul>
+   <div class="q">Arama: ${v.q}</div>
+   <a class="vbtn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(v.q)}" target="_blank" rel="noopener">YouTube'da ara ↗</a></div>`).join("");
+}
+
+/* ---------- Dürbün kataloğu ---------- */
+const MT="var(--metal)",MT2="var(--metal2)";const capS=(x,y,t)=>`<text x="${x}" y="${y}" font-size="9" text-anchor="middle" fill="${MUT}">${t}</text>`;
+function knurl(x,y,w,h,vert=true,n=8){let g="";for(let i=1;i<n;i++){if(vert){const xx=x+i*w/n;g+=`<line x1="${xx}" y1="${y+3}" x2="${xx}" y2="${y+h-3}" stroke="var(--surface)" stroke-opacity=".35"/>`;}else{const yy=y+i*h/n;g+=`<line x1="${x+3}" y1="${yy}" x2="${x+w-3}" y2="${yy}" stroke="var(--surface)" stroke-opacity=".35"/>`;}}return g;}
+function dialFace(labels,sub,col=INK){let t=`<circle r="80" fill="${TGT}" stroke="${INK}" stroke-width="3"/>`;
+  for(let i=0;i<50;i++){const a=i*7.2*Math.PI/180,l=i%5===0?12:6;t+=`<line x1="${Math.sin(a)*(78-l)}" y1="${-Math.cos(a)*(78-l)}" x2="${Math.sin(a)*78}" y2="${-Math.cos(a)*78}" stroke="${INK}" stroke-width="${i%5===0?1.8:.8}"/>`;
+    if(i%5===0)t+=`<text x="${Math.sin(a)*54}" y="${-Math.cos(a)*54+4}" font-size="11" text-anchor="middle" fill="${INK}">${labels(i/5)}</text>`;}
+  return t+`<path d="M0 -86 l-7 -12 h14z" fill="${RED}"/>`+(sub||"");}
+const KAT=[
+ {id:"goz",n:1,name:"Göz merceği ve diyoptri",where:"Arka uç, gözüne en yakın kısım",
+  what:"Retikülü (dürbündeki çizgileri) senin gözüne göre netleştirir. Hedefi değil, sadece çizgileri netler.",
+  how:["Hedefe değil, açık renkli düz bir duvara veya gökyüzüne bak.","Göz merceğindeki halkayı yavaşça çevir.","Çizgiler ilk bakışta keskin görünüyorsa bırak. Bunu bir kez yaparsın; gözlük kullanıyorsan gözlükle ayarla."],
+  tip:"Gözünü merceğe yapıştırma. Göz ile mercek arasında yaklaşık 9 cm (bir avuç içi) mesafe olmalı. Hedef bulanıksa bu halkayla değil, yan düğmeyle (6) netlenir.",
+  art:()=>`<svg viewBox="0 0 320 120"><ellipse cx="40" cy="60" rx="18" ry="11" fill="none" stroke="${INK}" stroke-width="2"/><circle cx="44" cy="60" r="6" fill="${INK}"/><rect x="150" y="34" width="150" height="52" rx="8" fill="${MT}"/><rect x="146" y="30" width="20" height="60" rx="4" fill="${MT2}"/>
+   <line x1="62" y1="98" x2="146" y2="98" stroke="${BR}" stroke-width="2"/><path d="M62 98 l8 -5 v10z M146 98 l-8 -5 v10z" fill="${BR}"/>${cap(104,114,"≈ 9 cm göz mesafesi","middle",BR)}${cap(156,22,"diyoptri halkası","middle",ACC)}</svg>`},
+ {id:"buyutme",n:2,name:"Büyütme halkası (6–24x)",where:"Göz merceğinin hemen önü, üstünde küçük çevirme kolu",
+  what:"Görüntüyü 6 ile 24 kat arasında yakınlaştırır. Halkanın üstündeki 6, 8, 10… 24 yazıları büyütmeyi gösterir.",
+  how:["Hedef ararken ve hareketli hedefte 6–10x kullan; görüş alanı geniş olur.","Sıfırlama, grup atışı ve uzak hedefte 16–24x kullan.","Paralaksla mesafe ölçerken en yüksek büyütmeye (24x) getir."],
+  tip:"FFP dürbün olduğu için büyütme değiştirince retikül de birlikte büyür ve küçülür. Bu normaldir; tablodaki tutma değerleri her büyütmede geçerlidir. Yüksek büyütmede nefes ve titreme daha çok görünür.",
+  art:()=>{const v=(k,mag,cx)=>{const s=mag/6;let r=`<circle r="${18*s>60?60:18*s}" fill="none" stroke="${RED}" stroke-width="1.5"/>`;r+=`<line x1="-60" y1="0" x2="60" y2="0" stroke="${RING}"/><line x1="0" y1="-60" x2="0" y2="60" stroke="${RING}"/>`;for(let i=1;i<=6;i++){const p=i*4.5*s;if(p<60)r+=`<line x1="-3" y1="${p}" x2="3" y2="${p}" stroke="${RING}"/>`;}
+     return `<g transform="translate(${cx},68)"><defs><clipPath id="${k}"><circle r="56"/></clipPath></defs><circle r="60" fill="${INK}"/><g clip-path="url(#${k})"><rect x="-60" y="-60" width="120" height="120" fill="${TGT}"/>${r}</g>${cap(0,80,mag+"x")}</g>`;};
+   return `<svg viewBox="0 0 320 160">${v("k6",6,80)}${v("k24",24,240)}</svg>`;}},
+ {id:"govde",n:3,name:"30 mm gövde",where:"Dürbünün ortadaki düz borusu",
+  what:"Dürbünün ana borusu. Çapı 30 mm'dir; kelepçeler bu kısma takılır.",
+  how:["Kelepçe alırken 30 mm iç çaplı halka seç (25,4 mm / 1 inç halka olmaz).","Dürbünü kelepçede ileri-geri kaydırarak göz mesafesini ayarla, sonra sık."],
+  tip:"Gövdeyi kelepçede aşırı sıkma; boru ezilirse iç mekanizma bozulur. Vidaları çapraz sırayla, eşit ve kararında sık."},
+ {id:"yukseklik",n:4,name:"Yükseklik kulesi (üst kule)",where:"Dürbünün tam üstü",
+  what:"Saçmanın vurduğu noktayı yukarı veya aşağı taşır. Her çevirmede hissettiğin \"tık\" bir kliktir. Kule üstündeki ok ve UP yazısı: o yöne çevirirsen saçma yukarı gider.",
+  how:["Kulenin üstünde yazan birime bak: \"0.1 MRAD\" ya da \"1/4 MOA\". Bu sayfadaki hesaplayıcılarda aynı birimi seç.","Sıfırlarken klik hesaplayıcının söylediği kadar, tıkları sayarak çevir.","Sıfırlama bitince kule skalasını 0'a getir (görsel rehber 9. adım).","Gen 2 Zero Stop modellerde: sıfır ayarlandıktan sonra kule 0'ın altına inmez. Uzak hedef için çevirip geri dönerken 0'da kendiliğinden durur."],
+  tip:"Kuleyi sonuna kadar zorlama. Zero Stop ayarının yöntemi modele göre değişir (genelde kule başlığı alyanla sökülür); kutudaki kılavuza bak.",
+  art:()=>`<svg viewBox="-100 -100 200 210">${dialFace(i=>i,"")}<circle r="14" fill="${MT2}"/><text x="0" y="28" font-size="10" text-anchor="middle" fill="${BR}">0.1 MRAD</text><path d="M-38 -26 a46 46 0 0 1 30 -20" fill="none" stroke="${ACC}" stroke-width="3"/><path d="M-8 -46 l-10 -4 l4 10z" fill="${ACC}"/><text x="-40" y="-36" font-size="11" fill="${ACC}" text-anchor="end">UP</text>${capS(0,106,"ok yönü = saçmanın gideceği yön")}</svg>`},
+ {id:"yan",n:5,name:"Yan kule (rüzgar kulesi)",where:"Dürbünün sağ yanı",
+  what:"Saçmanın vurduğu noktayı sağa veya sola taşır. Üstündeki R oku: o yöne çevirirsen saçma sağa gider.",
+  how:["Sıfırlarken grup sağdaysa SOLA, soldaysa SAĞA çevir.","Sıfırlama bittikten sonra bu kuleye pek dokunmazsın."],
+  tip:"Rüzgar için kuleyi çevirmek yerine retikülün yan çizgileriyle rüzgara doğru tutmak daha pratiktir; rüzgar sürekli değişir."},
+ {id:"paralaks",n:6,name:"Yan odak / paralaks düğmesi (SF)",where:"Dürbünün sol yanındaki büyük çark",
+  what:"Hedefi netler ve paralaksı giderir. Paralaks: başını hafif oynattığında retikülün hedef üzerinde kayması. Kısa mesafede atış yapan havalı tüfekte en önemli düğmedir. Üzerindeki 10, 15, 20, 30, 50, 100, ∞ yazıları yaklaşık mesafeyi gösterir.",
+  how:["Büyütmeyi 20–24x yap.","Hedef jilet gibi net olana kadar çarkı çevir.","Başını hafifçe yukarı-aşağı oynat: retikül hedefte kayıyorsa biraz daha çevir, kaymayınca tamam.","Kendi çarkını işaretle: 10, 20, 30, 40, 50 m'de netle ve çarkın yanına bant yapıştırıp kalemle yaz. Sonra hedefi netleyince mesafeyi buradan okursun."],
+  tip:"Üzerindeki fabrika rakamları kesin değildir; kendi işaretlerin çok daha doğrudur.",
+  art:()=>{const L=["10","15","20","25","30","40","50","75","100","∞"];return `<svg viewBox="-100 -100 200 210">${dialFace(i=>L[i]||"","")}<circle r="20" fill="${MT2}"/>${capS(0,106,"çarkı hedef net olana kadar çevir")}</svg>`;}},
+ {id:"isik",n:7,name:"Aydınlatma düğmesi (IR)",where:"SFIR modellerde genelde sol yan çarkın ucunda veya göz merceği tarafında ayrı bir düğme",
+  what:"Retikülü kırmızı (bazı modellerde yeşil) yakar. Sabah, akşam ve ağaç gölgesinde siyah çizgiler görünmediğinde kullanılır. Rakamlar parlaklık seviyesidir; aralarındaki noktalar kapalı konumlardır.",
+  how:["Düğmeyi en düşük seviyeden başlat, çizgiyi görebildiğin en düşük seviyede bırak.","Atış bitince kapalı konuma getir.","Yanmıyorsa düğme kapağını aç, pili kontrol et (bu tip dürbünlerde genelde CR2032 düğme pil)."],
+  tip:"Gündüz aydınlatmaya gerek yok. Fazla parlak retikül hedefi kapatır ve gözü yorar.",
+  art:()=>`<svg viewBox="-100 -100 200 210"><circle r="80" fill="${TGT}" stroke="${INK}" stroke-width="3"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>{const a=i*30*Math.PI/180,lab=i%2?"•":String(i/2+1);return `<text x="${Math.sin(a)*60}" y="${-Math.cos(a)*60+4}" font-size="${i%2?16:13}" text-anchor="middle" fill="${INK}">${lab}</text>`;}).join("")}<circle r="30" fill="${INK}"/><line x1="-24" y1="0" x2="24" y2="0" stroke="${RED}" stroke-width="2"/><line x1="0" y1="-24" x2="0" y2="24" stroke="${RED}" stroke-width="2"/><path d="M0 -86 l-7 -12 h14z" fill="${RED}"/>${capS(0,106,"rakam = parlaklık · nokta = kapalı")}</svg>`},
+ {id:"objektif",n:8,name:"Objektif lens (50 mm)",where:"Ön uç, namlu tarafındaki büyük mercek",
+  what:"Işığı toplar. 50 mm büyük çap, sabah ve akşam karanlığında daha aydınlık görüntü verir.",
+  how:["Taşırken ve dururken kapakları kapalı tut.","Temizlerken önce tozu üfle veya fırçala, sonra mercek bezi kullan.","Güneşlik (varsa) yansımayı ve yağmuru keser; önüne takılır."],
+  tip:"Merceği tişörtle, peçeteyle veya tükürükle silme; kaplamayı çizer."},
+ {id:"retikul",n:9,name:"Retikül (FFP)",where:"Dürbünün içinde; baktığında gördüğün çizgiler",
+  what:"Nişan çizgileri. FFP (ön odak düzlemi) olduğu için çizgiler hedefle birlikte büyür; çizgi aralıklarının değeri her büyütmede aynıdır. Orta noktadan her uzun çizgi 1 MRAD'dır (MOA retikülde değer farklıdır).",
+  how:["1 MRAD = 10 m'de 1 cm, 30 m'de 3 cm, 50 m'de 5 cm demektir.","Uzak hedefte mesafe tablosundaki Tut değeri kadar alttaki çizgiyi hedefe koy.","Rüzgarda yan çizgilerle rüzgarın estiği tarafa tut."],
+  tip:"6x'te çizgiler çok ince görünür. Retikülle tutma yaparken 12x üstü kullan veya aydınlatmayı aç.",
+  art:()=>{let r=`<svg viewBox="-110 -110 220 230"><defs><clipPath id="kr"><circle r="92"/></clipPath></defs><circle r="96" fill="${INK}"/><g clip-path="url(#kr)"><rect x="-100" y="-100" width="200" height="200" fill="${TGT}"/>${reticle(16)}</g>`;
+    r+=`<line x1="22" y1="0" x2="22" y2="16" stroke="${BR}" stroke-width="2"/><text x="28" y="12" font-size="9" fill="${BR}">1 MRAD</text>`;return r+cap(0,116,"10 m=1 cm · 30 m=3 cm · 50 m=5 cm")+`</svg>`;}},
+ {id:"kelepce",n:10,name:"Kelepçe (montaj halkaları)",where:"Dürbünü tüfeğin rayına bağlayan iki halka",
+  what:"Dürbünü tüfeğe sabitler. Bu dürbün için 30 mm halka gerekir.",
+  how:["Tüfeğinin rayına uygun kelepçe al: 11 mm kırlangıç kuyruğu veya 22 mm Picatinny/Weaver. Puncher Mega'nın rayını kontrol et.","Göz rahat hizalanacak en alçak kelepçeyi seç.","Dürbün merkezi ile namlu merkezi arasını cetvelle ölç; bu değeri mesafe tablosundaki Dürbün yüksekliği kutusuna gir."],
+  tip:"Raydaki vidaları da sık; dürbün atışta kayarsa sıfır bozulur. Kelepçenin arkasındaki durdurucu pimi kullan."}
+];
+let katSel="yukseklik";
+function katSvg(){
+  const P=(id,inner)=>`<g class="part${id===katSel?" sel":""}" data-part="${id}">${inner}</g>`;
+  let g=`<text x="12" y="18" font-size="13" fill="${MUT}">↑ tüfeğin sol tarafı</text><text x="12" y="292" font-size="13" fill="${MUT}">↓ tüfeğin sağ tarafı</text>
+   <text x="40" y="216" font-size="13" fill="${MUT}">◀ göz</text><text x="730" y="230" font-size="13" fill="${MUT}" text-anchor="end">namlu ▶</text>`;
+  g+=P("govde",`<rect x="196" y="130" width="384" height="40" fill="${MT}"/><rect x="318" y="116" width="124" height="68" rx="6" fill="${MT}"/>`);
+  g+=P("kelepce",`<rect x="236" y="122" width="26" height="56" rx="3" fill="${BR}" opacity=".75"/><rect x="494" y="122" width="26" height="56" rx="3" fill="${BR}" opacity=".75"/>`);
+  g+=P("goz",`<rect x="40" y="110" width="102" height="80" rx="10" fill="${MT}"/>${knurl(48,110,40,80,true,6)}<ellipse cx="40" cy="150" rx="6" ry="34" fill="${MT2}"/>`);
+  g+=P("buyutme",`<rect x="140" y="118" width="58" height="64" rx="4" fill="${MT2}"/>${knurl(140,118,58,64,true,9)}<rect x="164" y="98" width="10" height="22" rx="3" fill="${MT2}"/>`);
+  g+=P("objektif",`<polygon points="578,130 642,102 642,198 578,170" fill="${MT}"/><rect x="640" y="94" width="92" height="112" rx="10" fill="${MT2}"/><ellipse cx="732" cy="150" rx="6" ry="50" fill="${ACC}" opacity=".5"/>`);
+  g+=P("retikul",`<circle cx="602" cy="150" r="16" fill="none" stroke="${TGT}" stroke-dasharray="3 3"/><line x1="590" y1="150" x2="614" y2="150" stroke="${TGT}"/><line x1="602" y1="138" x2="602" y2="162" stroke="${TGT}"/>`);
+  g+=P("paralaks",`<rect x="342" y="48" width="76" height="70" rx="6" fill="${MT2}"/>${knurl(342,48,76,70,true,10)}`);
+  g+=P("isik",`<rect x="360" y="26" width="40" height="24" rx="4" fill="${MT}"/><circle cx="380" cy="38" r="5" fill="${RED}"/>`);
+  g+=P("yan",`<rect x="356" y="182" width="48" height="52" rx="4" fill="${MT2}"/>${knurl(356,182,48,52,false,7)}`);
+  g+=P("yukseklik",`<circle cx="380" cy="150" r="36" fill="${MT2}"/>${Array.from({length:20},(_,i)=>{const a=i*18*Math.PI/180;return `<line x1="${380+Math.sin(a)*28}" y1="${150-Math.cos(a)*28}" x2="${380+Math.sin(a)*35}" y2="${150-Math.cos(a)*35}" stroke="var(--surface)" stroke-opacity=".5"/>`;}).join("")}<text x="380" y="155" font-size="12" text-anchor="middle" fill="var(--surface)">UP</text>`);
+  const C=[["goz",90,70,90,110],["buyutme",170,252,170,182],["govde",290,252,290,170],["kelepce",546,252,508,178],["yan",430,264,404,222],["yukseklik",486,116,412,140],["paralaks",290,44,342,72],["isik",476,30,400,38],["objektif",688,58,688,94],["retikul",630,258,604,166]];
+  C.forEach(([id,x,y,tx,ty])=>{const p=KAT.find(k=>k.id===id);g+=`<g class="callout${id===katSel?" sel":""}" data-part="${id}"><line x1="${x}" y1="${y}" x2="${tx}" y2="${ty}" stroke="${MUT}" stroke-width="1"/><circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y+4.5}">${p.n}</text></g>`;});
+  $("katSvg").innerHTML=g;
+}
+function renderKat(){
+  katSvg();
+  $("katList").innerHTML=KAT.map(k=>`<button type="button" data-part="${k.id}" class="${k.id===katSel?"on":""}"><i>${k.n}</i>${k.name}</button>`).join("");
+  const k=KAT.find(x=>x.id===katSel);
+  $("katDetail").innerHTML=`<div class="eyebrow">Parça ${k.n} · ${k.where}</div><h3>${k.name}</h3>${k.art?k.art():""}
+    <h4>Ne işe yarar</h4><p>${k.what}</p><h4>Nasıl kullanılır</h4><ol>${k.how.map(x=>`<li>${x}</li>`).join("")}</ol>
+    <div class="note warn"><b>Dikkat:</b> ${k.tip}</div>`;
+}
+document.getElementById("katalog").addEventListener("click",e=>{const t=e.target.closest("[data-part]");if(!t)return;katSel=t.dataset.part;renderKat();
+  if(window.matchMedia("(max-width:860px)").matches)$("katDetail").scrollIntoView({block:"start"});});
+
+/* ---------- Sözlük ---------- */
+const GLOSS=[["Retikül","Dürbünde gördüğün nişan çizgileri (artı işareti ve üstündeki küçük çizgiler)."],["Klik","Kuleyi çevirirken hissettiğin her bir tık. Vuruş noktasını küçük bir miktar kaydırır."],["MRAD (mil)","Açı birimi. 1 MRAD = 100 m'de 10 cm, 10 m'de 1 cm. 0,1 MRAD klik = 10 m'de 1 mm."],["MOA","Başka bir açı birimi. 1 MOA ≈ 100 m'de 2,9 cm. 1/4 MOA klik ≈ 100 m'de 7 mm."],["Sıfır mesafesi","Retikül ortasının tam vurduğu mesafe. Bu programda önerilen 30 m."],["Grup","Aynı noktaya nişan alarak yapılan 3–5 atışın kağıttaki delikleri. Ayar grubun ortasına göre yapılır."],["Paralaks","Başını oynattığında retikülün hedef üzerinde kayması. Yan düğmeyle giderilir."],["FFP","Ön odak düzlemi. Retikül büyütmeyle birlikte büyür; çizgi değerleri her büyütmede aynıdır."],["Tutma (holdover)","Kuleyi çevirmeden, retiküldeki alt çizgiyi hedefe koyarak saçmanın düşüşünü karşılamak."],["Zero Stop","Kulenin sıfırın altına inmesini engelleyen durdurucu. Hep aynı sıfıra dönmeni sağlar."],["Diyoptri","Göz merceğindeki halka. Retikül çizgilerini gözüne göre netler."],["BC (balistik katsayı)","Saçmanın havayı ne kadar iyi yardığı. Büyük BC = daha az yavaşlar, daha az düşer."],["Grain (gr)","Saçma ağırlık birimi. 1 grain ≈ 0,065 gram. 25,39 gr ≈ 1,65 g."],["Joule (J)","Saçmanın enerjisi. Mesafe arttıkça azalır."],["Kronograf","Saçmanın hızını ölçen cihaz. Gerçek hızı bilmek tabloyu çok doğru yapar."],["Regülatör","PCP tüfekte tüp basıncı düşse de her atışta aynı basıncı veren parça; hız sabit kalır."]];
+function renderGloss(){$("gloss").innerHTML=GLOSS.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");}
+
+/* ---------- Yurt dışı av ---------- */
+const AV=[
+ {id:"guvercin",name:"Tahtalı güvercin",kz:3,minE:12,cap:45,p:[2,9,0,1,10],
+  zone:"Kafa ya da yandan kanadın birleştiği yerin hemen önü (kalp-akciğer). Göğsün önünden atışta kursak saçmayı tutabilir.",
+  legal:"Bazı ülkelerde zararlı türü sayılıp izinle avlanır, bazılarında av kuşudur. ABD'de güvercin türlerinin bir kısmı göçmen kuş sayılır ve yalnızca av tüfeğiyle avlanabilir.",
+  art:"bird"},
+ {id:"uveyik",name:"Üveyik",kz:2,minE:10,cap:35,p:[2,9,0],
+  zone:"Sadece kafa. Kuş küçük olduğu için gövdeye atış yaralar ama hemen öldürmez.",
+  legal:"Üveyik (Avrupa kumru türü) nesli azalan bir tür. İngiltere'de koruma altında, birçok AB ülkesinde av yasağı veya kota var. ABD'de üveyik ve kumrular göçmen kuştur ve yalnızca av tüfeğiyle avlanabilir. Büyük ihtimalle gideceğin yerde havalı tüfekle avlanamaz; mutlaka kontrol et.",
+  art:"bird"},
+ {id:"tavsan",name:"Yabani tavşan (küçük, rabbit)",kz:2.5,minE:16,cap:45,p:[1,0,3,6,2],
+  zone:"Kafa: gözün hemen arkası ile kulak dibi arası. Yandan atış en iyisi. Gövdeye atışta tavşan yuvaya kaçıp kaybolur.",
+  legal:"Havalı tüfekle avlanabildiği ülkeler var (ör. İngiltere'de arazi sahibinin izniyle). Güç sınırı ve ruhsat kuralına dikkat et.",
+  art:"rabbit"},
+ {id:"yabantavsani",name:"Yaban tavşanı (büyük, hare)",kz:3,minE:25,cap:35,p:[3,5,7,4,8],
+  zone:"Sadece kafa, yandan. Yaban tavşanı iri ve güçlüdür; gövdeye vurulursa uzağa kaçar.",
+  legal:"Türkiye'deki tavşan bu türdür. Birçok ülkede havalı tüfekle avlanması yasak ya da av örgütlerince önerilmez. Mümkünse av tüfeği kullan. Kullanacaksan sadece ağır saçmalarla ve kısa mesafede.",
+  art:"rabbit"},
+ {id:"ordek",name:"Ördek",kz:3,minE:20,cap:0,p:[],
+  zone:"Önerilmez.",
+  legal:"ABD'de su kuşları federal yasaya göre yalnızca av tüfeğiyle avlanabilir. Avrupa'da da havalı tüfekle su kuşu avı çoğu yerde yasak ya da önerilmez. Suya giren saçma sekip çok uzağa gidebilir, yaralı ördek suya düşüp kaybolur. Ördek için havalı tüfek kullanma.",
+  art:"duck"}
+];
+function avArt(kind,kz){
+  const zone=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${RED}" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${RED}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2" fill="${RED}"/>`;
+  if(kind==="rabbit")return `<svg viewBox="0 0 260 150" role="img" aria-label="Tavşan ve vuruş bölgesi"><ellipse cx="120" cy="100" rx="70" ry="38" fill="${MUT}" opacity=".55"/><circle cx="190" cy="70" r="26" fill="${MUT}" opacity=".7"/><ellipse cx="180" cy="28" rx="7" ry="26" fill="${MUT}" opacity=".7" transform="rotate(-15 180 28)"/><ellipse cx="196" cy="26" rx="7" ry="26" fill="${MUT}" opacity=".7" transform="rotate(8 196 26)"/><circle cx="202" cy="66" r="3.5" fill="${INK}"/><ellipse cx="54" cy="96" rx="10" ry="9" fill="${MUT}" opacity=".7"/>${zone(194,70,13)}${cap(194,140,"vuruş bölgesi ≈ "+fmt(kz,1)+" cm","middle",RED)}</svg>`;
+  if(kind==="duck")return `<svg viewBox="0 0 260 150" role="img" aria-label="Ördek, önerilmez"><ellipse cx="120" cy="96" rx="72" ry="30" fill="${MUT}" opacity=".55"/><circle cx="196" cy="62" r="18" fill="${MUT}" opacity=".7"/><path d="M212 60 l24 4 l-24 6z" fill="${BR}"/><line x1="20" y1="128" x2="240" y2="128" stroke="${ACC}" stroke-width="2" stroke-dasharray="6 5"/><line x1="40" y1="30" x2="220" y2="140" stroke="${RED}" stroke-width="4"/><line x1="220" y1="30" x2="40" y2="140" stroke="${RED}" stroke-width="4"/></svg>`;
+  return `<svg viewBox="0 0 260 150" role="img" aria-label="Kuş ve vuruş bölgesi"><line x1="10" y1="124" x2="250" y2="118" stroke="${BR}" stroke-width="6" stroke-linecap="round"/><ellipse cx="120" cy="88" rx="60" ry="30" fill="${MUT}" opacity=".55"/><path d="M70 82 q-40 6 -56 24 q30 -4 60 -10z" fill="${MUT}" opacity=".7"/><circle cx="178" cy="62" r="16" fill="${MUT}" opacity=".7"/><path d="M193 60 l12 3 l-12 4z" fill="${BR}"/><circle cx="182" cy="58" r="2.5" fill="${INK}"/>${zone(178,62,kz>2.5?11:9)}${zone(146,86,kz>2.5?12:0)}${cap(130,144,"kırmızı = vuruş bölgesi","middle",RED)}</svg>`;
+}
+function renderAv(){
+  const base=opts();
+  $("avGrid").innerHTML=AV.map(a=>{
+    let body="";
+    if(!a.p.length){body=`<p><b>Önerilen saçma: yok.</b> ${a.zone}</p>`;}
+    else{
+      const list=a.p.map(i=>{const p=PELLETS[i],v=vFor(p),r=compute(Object.assign({},base,{v0:v,bc:p.bc,gr:p.gr,max:100}));
+        let eMax=0;for(const x of r){if(x.d>0&&x.E>=a.minE)eMax=x.d;}
+        const g=+groups[i]||0;const accMax=g>0?Math.floor(30*(a.kz*10*0.8)/g):null;
+        let lim=Math.min(a.cap,eMax);if(accMax!==null)lim=Math.min(lim,accMax);
+        const e30=(r.find(x=>x.d===30)||{E:0}).E;
+        return{i,p,lim,accMax,g,e30};});
+      list.sort((x,y)=>(y.g?1:0)-(x.g?1:0)||(x.g&&y.g?x.g-y.g:0));
+      body=`<div class="tablebox"><table><thead><tr><th>Saçma</th><th>30 m enerji</th><th>En fazla</th></tr></thead><tbody>`+
+        list.map(x=>`<tr><td>${x.p.n} ${fmt(x.p.gr,1)}gr${x.p.src==="tahmin"?' <span class="pill est">test et</span>':""}</td><td>${fmt(x.e30,0)} J</td><td>${x.lim<10?"uygun değil":x.lim+" m"}${x.accMax===null?"*":""}</td></tr>`).join("")+
+        `</tbody></table></div><p class="small">* Grup testi girilmedi; mesafe yalnızca enerji ve genel üst sınıra göre. En iyi grubu veren saçmayı kullan.</p><p><b>Nereye:</b> ${a.zone}</p>`;
+    }
+    return `<div class="avcard${a.p.length?"":" no"}"><h3>${a.name}</h3>${avArt(a.art,a.kz)}
+      <div class="meta"><span class="pill">vuruş bölgesi ${fmt(a.kz,1)} cm</span><span class="pill">en az ${a.minE} J</span>${a.cap?`<span class="pill">en fazla ${a.cap} m</span>`:'<span class="pill est">önerilmez</span>'}</div>
+      ${body}<p class="legal"><b>Yasal durum:</b> ${a.legal}</p></div>`;}).join("");
+}
+
+/* ---------- Otomatik rüzgar ---------- */
+let windFromLeft=false,windData=null,windTimer=null,windSrc=null;
+const DIRS=["kuzey","kuzeydoğu","doğu","güneydoğu","güney","güneybatı","batı","kuzeybatı"];
+const DIRS_ABL=["kuzeyden","kuzeydoğudan","doğudan","güneydoğudan","güneyden","güneybatıdan","batıdan","kuzeybatıdan"];
+const dirName=d=>DIRS_ABL[Math.round(((d%360)+360)%360/45)%8];
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function drawCompass(){
+  const shot=+$("wShot").value;let g=`<circle r="54" fill="${TGT}" stroke="${LINE}" stroke-width="2"/>`;
+  ["K","D","G","B"].forEach((t,i)=>{const a=i*90*Math.PI/180;g+=`<text x="${Math.sin(a)*44}" y="${-Math.cos(a)*44+4}" font-size="10" text-anchor="middle" fill="${MUT}">${t}</text>`;});
+  g+=`<g transform="rotate(${shot})"><line x1="0" y1="10" x2="0" y2="-34" stroke="${ACC}" stroke-width="4"/><path d="M0 -42 l-7 10 h14z" fill="${ACC}"/></g>`;
+  if(windData){const w=windData.dir;g+=`<g transform="rotate(${w})"><line x1="0" y1="-50" x2="0" y2="-8" stroke="${RED}" stroke-width="3" stroke-dasharray="5 3"/><path d="M0 0 l-6 -10 h12z" fill="${RED}"/></g>`;}
+  g+=`<circle r="3" fill="${INK}"/>`;$("wCompass").innerHTML=g;
+}
+function applyWind(){
+  drawCompass();if(!windData)return;
+  const shot=+$("wShot").value,f=+$("wGround").value;
+  const rel=((windData.dir-shot)%360+360)%360; // rüzgarın geldiği yön, atış yönüne göre (saat yönü)
+  const side=Math.sin(rel*Math.PI/180);windFromLeft=side<0;
+  const cross=Math.abs(side)*windData.speed*f,crossG=Math.abs(side)*windData.gust*f;
+  const head=Math.cos(rel*Math.PI/180);
+  $("bWind").value=Math.round(cross);
+  if(windData.temp!=null)$("bTemp").value=Math.round(windData.temp);
+  if(windData.elev!=null)$("bAlt").value=Math.round(windData.elev);
+  renderBal();renderAv();
+  const sideTxt=Math.abs(side)<0.2?(head>0?"neredeyse tam karşıdan":"neredeyse tam arkadan"):(windFromLeft?"soldan":"sağdan");
+  const o=$("wOut");o.className="sim-msg";
+  o.innerHTML=`<b>${esc(windData.place)}</b> · ${esc(windData.time)}<br>Rüzgar <b>${Math.round(windData.speed)} km/s</b> ${dirName(windData.dir)} (${Math.round(windData.dir)}°), hamlelerde ${Math.round(windData.gust)} km/s · ${Math.round(windData.temp)} °C · rakım ${Math.round(windData.elev)} m<br>Atış yönüne göre yerde yan rüzgar: <b>${Math.round(cross)} km/s ${sideTxt}</b> (hamlede ${Math.round(crossG)} km/s). Tablo, sıcaklık ve rakım güncellendi.`;
+}
+function windErr(msg){const o=$("wOut");o.className="sim-msg err";o.innerHTML=msg;}
+const SANDBOX_MSG="Bu sayfa claude.ai içinde açıkken internetten veri alamıyor. Otomatik rüzgar için masaüstündeki <b>Puncher Mega Sıfırlama Kartı</b> kısayolundan aç. O zamana kadar rüzgarı \"Yan rüzgar\" kutusuna elle gir.";
+async function fetchWind(lat,lon,place){
+  $("wOut").className="sim-msg";$("wOut").textContent="Rüzgar alınıyor…";
+  try{
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m,temperature_2m&wind_speed_unit=kmh&timezone=auto`;
+    const r=await fetch(u);if(!r.ok)throw new Error("http "+r.status);const j=await r.json();const c=j.current;
+    windData={speed:+c.wind_speed_10m,dir:+c.wind_direction_10m,gust:+c.wind_gusts_10m,temp:+c.temperature_2m,elev:+j.elevation,place,time:String(c.time||"").replace("T"," ")};
+    windSrc={lat,lon,place};$("wRefresh").hidden=false;applyWind();
+    if(place==="Bulunduğun konum"&&store.get("autoWind")===null){store.set("autoWind",true);$("wAuto").checked=true;}
+    clearInterval(windTimer);windTimer=setInterval(()=>fetchWind(lat,lon,place),600000);
+  }catch(e){windErr(location.protocol==="file:"?"Hava durumu alınamadı. İnternet bağlantını kontrol edip tekrar dene.":SANDBOX_MSG);}
+}
+$("wLoc").addEventListener("click",()=>locate(false));
+$("wSearch").addEventListener("click",async()=>{
+  const q=$("wCity").value.trim();if(!q){windErr("Önce bir şehir veya yer adı yaz.");return;}
+  store.set("windCity",q);
+  try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=tr`);const j=await r.json();
+    if(!j.results||!j.results.length){windErr("Bu isimde bir yer bulunamadı. Farklı yaz (ör. sadece şehir adı).");return;}
+    const x=j.results[0];fetchWind(x.latitude,x.longitude,[x.name,x.admin1,x.country].filter(Boolean).join(", "));
+  }catch(e){windErr(location.protocol==="file:"?"Yer aranamadı. İnternet bağlantını kontrol et.":SANDBOX_MSG);}
+});
+
+/* konum: otomatik açılış */
+function locate(silent){
+  if(!navigator.geolocation){if(!silent)windErr("Bu tarayıcı konum vermiyor. Yer adıyla dene.");return;}
+  $("wOut").className="sim-msg";$("wOut").textContent="Konum bulunuyor… Telefon izin sorarsa İzin Ver'e bas.";
+  navigator.geolocation.getCurrentPosition(p=>fetchWind(p.coords.latitude,p.coords.longitude,"Bulunduğun konum"),
+    ()=>windErr(location.protocol==="file:"||location.hostname.endsWith("github.io")?"Konum alınamadı. iPhone'da Ayarlar > Gizlilik ve Güvenlik > Konum Servisleri > Safari Web Siteleri'nden izin ver, ya da şehir adını yazıp <b>Yer adıyla al</b>'a bas.":SANDBOX_MSG),
+    {enableHighAccuracy:false,timeout:15000,maximumAge:300000});
+}
+$("wAuto").checked=store.get("autoWind")===true;
+$("wAuto").addEventListener("change",()=>store.set("autoWind",$("wAuto").checked));
+if(store.get("autoWind")===true)setTimeout(()=>locate(true),400);
+
+/* pusula: telefonu hedefe doğru tut */
+let compassOn=false;
+function setShotDeg(deg){
+  deg=Math.round(((deg%360)+360)%360);
+  let opt=$("wShot").querySelector('option[data-c]');
+  if(!opt){opt=document.createElement("option");opt.dataset.c="1";$("wShot").appendChild(opt);}
+  opt.value=String(deg);opt.textContent=`Pusula: ${deg}° (${["K","KD","D","GD","G","GB","B","KB"][Math.round(deg/45)%8]})`;
+  $("wShot").value=String(deg);applyWind();
+}
+$("wCompassBtn").addEventListener("click",async()=>{
+  if(compassOn)return;
+  const DOE=window.DeviceOrientationEvent;
+  if(!DOE){windErr("Bu cihazda pusula yok. Atış yönünü listeden seç.");return;}
+  try{if(typeof DOE.requestPermission==="function"){const r=await DOE.requestPermission();if(r!=="granted"){windErr("Pusula izni verilmedi. Atış yönünü listeden seç.");return;}}}
+  catch(e){windErr("Pusula açılamadı. Bu özellik telefondaki uygulama sürümünde çalışır; burada atış yönünü listeden seç.");return;}
+  compassOn=true;const vals=[];const btn=$("wCompassBtn");btn.textContent="Telefonu hedefe doğru tut…";
+  const h=e=>{let d=null;if(typeof e.webkitCompassHeading==="number")d=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)d=360-e.alpha;if(d!=null){vals.push(d);setShotDeg(d);}};
+  window.addEventListener("deviceorientation",h);window.addEventListener("deviceorientationabsolute",h);
+  setTimeout(()=>{window.removeEventListener("deviceorientation",h);window.removeEventListener("deviceorientationabsolute",h);compassOn=false;btn.textContent="Atış yönünü pusuladan al";
+    if(!vals.length){windErr("Pusuladan yön okunamadı. Atış yönünü listeden seç.");return;}
+    const sx=vals.reduce((a,d)=>a+Math.sin(d*Math.PI/180),0),cx=vals.reduce((a,d)=>a+Math.cos(d*Math.PI/180),0);
+    setShotDeg(Math.atan2(sx,cx)*180/Math.PI);store.set("wShot",$("wShot").value);
+  },3000);
+});
+
+/* telefona kurulan sürüm: çevrimdışı açılış */
+if("serviceWorker" in navigator&&location.hostname.endsWith("github.io"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+$("wRefresh").addEventListener("click",()=>{if(windSrc)fetchWind(windSrc.lat,windSrc.lon,windSrc.place);});
+["wShot","wGround"].forEach(id=>$(id).addEventListener("change",()=>{store.set(id,$(id).value);applyWind();}));
+["wShot","wGround"].forEach(id=>{const v=store.get(id);if(v==null)return;if(id==="wShot"&&![...$("wShot").options].some(o=>o.value===v)){const o=document.createElement("option");o.dataset.c="1";o.value=v;o.textContent=`Pusula: ${v}°`;$("wShot").appendChild(o);}$(id).value=v;});
+{const c=store.get("windCity");if(c)$("wCity").value=c;}
+$("bWind").addEventListener("input",()=>{if(windData){windData=null;clearInterval(windTimer);$("wOut").className="sim-msg";$("wOut").textContent="Rüzgarı elle değiştirdin; otomatik güncelleme durdu. Tekrar başlatmak için düğmelerden birine bas.";drawCompass();}});
+
+/* ---------- init ---------- */
+$("bPellet").innerHTML=PELLETS.map((p,i)=>`<option value="${i}">${p.n} · ${fmt(p.gr,2)} gr</option>`).join("");
+setPellet(0);
+["cDist","cUnit","cV","cH"].forEach(id=>$(id).addEventListener("input",renderCorr));
+$("cUnit").addEventListener("change",()=>{$("bUnit").value=$("cUnit").value;renderBal();});
+$("bUnit").addEventListener("change",()=>{$("cUnit").value=$("bUnit").value;renderCorr();});
+$("bPellet").addEventListener("change",e=>{setPellet(+e.target.value);renderBal();});
+["bV","bBC","bZero","bH","bUnit","bWind","bMax","bTemp","bAlt","bKill"].forEach(id=>$(id).addEventListener("change",()=>{renderBal();if(id==="bZero")renderPellets();renderAv();}));
+["rSize","rMil"].forEach(id=>$(id).addEventListener("input",renderRange));
+renderCorr();renderBal();renderPellets();renderRange();renderWiz();renderVids();renderKat();renderGloss();renderAv();drawCompass();
+window.__test={solve,compute,opts,env};
+})();
+</script>
