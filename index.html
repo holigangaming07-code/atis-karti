@@ -895,11 +895,8 @@ function reticleSvg(o,r,fromLeft){
     if(isM&&p<100)g+=`<text x="10" y="${p+3}" font-size="8" fill="var(--muted)">${u}</text>`;}
   const hx=Math.max(-110,Math.min(110,Math.abs(r.driftHold)*per)),hy=Math.max(-110,Math.min(110,r.hold*per));
   const hxx=fromLeft?hx:-hx;
-  // halkanın merkezinden geçen kesik hiza çizgileri ve eksendeki değerler
-  const R=114,cxh=Math.sqrt(Math.max(0,R*R-hy*hy)),cyv=Math.sqrt(Math.max(0,R*R-hxx*hxx));
+  // eksende halkanın hizasındaki değerler
   const vU=Math.abs(r.hold),wU=Math.abs(r.driftHold),uL=o.unit==="mrad"?"":"′";
-  if(Math.abs(hy)>0.5)g+=`<line x1="${-cxh}" y1="${hy}" x2="${cxh}" y2="${hy}" stroke="var(--warn)" stroke-width="1.2" stroke-dasharray="5 4"/>`;
-  if(Math.abs(hxx)>0.5)g+=`<line x1="${hxx}" y1="${-cyv}" x2="${hxx}" y2="${cyv}" stroke="var(--warn)" stroke-width="1.2" stroke-dasharray="5 4"/>`;
   if(Math.abs(hy)>0.5){g+=`<circle cx="0" cy="${hy}" r="2.6" fill="var(--warn)"/><text x="${hxx<0?6:-6}" y="${hy-5}" font-size="10" font-weight="700" text-anchor="${hxx<0?"start":"end"}" fill="var(--warn)" paint-order="stroke" stroke="var(--tgt)" stroke-width="3">${fmt(vU,1)}${uL}</text>`;}
   if(Math.abs(hxx)>0.5){g+=`<circle cx="${hxx}" cy="0" r="2.6" fill="var(--warn)"/><text x="${hxx}" y="${hy>0?-7:14}" font-size="10" font-weight="700" text-anchor="middle" fill="var(--warn)" paint-order="stroke" stroke="var(--tgt)" stroke-width="3">${fmt(wU,1)}${uL}</text>`;}
   return g+`<circle cx="${hxx}" cy="${hy}" r="9" fill="none" stroke="var(--warn)" stroke-width="2.2"/><circle cx="${hxx}" cy="${hy}" r="2" fill="var(--warn)"/>`;
