@@ -260,7 +260,13 @@ section{border-bottom:0}
         <label for="sDist">Hedef mesafesi (m)<input id="sDist" type="number" value="100" min="5" max="150" step="1"></label>
         <label for="sSide">Rüzgar nereden esiyor<select id="sSide"><option value="r">Sağdan</option><option value="l">Soldan</option></select></label>
         <label for="sWind">Yan rüzgar (km/s)<input id="sWind" type="number" value="10" min="0" step="1"></label>
+        <label for="sShot">Atış yönün<select id="sShot"></select></label>
       </div>
+      <div class="sim-row" style="margin-top:10px">
+        <button type="button" id="sLoc">Rüzgarı konumdan al</button>
+        <button type="button" class="ghost" id="sCompass">Atış yönünü pusuladan al</button>
+      </div>
+      <div class="sim-msg" id="sWindBox" style="margin-top:10px">Rüzgar bekleniyor…</div>
       <div class="quick" id="sQuick"></div>
       <p class="small" id="sWindNote" style="margin-top:6px"></p>
     </div>
@@ -1194,9 +1200,19 @@ function locate(silent){
     ()=>windErr(location.protocol==="file:"||location.hostname.endsWith("github.io")?"Konum alınamadı. iPhone'da Ayarlar > Gizlilik ve Güvenlik > Konum Servisleri > Safari Web Siteleri'nden izin ver, ya da şehir adını yazıp <b>Yer adıyla al</b>'a bas.":SANDBOX_MSG),
     {enableHighAccuracy:false,timeout:15000,maximumAge:300000});
 }
-$("wAuto").checked=store.get("autoWind")===true;
+$("wAuto").checked=store.get("autoWind")!==false;
 $("wAuto").addEventListener("change",()=>store.set("autoWind",$("wAuto").checked));
-if(store.get("autoWind")===true)setTimeout(()=>locate(true),400);
+if(store.get("autoWind")!==false)setTimeout(()=>locate(true),400);
+
+/* asistan: rüzgar kutusu ve atış yönü panelle eşlenir */
+{
+  const box=$("sWindBox"),src=$("wOut");
+  const sync=()=>{box.className=src.className;box.innerHTML=src.innerHTML;};
+  new MutationObserver(sync).observe(src,{childList:true,subtree:true,characterData:true,attributes:true});sync();
+  $("sLoc").addEventListener("click",()=>locate(false));
+  $("sCompass").addEventListener("click",()=>$("wCompassBtn").click());
+  $("sShot").addEventListener("change",()=>{const w=$("wShot");w.value=$("sShot").value;w.dispatchEvent(new Event("change"));});
+}
 
 /* pusula: telefonu hedefe doğru tut */
 let compassOn=false;
@@ -1237,6 +1253,7 @@ function renderShot(){
   if(!$("sDist"))return;
   const base=opts();const d=Math.max(5,Math.min(150,Math.round(+$("sDist").value||100)));
   $("sZeroTxt").textContent=base.zero+" m";
+  {const w=$("wShot"),t=$("sShot");if(t.innerHTML!==w.innerHTML)t.innerHTML=w.innerHTML;t.value=w.value;}
   $("sQuick").innerHTML=[20,30,40,50,60,75,100,125,150].map(x=>`<button type="button" data-d="${x}" class="${x===d?"on":""}">${x} m</button>`).join("");
   const windKmh=+$("sWind").value||0,fromLeft=$("sSide").value==="l";
   const o=Object.assign({},base,{max:Math.max(d,base.zero),wind:windKmh/3.6});
@@ -1263,12 +1280,12 @@ function renderShot(){
   $("sDials").innerHTML=dial(85,"Üst kule (yükseklik)",elev,elev>0?"YUKARI":"AŞAĞI")+dial(235,"Sağ kule (yan)",wc2,wc2>0?"SAĞA":"SOLA");
   const hold=Math.abs(r.hold)<0.05?"merkez":`${fmt(Math.abs(r.hold),1)} ${uL} ${r.hold>0?"aşağıdaki":"yukarıdaki"} çizgi`;
   $("sAlt").innerHTML=`<b>Kule çevirmeden (tutma ile):</b> ${hold} hedefte, rüzgar için ${fmt(Math.abs(windU),1)} ${uL} ${fromLeft?"sola":"sağa"} tut. ${d} m'de saçma hızı ${Math.round(r.v)} m/s, enerji ${fmt(r.E,0)} J.`;
-  $("sWindNote").innerHTML=windData?`Rüzgar otomatik alındı (${esc(windData.place)}). Değiştirmek için kutuyu elle düzenleyebilirsin.`:`Rüzgarı otomatik almak için Mesafe tablosu bölümündeki <a href="#balistik">Rüzgarı otomatik al</a> panelini kullan (telefon uygulamasında).`;
+  $("sWindNote").textContent=windData?"Rüzgar otomatik geliyor ve 10 dakikada bir yenileniyor. Kutuyu elle değiştirirsen otomatik yenileme durur.":"Program açılınca konumundan rüzgarı kendisi alır (telefon uygulamasında, konum izni verdiysen). Almadıysa yukarıdaki düğmeye bas ya da rüzgarı elle yaz.";
   store.set("sDist",d);
 }
 $("sQuick").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;$("sDist").value=b.dataset.d;renderShot();});
 $("sDist").addEventListener("input",renderShot);
-$("sWind").addEventListener("input",()=>{$("bWind").value=$("sWind").value;renderBal();});
+$("sWind").addEventListener("input",()=>{$("bWind").value=$("sWind").value;$("bWind").dispatchEvent(new Event("input"));renderBal();});
 $("sSide").addEventListener("change",()=>{windFromLeft=$("sSide").value==="l";renderBal();});
 {const v=store.get("sDist");if(v)$("sDist").value=v;}
 
