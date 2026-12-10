@@ -257,6 +257,7 @@ section{border-bottom:0}
     </div>
     <div class="panel">
       <div class="fields">
+        <label for="sPellet">Saçma<select id="sPellet"></select></label>
         <label for="sDist">Hedef mesafesi (m)<input id="sDist" type="number" value="100" min="5" max="150" step="1"></label>
         <label for="sSide">Rüzgar nereden esiyor<select id="sSide"><option value="r">Sağdan</option><option value="l">Soldan</option></select></label>
         <label for="sWind">Yan rüzgar (km/s)<input id="sWind" type="number" value="10" min="0" step="1"></label>
@@ -269,6 +270,27 @@ section{border-bottom:0}
       <div class="sim-msg" id="sWindBox" style="margin-top:10px">Rüzgar bekleniyor…</div>
       <div class="quick" id="sQuick"></div>
       <p class="small" id="sWindNote" style="margin-top:6px"></p>
+      <p class="small" id="sTrueNote"></p>
+    </div>
+    <div class="panel">
+      <h3>Mesafeyi bilmiyor musun? Retikülle ölç</h3>
+      <p class="small" style="margin:4px 0 10px">1) Hedefi seç ya da boyunu yaz. 2) Retikülde hedefin <b>üstünü</b> bir yatay çizgiye değdir. 3) <b>Altı</b> kaç çizgi aşağıya geliyor, oku (yarım çizgi de olur: 2,5 gibi). Dürbün FFP olduğu için büyütme fark etmez; yine de 24x'te okumak en kolayıdır.</p>
+      <div class="fields">
+        <label for="mPreset">Hedef<select id="mPreset">
+          <option value="25">Tahtalı güvercin, oturan (≈25 cm)</option>
+          <option value="18">Üveyik, oturan (≈18 cm)</option>
+          <option value="22">Yabani tavşan, oturan, kulak hariç (≈22 cm)</option>
+          <option value="30">Yaban tavşanı, oturan, kulak hariç (≈30 cm)</option>
+          <option value="12">Teneke kutu (≈12 cm)</option>
+          <option value="29.7">A4 kâğıt, dik (29,7 cm)</option>
+          <option value="">Boyu kendim gireceğim</option>
+        </select></label>
+        <label for="mSize">Hedef boyu (cm)<input id="mSize" type="number" value="25" step="0.5" min="1"></label>
+        <label for="mRead"><span id="mReadL">Retikülde kaç çizgi (MRAD)</span><input id="mRead" type="number" value="2.5" step="0.1" min="0.1"></label>
+      </div>
+      <div class="out" style="margin-top:10px"><div class="big"><strong id="mOut">—</strong><em id="mOutE">tahmini mesafe</em></div></div>
+      <div class="sim-row" style="margin-top:8px"><button type="button" id="mUse">Bu mesafeyle hesapla</button></div>
+      <p class="small">Hayvan boyları yaklaşıktır; tahmin ±%15 sapabilir. Okuma ne kadar küçükse (uzak hedef) hata o kadar büyür. Mümkünse mesafe ölçer kullan.</p>
     </div>
     <div class="shot">
       <div class="panel shot-steps">
@@ -502,13 +524,21 @@ section{border-bottom:0}
     </div>
 
     <div class="panel">
-      <h3>Sahada düzelt</h3>
-      <p class="small" style="margin:4px 0 10px">Sıfırdan uzak bir mesafede (ör. 50 m) retikül ortasıyla atış yap ve grubun nişan noktasına göre ne kadar aşağıda kaldığını ölç. Program balistik katsayıyı bu sonuca göre ayarlar ve tabloyu yeniler.</p>
+      <h3>Gerçek atışla düzelt (önemli)</h3>
+      <p class="small" style="margin:4px 0 6px">Programdaki hızlar tahmindir; bu yüzden uzak mesafede klikler birkaç tık şaşabilir. Bir kez gerçek atış yapıp sonucu girersen program o saçmanın gerçek hızını bulur ve bütün hesaplar (Atış asistanı dahil) ona göre yapılır.</p>
+      <ol class="small" style="padding-left:18px;margin:0 0 10px;display:flex;flex-direction:column;gap:4px">
+        <li>Dürbün sıfır mesafende tam sıfırlı olsun. Kuleler 0'da.</li>
+        <li>Uzak bir mesafeye (en iyisi 100 m, en az 80 m) hedef koy. Rüzgarsız bir an seç.</li>
+        <li>Kule çevirmeden, tutma yapmadan retikülün tam ortasıyla 5 atış yap.</li>
+        <li>Grubun ortası nişan noktasının kaç cm aşağısında, cetvelle ölç. Aşağıdaysa eksi yaz (ör. −14).</li>
+        <li>Saçmanın seçili olduğundan emin ol: <b id="tPel"></b></li>
+      </ol>
       <div class="fields">
-        <label for="tDist">Atış mesafesi (m)<input id="tDist" type="number" value="50" step="1"></label>
+        <label for="tDist">Atış mesafesi (m)<input id="tDist" type="number" value="100" step="1" max="150"></label>
         <label for="tDrop">Ölçülen vuruş (cm, aşağıdaysa −)<input id="tDrop" type="number" value="" placeholder="ör. -9.5" step="0.1"></label>
-        <label style="justify-content:flex-end"><span>&nbsp;</span><button id="tBtn" type="button">BC'yi ayarla</button></label>
+        <label for="tWhat">Neyi düzeltsin<select id="tWhat"><option value="v">Hızı (önerilen)</option><option value="bc">Balistik katsayıyı</option></select></label>
       </div>
+      <div class="sim-row" style="margin-top:8px"><button id="tBtn" type="button">Düzelt ve kaydet</button><button id="tReset" type="button" class="ghost">Bu saçmayı varsayılana döndür</button></div>
       <p class="small" id="tOut" style="margin-top:8px"></p>
     </div>
   </div>
@@ -640,7 +670,10 @@ const PELLETS=[
   {n:"Hatsan Flash",gr:32,bc:0.050,src:"tahmin"}
 ];
 const REF={i:0,v:265}; // JSB King 25,39 gr için varsayılan tahmini hız
-const vFor=p=>Math.round(REF.v*Math.pow(PELLETS[REF.i].gr/p.gr,0.4));
+const BC0=PELLETS.map(p=>p.bc);
+let VOV=(()=>{try{const a=JSON.parse(localStorage.getItem("vOverrides"));return Array.isArray(a)&&a.length===PELLETS.length?a:PELLETS.map(()=>null);}catch(e){return PELLETS.map(()=>null);}})();
+const vEst=p=>Math.round(REF.v*Math.pow(PELLETS[REF.i].gr/p.gr,0.4));
+const vFor=p=>{const o=VOV[PELLETS.indexOf(p)];return o>0?o:vEst(p);};
 const $=id=>document.getElementById(id);
 const fmt=(x,d=1)=>(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace(".",",");
 const sgn=(x,d=1)=>(x>0?"+":x<0?"−":"")+fmt(Math.abs(x),d);
@@ -796,17 +829,25 @@ $("bTable").addEventListener("click",e=>{const tr=e.target.closest("tr");if(!tr)
 
 function setPellet(i){const p=PELLETS[i];$("bV").value=vFor(p);$("bBC").value=p.bc;}
 // sahada düzeltme
+function trueNote(){const i=+$("bPellet").value,p=PELLETS[i],done=VOV[i]>0||p.bc!==BC0[i];
+  $("tPel").textContent=`${p.n} ${fmt(p.gr,2)} gr`;
+  const t=done?`✓ ${p.n} gerçek atışla düzeltildi: ${vFor(p)} m/s, BC ${fmt(p.bc,3)}.`:`⚠ ${p.n} için hız tahmini (${vFor(p)} m/s). 80 m üstünde klikler birkaç tık şaşabilir; "Mesafe tablosu" sekmesinin altındaki "Gerçek atışla düzelt" bölümüyle bir kez düzelt.`;
+  if($("sTrueNote"))$("sTrueNote").textContent=t;}
 $("tBtn").addEventListener("click",()=>{
-  const o=opts(),D=+$("tDist").value,meas=parseFloat(String($("tDrop").value).replace(",","."));
-  if(!(D>o.zero+5)||isNaN(meas)){$("tOut").textContent=`Sıfır mesafesinden en az 5 m uzak bir mesafe (ör. ${o.zero+20} m) ve ölçülen vuruşu gir.`;return;}
+  const o=opts(),D=+$("tDist").value,meas=parseFloat(String($("tDrop").value).replace(",",".").replace("−","-")),what=$("tWhat").value;
+  if(!(D>=o.zero+20)||D>150||isNaN(meas)){$("tOut").textContent=`Sıfır mesafenden en az 20 m uzak bir mesafe (ör. 100 m) ve ölçtüğün vuruşu gir.`;return;}
   if(D>o.max){$("bMax").value=Math.min(150,Math.ceil(D/5)*5);}
-  let lo=0.008,hi=0.3;const at=bc=>{const r=solve(Object.assign({},o,{bc}),o.zero,D);return(r[r.length-1].y-o.h)*100;};
-  if(meas<at(lo)||meas>at(hi)){$("tOut").textContent="Bu sonuç BC ile açıklanamıyor. Önce hızı (kronografla) ve sıfırı kontrol et.";return;}
-  for(let i=0;i<30;i++){const m=(lo+hi)/2;if(at(m)<meas)lo=m;else hi=m;}
-  const bc=(lo+hi)/2,old=o.bc;$("bBC").value=bc.toFixed(3);
-  const i=+$("bPellet").value;PELLETS[i].bc=+bc.toFixed(3);saveBC();renderBal();renderPellets();
-  $("tOut").textContent=`BC ${fmt(old,3)} → ${fmt(bc,3)} olarak güncellendi. Bu saçma için tarayıcında saklandı.`;
+  const i=+$("bPellet").value,p=PELLETS[i];
+  const at=x=>{const r=solve(Object.assign({},o,what==="v"?{v0:x}:{bc:x}),o.zero,D);return(r[r.length-1].y-o.h)*100;};
+  let lo=what==="v"?120:0.008,hi=what==="v"?420:0.3;
+  if(meas<at(lo)||meas>at(hi)){$("tOut").textContent="Bu sonuç makul bir değerle açıklanamıyor. Sıfırı, ölçümü ve işareti (aşağıysa −) kontrol et.";return;}
+  for(let k=0;k<30;k++){const m=(lo+hi)/2;if(at(m)<meas)lo=m;else hi=m;}
+  const x=(lo+hi)/2;
+  if(what==="v"){const old=o.v0;VOV[i]=Math.round(x);store.set("vOverrides",VOV);$("bV").value=VOV[i];$("tOut").textContent=`Hız ${Math.round(old)} → ${VOV[i]} m/s olarak bulundu ve ${p.n} için kaydedildi. Bütün tablolar ve Atış asistanı artık bu hızı kullanıyor.`;}
+  else{const old=o.bc;p.bc=+x.toFixed(3);saveBC();$("bBC").value=p.bc;$("tOut").textContent=`BC ${fmt(old,3)} → ${fmt(p.bc,3)} olarak güncellendi ve ${p.n} için kaydedildi.`;}
+  renderBal();renderPellets();renderAv();trueNote();
 });
+$("tReset").addEventListener("click",()=>{const i=+$("bPellet").value;VOV[i]=null;store.set("vOverrides",VOV);PELLETS[i].bc=BC0[i];saveBC();setPellet(i);renderBal();renderPellets();renderAv();trueNote();$("tOut").textContent="Varsayılan (tahmini) değerlere döndürüldü.";});
 function saveBC(){store.set("bcOverrides",PELLETS.map(p=>p.bc));}
 const ov=store.get("bcOverrides");if(Array.isArray(ov)&&ov.length===PELLETS.length)ov.forEach((b,i)=>{if(b>0)PELLETS[i].bc=b;});
 
@@ -1251,6 +1292,7 @@ $("bWind").addEventListener("input",()=>{if(windData){windData=null;clearInterva
 /* ---------- Atış asistanı ---------- */
 function renderShot(){
   if(!$("sDist"))return;
+  if($("sPellet").innerHTML!==$("bPellet").innerHTML)$("sPellet").innerHTML=$("bPellet").innerHTML;$("sPellet").value=$("bPellet").value;
   const base=opts();const d=Math.max(5,Math.min(150,Math.round(+$("sDist").value||100)));
   $("sZeroTxt").textContent=base.zero+" m";
   {const w=$("wShot"),t=$("sShot");if(t.innerHTML!==w.innerHTML)t.innerHTML=w.innerHTML;t.value=w.value;}
@@ -1288,6 +1330,18 @@ $("sDist").addEventListener("input",renderShot);
 $("sWind").addEventListener("input",()=>{$("bWind").value=$("sWind").value;$("bWind").dispatchEvent(new Event("input"));renderBal();});
 $("sSide").addEventListener("change",()=>{windFromLeft=$("sSide").value==="l";renderBal();});
 {const v=store.get("sDist");if(v)$("sDist").value=v;}
+function renderMeasure(){
+  const moa=$("bUnit").value==="moa",s=+$("mSize").value||0,m=+String($("mRead").value).replace(",",".")||0;
+  $("mReadL").textContent=`Retikülde kaç çizgi (${moa?"MOA":"MRAD"})`;
+  const d=m>0?s*(moa?34.38:10)/m:0;
+  $("mOut").textContent=d>0?Math.round(d)+" m":"—";
+  $("mOutE").textContent=d>150?"tahmini mesafe · 150 m üstü: atış yapma":d>0?`tahmini mesafe (${Math.round(d*0.85)}–${Math.round(d*1.15)} m)`:"tahmini mesafe";
+  $("mUse").disabled=!(d>=5&&d<=150);return d;
+}
+$("mPreset").addEventListener("change",()=>{const v=$("mPreset").value;if(v)$("mSize").value=v;else $("mSize").focus();renderMeasure();});
+["mSize","mRead"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="mSize")$("mPreset").value=[...$("mPreset").options].some(o=>o.value===$("mSize").value)?$("mSize").value:"";renderMeasure();}));
+$("mUse").addEventListener("click",()=>{const d=renderMeasure();if(d>=5&&d<=150){$("sDist").value=Math.round(d);renderShot();$("sSteps").scrollIntoView({behavior:"smooth",block:"start"});}});
+$("sPellet").addEventListener("change",()=>{$("bPellet").value=$("sPellet").value;$("bPellet").dispatchEvent(new Event("change"));});
 
 /* ---------- init ---------- */
 $("bPellet").innerHTML=PELLETS.map((p,i)=>`<option value="${i}">${p.n} · ${fmt(p.gr,2)} gr</option>`).join("");
@@ -1295,10 +1349,11 @@ setPellet(0);
 ["cDist","cUnit","cV","cH"].forEach(id=>$(id).addEventListener("input",renderCorr));
 $("cUnit").addEventListener("change",()=>{$("bUnit").value=$("cUnit").value;renderBal();});
 $("bUnit").addEventListener("change",()=>{$("cUnit").value=$("bUnit").value;renderCorr();});
-$("bPellet").addEventListener("change",e=>{setPellet(+e.target.value);renderBal();});
+$("bPellet").addEventListener("change",e=>{setPellet(+e.target.value);renderBal();trueNote();});
+$("bUnit").addEventListener("change",renderMeasure);
 ["bV","bBC","bZero","bH","bUnit","bWind","bMax","bTemp","bAlt","bKill"].forEach(id=>$(id).addEventListener("change",()=>{renderBal();if(id==="bZero")renderPellets();renderAv();}));
 ["rSize","rMil"].forEach(id=>$(id).addEventListener("input",renderRange));
-renderCorr();renderBal();renderPellets();renderRange();renderWiz();renderVids();renderKat();renderGloss();renderAv();drawCompass();
+renderCorr();renderBal();renderPellets();renderRange();renderWiz();renderVids();renderKat();renderGloss();renderAv();drawCompass();trueNote();renderMeasure();
 
 /* ---------- Sekmeler: sadece seçilen bölüm görünür ---------- */
 {
