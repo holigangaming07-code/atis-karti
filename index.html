@@ -211,6 +211,18 @@ footer{padding-block:28px;color:var(--muted);font-size:.84rem}
 .shot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:760px){.shot{grid-template-columns:1fr}}
 .shot-art svg{width:100%;height:auto;display:block}
+.gw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.gw button{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px;text-align:center;font-size:.8rem;line-height:1.25;font-weight:400}
+.gw button b{font-size:.9rem}.gw button svg{width:72px;height:56px}
+.gw button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.kcard{font-family:var(--f-mono);font-size:11px;line-height:1.3;border:1.5px solid #000;padding:6px 8px;width:max-content;max-width:100%;background:#fff;color:#000;border-radius:4px}
+.kcard .kh{font-weight:700;font-size:11px;margin-bottom:3px}
+.kcard table{border-collapse:collapse;width:auto;font-size:11px;background:#fff;color:#000}
+.kcard th,.kcard td{padding:1px 7px;border-bottom:1px solid #bbb;text-align:right;color:#000;background:#fff;position:static}
+.kcard th{font-weight:700;border-bottom:1.5px solid #000}
+.kcard .kf{font-size:9.5px;margin-top:4px;max-width:300px}
+#printArea{display:none}
+@media print{body.print-card>*:not(#printArea){display:none!important}body.print-card #printArea{display:block!important}body.print-card{background:#fff}@page{margin:12mm}}
 .shot-steps .big-n{font-family:var(--f-display);font-size:1.6rem;color:var(--accent);line-height:1}
 .shot-steps .dir{font-weight:700;color:var(--warn)}
 
@@ -273,6 +285,19 @@ section{border-bottom:0}
       <p class="small" id="sTrueNote"></p>
     </div>
     <div class="panel">
+      <h3>İnternet yok mu? Rüzgarı gözle tahmin et</h3>
+      <p class="small" style="margin:4px 0 8px">Hedefin çevresindeki çimene, yapraklara ve dallara bak; en çok benzeyen resme dokun. Yön için önce rüzgarın nereden estiğini seç. Değer yukarıdaki "Yan rüzgar" kutusuna yazılır ve klikler yeniden hesaplanır.</p>
+      <div class="fields">
+        <label for="gDir">Rüzgar hedefe göre nereden<select id="gDir">
+          <option value="1">Tam yandan (saat 3 ya da 9 yönü)</option>
+          <option value="0.7">Çapraz (saat 1–2, 4–5, 7–8, 10–11)</option>
+          <option value="0">Tam önden ya da arkadan</option>
+        </select></label>
+      </div>
+      <div class="gw" id="gWind"></div>
+      <p class="small" style="margin-top:8px">Rüzgarın sağdan mı soldan mı estiğini yukarıdaki "Rüzgar nereden esiyor" kutusundan seç. Senin bulunduğun yerle hedefin yanındaki rüzgar farklı olabilir; ikisine de bak, hedefe yakın olanı daha önemlidir.</p>
+    </div>
+    <div class="panel">
       <h3>Mesafeyi bilmiyor musun? Retikülle ölç</h3>
       <p class="small" style="margin:4px 0 10px">1) Hedefi seç ya da boyunu yaz. 2) Retikülde hedefin <b>üstünü</b> bir yatay çizgiye değdir. 3) <b>Altı</b> kaç çizgi aşağıya geliyor, oku (yarım çizgi de olur: 2,5 gibi). Dürbün FFP olduğu için büyütme fark etmez; yine de 24x'te okumak en kolayıdır.</p>
       <div class="fields">
@@ -322,6 +347,9 @@ section{border-bottom:0}
       <div class="panel shot-art">
         <svg id="sDials" viewBox="0 0 320 160" role="img" aria-label="Kulelerin çevrileceği yön ve klik sayısı"></svg>
         <div id="sAlt" class="small"></div>
+        <h3 style="margin-top:14px">Kule çevirmeden: retikülde neyi hedefe koyacaksın</h3>
+        <svg id="sReticle" viewBox="-120 -120 240 240" role="img" aria-label="Tutma için retikül görüntüsü" style="max-width:300px;margin:6px auto"></svg>
+        <p class="small" id="sRetText"></p>
       </div>
     </div>
   </div>
@@ -547,6 +575,14 @@ section{border-bottom:0}
     </div>
 
     <div class="panel">
+      <h3>Kundağa yapıştırılacak klik kartı</h3>
+      <p class="small" style="margin:4px 0 10px">Seçili saçma ve ayarlarla hazırlanır. Yazdırıp kesersin, şeffaf bantla kundağa ya da dürbün kapağına yapıştırırsın; telefon olmadan da klikleri bilirsin. Saçmayı değiştirirsen her saçma için ayrı kart yazdır.</p>
+      <div id="kCard"></div>
+      <div class="sim-row" style="margin-top:10px"><button type="button" id="kPrint">Kartı yazdır</button></div>
+      <p class="small">iPhone'da yazdırma açılmazsa kartın ekran görüntüsünü al ve fotoğraf olarak yazdır. Önce gerçek atışla hızı düzeltirsen kart daha doğru olur.</p>
+    </div>
+
+    <div class="panel">
       <h3>Gerçek atışla düzelt (önemli)</h3>
       <p class="small" style="margin:4px 0 6px">Programdaki hızlar tahmindir; bu yüzden uzak mesafede klikler birkaç tık şaşabilir. Bir kez gerçek atış yapıp sonucu girersen program o saçmanın gerçek hızını bulur ve bütün hesaplar (Atış asistanı dahil) ona göre yapılır.</p>
       <ol class="small" style="padding-left:18px;margin:0 0 10px;display:flex;flex-direction:column;gap:4px">
@@ -675,6 +711,7 @@ section{border-bottom:0}
 
 <footer><div class="wrap">Hesaplar G1 sürüklenme modeli ve tahmini değerlerle yapılır; kesin sonuç her zaman hedef kağıdındadır. Hız ve BC değerlerini kendi ölçümlerinle güncelle.</div></footer>
 
+<div id="printArea"></div>
 <script>
 (function(){
 const GR=6.479891e-5;
@@ -800,7 +837,7 @@ function renderBal(){
   $("bTable").innerHTML=h;
   $("bNote").innerHTML=`Tut: retikülde ${uL} olarak · Klik: ${o.unit==="mrad"?"0,1 MRAD":"1/4 MOA"} · ↑ yukarı çevir · Rüzgar: ${fmt(o.wind*3.6,0)} km/s tam yan rüzgarda sürüklenme. ${PELLETS[+$("bPellet").value].src==="tahmin"?'<span class="pill est">BC tahmini</span>':""}`;
   drawChart(o,near);
-  renderShot();
+  renderShot();renderCard();
   if(selD===null||selD>o.max)selD=Math.min(100,o.max);
   drawReticle(o);
 }
@@ -826,10 +863,8 @@ function drawChart(o,near){
   g+=`<text x="${L}" y="${T-2}" font-size="11" fill="var(--muted)">cm</text>`;
   $("bChart").innerHTML=g;
 }
-function drawReticle(o){
-  const r=rows.find(x=>x.d===selD)||rows[rows.length-1];
-  const uL=o.unit==="mrad"?"MRAD":"MOA";
-  const per=o.unit==="mrad"?18:5.2; // px per unit
+function reticleSvg(o,r,fromLeft){
+  const per=o.unit==="mrad"?18:5.2;
   const maxU=o.unit==="mrad"?6:20,minor=o.unit==="mrad"?0.5:2,major=o.unit==="mrad"?1:4;
   let g=`<circle r="116" fill="var(--tgt)" stroke="var(--tgt-ring)" stroke-width="2"/>`;
   g+=`<line x1="-116" y1="0" x2="116" y2="0" stroke="var(--tgt-ring)" stroke-width="1"/><line x1="0" y1="-116" x2="0" y2="116" stroke="var(--tgt-ring)" stroke-width="1"/>`;
@@ -837,12 +872,14 @@ function drawReticle(o){
     if(p>110)break;
     g+=`<line x1="${-l}" y1="${p}" x2="${l}" y2="${p}" stroke="var(--tgt-ring)" stroke-width="1"/><line x1="${-l}" y1="${-p}" x2="${l}" y2="${-p}" stroke="var(--tgt-ring)" stroke-width="1"/><line x1="${p}" y1="${-l}" x2="${p}" y2="${l}" stroke="var(--tgt-ring)" stroke-width="1"/><line x1="${-p}" y1="${-l}" x2="${-p}" y2="${l}" stroke="var(--tgt-ring)" stroke-width="1"/>`;
     if(isM&&p<100)g+=`<text x="10" y="${p+3}" font-size="8" fill="var(--muted)">${u}</text>`;}
-  // tutma noktası: retikülde hedefe konacak işaret (aşağıda = yukarı tutma)
-  const hx=Math.max(-110,Math.min(110,r.driftHold*per*(o.unit==="mrad"?1:1))),hy=Math.max(-110,Math.min(110,r.hold*per));
-  // rüzgar soldan/sağdan: varsayılan sağdan esen rüzgar -> saçma sola kayar -> sağa tut -> retikülde soldaki işaret hedefe
-  const hxx=windFromLeft?Math.abs(hx):-Math.abs(hx);
-  g+=`<circle cx="${hxx}" cy="${hy}" r="9" fill="none" stroke="var(--warn)" stroke-width="2.2"/><circle cx="${hxx}" cy="${hy}" r="2" fill="var(--warn)"/>`;
-  $("reticle").innerHTML=g;
+  const hx=Math.max(-110,Math.min(110,Math.abs(r.driftHold)*per)),hy=Math.max(-110,Math.min(110,r.hold*per));
+  const hxx=fromLeft?hx:-hx;
+  return g+`<circle cx="${hxx}" cy="${hy}" r="9" fill="none" stroke="var(--warn)" stroke-width="2.2"/><circle cx="${hxx}" cy="${hy}" r="2" fill="var(--warn)"/>`;
+}
+function drawReticle(o){
+  const r=rows.find(x=>x.d===selD)||rows[rows.length-1];
+  const uL=o.unit==="mrad"?"MRAD":"MOA";
+  $("reticle").innerHTML=reticleSvg(o,r,windFromLeft);
   $("rTitle").textContent=`Retikül görüntüsü · ${r.d} m`;
   const hv=Math.abs(r.hold)<0.05?"Merkezle nişan al":(r.hold>0?`Merkezin ${fmt(r.hold,1)} ${uL} altındaki işareti hedefe koy (yukarı tutma)`:`Merkezin ${fmt(-r.hold,1)} ${uL} üstündeki işareti hedefe koy (aşağı tutma)`);
   $("rText").innerHTML=`${hv}. Rüzgar ${windFromLeft?"soldan":"sağdan"} ${fmt(o.wind*3.6,0)} km/s eserse ek olarak ${fmt(Math.abs(r.driftHold),1)} ${uL} ${windFromLeft?"sola":"sağa"} tut (kırmızı halka). Kule ile: ${Math.round(Math.abs(r.clicks))} klik ${r.clicks>=0?"yukarı":"aşağı"}.${Math.abs(r.hold)>(o.unit==="mrad"?5:18)?" <b>Bu mesafede tutma retikülün alt çizgilerini aşabilir; kuleyi çevirmek daha doğru olur.</b> 100 m üstünde rüzgar ve mesafe hatası büyür, sadece sabit hedefte dene.":""}`;
@@ -850,6 +887,21 @@ function drawReticle(o){
 $("bTable").addEventListener("click",e=>{const tr=e.target.closest("tr");if(!tr)return;selD=+tr.dataset.d;
   document.querySelectorAll("#bTable tr").forEach(x=>x.classList.toggle("sel",x===tr));drawReticle(opts());});
 
+function renderCard(){
+  const o=opts(),p=PELLETS[+$("bPellet").value],i=+$("bPellet").value,mr=o.unit==="mrad",uL=mr?"MRAD":"MOA",per=mr?0.1:0.25;
+  const all=compute(Object.assign({},o,{max:150,wind:10/3.6}));
+  const ds=[10,15,20,25,30,35,40,45,50,60,70,80,90,100,110,120,130,140,150];
+  const trued=VOV[i]>0||p.bc!==BC0[i];
+  const tr=ds.map(d=>{const r=all.find(x=>x.d===d);if(!r)return"";const c=Math.round(r.clicks);
+    const wu=Math.abs(r.drift)/(d*0.1)*(mr?1:3.43775);
+    return`<tr${d===o.zero?' style="font-weight:700"':""}><td>${d}</td><td>${c===0?"0":(c>0?"↑":"↓")+Math.abs(c)}</td><td>${Math.abs(r.hold)<0.05?"0":(r.hold>0?"▲":"▼")+fmt(Math.abs(r.hold),1)}</td><td>${Math.round(wu/per)}</td></tr>`;}).join("");
+  $("kCard").innerHTML=`<div class="kcard"><div class="kh">${p.n} ${fmt(p.gr,2)}gr · ${Math.round(o.v0)} m/s${trued?"":" (tahmini)"}<br>Sıfır ${o.zero} m · ${mr?"0,1 MRAD":"1/4 MOA"} klik</div>
+<table><thead><tr><th>m</th><th>Üst kule</th><th>Tut ${uL}</th><th>Rüzgar 10km/s</th></tr></thead><tbody>${tr}</tbody></table>
+<div class="kf">↑ klik yukarı (UP) · ▲ merkezin altındaki çizgiyi hedefe koy. Rüzgar sütunu sağ kule kliği: 10 km/s tam yandan; 5 km/s'de yarısı, 20'de iki katı. Kule rüzgarın geldiği yöne. Paralaksı her mesafeye ayarla. ${o.temp!==undefined?"":""}${$("bTemp").value}°C · ${$("bAlt").value} m rakım</div></div>`;
+}
+$("kPrint").addEventListener("click",()=>{renderCard();$("printArea").innerHTML=$("kCard").innerHTML;document.body.classList.add("print-card");
+  const done=()=>{document.body.classList.remove("print-card");window.removeEventListener("afterprint",done);};
+  window.addEventListener("afterprint",done);window.print();setTimeout(done,60000);});
 function setPellet(i){const p=PELLETS[i];$("bV").value=vFor(p);$("bBC").value=p.bc;}
 // sahada düzeltme
 function trueNote(){const i=+$("bPellet").value,p=PELLETS[i],done=VOV[i]>0||p.bc!==BC0[i];
@@ -1368,6 +1420,9 @@ function renderShot(){
   const wc2=fromLeft?-wc:wc;
   $("sDials").innerHTML=dial(85,"Üst kule (yükseklik)",elev,elev>0?"YUKARI":"AŞAĞI")+dial(235,"Sağ kule (yan)",wc2,wc2>0?"SAĞA":"SOLA");
   const hold=Math.abs(r.hold)<0.05?"merkez":`${fmt(Math.abs(r.hold),1)} ${uL} ${r.hold>0?"aşağıdaki":"yukarıdaki"} çizgi`;
+  $("sReticle").innerHTML=reticleSvg(o,Object.assign({},r,{driftHold:windU}),fromLeft);
+  {const hv=Math.abs(r.hold)<0.05?"Retikül ortasını (yükseklik için) hedefe koy":(r.hold>0?`Merkezin ${fmt(r.hold,1)} ${uL} altındaki çizgiyi hedefe koy`:`Merkezin ${fmt(-r.hold,1)} ${uL} üstündeki çizgiyi hedefe koy`);
+   $("sRetText").innerHTML=`<b>Kırmızı halkayı hedefin ortasına koy.</b> ${hv}${Math.abs(windU)>=0.05?`, rüzgar için ${fmt(Math.abs(windU),1)} ${uL} ${fromLeft?"sola":"sağa"} kaydır`:""}. Bunu yaparsan kuleleri 0'da bırakırsın. Kuleleri çevirdiysen tutma yapma, ortayla nişan al.${Math.abs(r.hold)>(u==="mrad"?5:18)?" <b>Tutma retikülün dışına taşıyor; bu mesafede kule çevir.</b>":""}`;}
   $("sAlt").innerHTML=`<b>Kule çevirmeden (tutma ile):</b> ${hold} hedefte, rüzgar için ${fmt(Math.abs(windU),1)} ${uL} ${fromLeft?"sola":"sağa"} tut. ${d} m'de saçma hızı ${Math.round(r.v)} m/s, enerji ${fmt(r.E,0)} J.`;
   $("sWindNote").textContent=windData?"Rüzgar otomatik geliyor ve 10 dakikada bir yenileniyor. Kutuyu elle değiştirirsen otomatik yenileme durur.":"Program açılınca konumundan rüzgarı kendisi alır (telefon uygulamasında, konum izni verdiysen). Almadıysa yukarıdaki düğmeye bas ya da rüzgarı elle yaz.";
   store.set("sDist",d);
@@ -1377,6 +1432,22 @@ $("sDist").addEventListener("input",renderShot);
 $("sWind").addEventListener("input",()=>{$("bWind").value=$("sWind").value;$("bWind").dispatchEvent(new Event("input"));renderBal();});
 $("sSide").addEventListener("change",()=>{windFromLeft=$("sSide").value==="l";renderBal();});
 {const v=store.get("sDist");if(v)$("sDist").value=v;}
+const GW=[{w:0,t:"Sakin",d:"Duman dümdüz yükselir, yaprak kıpırdamaz",a:0,b:0},
+ {w:4,t:"Çok hafif",d:"Yüzünde zor hissedersin, duman hafif eğilir",a:18,b:2},
+ {w:9,t:"Hafif",d:"Yüzünde hissedersin, yapraklar hışırdar",a:38,b:5},
+ {w:16,t:"Orta",d:"Yapraklar ve ince dallar sürekli oynar, çimen dalgalanır",a:58,b:9},
+ {w:25,t:"Kuvvetli",d:"Toz ve kâğıt kalkar, küçük dallar sallanır",a:74,b:13},
+ {w:35,t:"Çok kuvvetli",d:"Küçük ağaçlar sallanır. Havalı tüfekle atış yapma",a:86,b:16}];
+let gSel=null;
+function gIcon(x){const rad=x.a*Math.PI/180,ex=14+24*Math.sin(rad),ey=10+24*Math.cos(rad),mx=(14+ex)/2+(x.a?3:0),my=(10+ey)/2-(x.a?3:0);
+  let g=`<line x1="14" y1="54" x2="14" y2="6" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round"/><path d="M14 10 Q${mx} ${my} ${ex} ${ey}" fill="none" stroke="var(--warn)" stroke-width="4" stroke-linecap="round"/>`;
+  [34,44,54,64].forEach((bx,k)=>{g+=`<path d="M${bx} 54 Q${bx+x.b*0.4} 44 ${bx+x.b+(k%2)} ${34+x.b*0.5}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>`;});
+  return`<svg viewBox="0 0 72 56" aria-hidden="true">${g}</svg>`;}
+function renderGW(){$("gWind").innerHTML=GW.map((x,i)=>`<button type="button" data-g="${i}" class="${gSel===i?"on":""}">${gIcon(x)}<b>${x.t} · ≈${x.w} km/s</b><span>${x.d}</span></button>`).join("");}
+function applyGW(){if(gSel===null)return;const v=Math.round(GW[gSel].w*(+$("gDir").value));$("sWind").value=v;$("sWind").dispatchEvent(new Event("input"));renderGW();}
+$("gWind").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;gSel=+b.dataset.g;applyGW();});
+$("gDir").addEventListener("change",applyGW);
+renderGW();
 function renderMeasure(){
   const moa=$("bUnit").value==="moa",s=+$("mSize").value||0,m=+String($("mRead").value).replace(",",".")||0;
   $("mReadL").textContent=`Retikülde kaç çizgi (${moa?"MOA":"MRAD"})`;
