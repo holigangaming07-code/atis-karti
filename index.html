@@ -612,7 +612,7 @@ section{border-bottom:0}
     <div>
       <div class="eyebrow">Yalnızca havalı tüfekle avın yasal olduğu ülkelerde</div>
       <h2>Yurt dışında av: hangi saçma hangi hayvana</h2>
-      <p class="lede">Türkiye'de havalı tüfekle av yasaktır. Bu bölüm, avın yasal olduğu bir ülkede elindeki saçmalardan hangisini hangi hayvana, en fazla kaç metreden kullanacağını gösterir. Mesafeler tahmini hız ve enerjiye, grup testi yaptıysan senin grup çaplarına göre hesaplanır.</p>
+      <p class="lede">Türkiye'de havalı tüfekle av yasaktır. Bu bölüm, avın yasal olduğu bir ülkede elindeki saçmalardan hangisini hangi hayvana, en fazla kaç metreden kullanacağını gösterir. Mesafeler tahmini hız ve enerjiye, grup testi yaptıysan senin grup çaplarına göre hesaplanır. Listede olmayan bir kuş için boyca en yakın kartı kullan: keklik/turaç boyu, güvercin boyu, ördek/meke boyu, karabatak boyu.</p>
     </div>
     <div class="note warn"><b>Gitmeden önce kontrol et.</b>
       <ul class="small" style="margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px">
@@ -1133,14 +1133,34 @@ function renderGloss(){$("gloss").innerHTML=GLOSS.map(([a,b])=>`<div><dt>${a}</d
 
 /* ---------- Yurt dışı av ---------- */
 const AV=[
- {id:"guvercin",name:"Tahtalı güvercin",kz:3,minE:12,cap:45,p:[2,9,0,1,10],
-  zone:"Kafa ya da yandan kanadın birleştiği yerin hemen önü (kalp-akciğer). Göğsün önünden atışta kursak saçmayı tutabilir.",
-  legal:"Bazı ülkelerde zararlı türü sayılıp izinle avlanır, bazılarında av kuşudur. ABD'de güvercin türlerinin bir kısmı göçmen kuş sayılır ve yalnızca av tüfeğiyle avlanabilir.",
-  art:"bird"},
  {id:"uveyik",name:"Üveyik",kz:2,minE:10,cap:35,p:[2,9,0],
   zone:"Sadece kafa. Kuş küçük olduğu için gövdeye atış yaralar ama hemen öldürmez.",
   legal:"Üveyik (Avrupa kumru türü) nesli azalan bir tür. İngiltere'de koruma altında, birçok AB ülkesinde av yasağı veya kota var. ABD'de üveyik ve kumrular göçmen kuştur ve yalnızca av tüfeğiyle avlanabilir. Büyük ihtimalle gideceğin yerde havalı tüfekle avlanamaz; mutlaka kontrol et.",
   art:"bird"},
+ {id:"keklik",name:"Keklik",kz:2.5,minE:12,cap:40,p:[2,9,0,1,6],
+  zone:"Kafa ya da yandan kanat dibinin hemen önü (kalp-akciğer). Tüyü sıkıdır; arkadan atış etli kısma girer, öldürmez.",
+  legal:"Avrupa'nın çoğunda ve ABD'de keklik av kuşudur ve genellikle yalnızca av tüfeğiyle avlanır. İngiltere dahil birçok ülkede av kuşlarını havalı tüfekle vurmak yasaktır. Gideceğin ülkede havalı tüfeğe izin olup olmadığını yazılı olarak teyit et.",
+  art:"bird"},
+ {id:"turac",name:"Turaç",kz:2.5,minE:12,cap:40,p:[2,9,0,1,6],
+  zone:"Kafa ya da yandan kalp-akciğer. Kekliğe yakın boydadır, aynı kurallar geçerli.",
+  legal:"Turaç birçok ülkede korunan ya da kotası olan bir türdür (Türkiye'de koruma altında, Avrupa'da nesli azalıyor). Avlandığı ülkelerde de genellikle yalnızca av tüfeğine izin verilir. Bu kart, turaç boyundaki kuşlar için hesap referansıdır.",
+  art:"bird"},
+ {id:"guvercin",name:"Tahtalı güvercin",kz:3,minE:12,cap:45,p:[2,9,0,1,10],
+  zone:"Kafa ya da yandan kanadın birleştiği yerin hemen önü (kalp-akciğer). Göğsün önünden atışta kursak saçmayı tutabilir.",
+  legal:"Bazı ülkelerde zararlı türü sayılıp izinle avlanır, bazılarında av kuşudur. ABD'de güvercin türlerinin bir kısmı göçmen kuş sayılır ve yalnızca av tüfeğiyle avlanabilir.",
+  art:"bird"},
+ {id:"meke",name:"Sakarmeke",kz:3,minE:16,cap:35,p:[1,6,3,5,10],
+  zone:"Kafa ya da yandan kalp-akciğer. Kalın tüy ve yağ tabakası saçmayı yavaşlatır; hafif saçma ve uzak mesafe yaralar.",
+  legal:"Su kuşudur. ABD'de federal yasayla yalnızca av tüfeğiyle avlanır; Avrupa'da da çoğu yerde av tüfeği şartı vardır. Su üstündeki ya da suya yakın kuşa asla ateş etme: saçma sudan seker ve yüzlerce metre gider, vurulan kuş suya düşüp kaybolur. Sadece karadaki, arkası toprak set olan kuşa.",
+  art:"duck"},
+ {id:"ordek",name:"Ördek (yeşilbaş boyu)",kz:3.5,minE:20,cap:35,p:[3,5,7,4,8],
+  zone:"Kafa ya da yandan kalp-akciğer. Göğüs kası ve tüy çok kalındır; hafif saçmayla gövdeye atış ördeği öldürmez, yaralar.",
+  legal:"ABD'de su kuşları federal yasaya göre yalnızca av tüfeğiyle avlanabilir. Avrupa'da da havalı tüfekle su kuşu avı çoğu yerde yasak. Su üstündeki ya da suya yakın kuşa asla ateş etme: saçma sudan seker ve yüzlerce metre gider, vurulan kuş suya düşüp kaybolur. Sadece karadaki, arkası toprak set olan kuşa.",
+  art:"duck"},
+ {id:"karabatak",name:"Karabatak",kz:4,minE:25,cap:35,p:[3,5,7,4,8],
+  zone:"Kafa ya da yandan kalp-akciğer. İri ve dayanıklı bir kuştur; sadece ağır saçma.",
+  legal:"Karabatak AB'de Kuş Direktifi, ABD'de göçmen kuş yasasıyla korunur. Sadece balık çiftliklerine zarar verdiği yerlerde resmi kontrol izniyle vurulabilir; normal av lisansıyla avlanamaz. Bu kart, karabatak boyundaki kuşlar için hesap referansıdır.",
+  art:"duck"},
  {id:"tavsan",name:"Yabani tavşan (küçük, rabbit)",kz:2.5,minE:16,cap:45,p:[1,0,3,6,2],
   zone:"Kafa: gözün hemen arkası ile kulak dibi arası. Yandan atış en iyisi. Gövdeye atışta tavşan yuvaya kaçıp kaybolur.",
   legal:"Havalı tüfekle avlanabildiği ülkeler var (ör. İngiltere'de arazi sahibinin izniyle). Güç sınırı ve ruhsat kuralına dikkat et.",
@@ -1148,11 +1168,7 @@ const AV=[
  {id:"yabantavsani",name:"Yaban tavşanı (büyük, hare)",kz:3,minE:25,cap:35,p:[3,5,7,4,8],
   zone:"Sadece kafa, yandan. Yaban tavşanı iri ve güçlüdür; gövdeye vurulursa uzağa kaçar.",
   legal:"Türkiye'deki tavşan bu türdür. Birçok ülkede havalı tüfekle avlanması yasak ya da av örgütlerince önerilmez. Mümkünse av tüfeği kullan. Kullanacaksan sadece ağır saçmalarla ve kısa mesafede.",
-  art:"rabbit"},
- {id:"ordek",name:"Ördek",kz:3,minE:20,cap:0,p:[],
-  zone:"Önerilmez.",
-  legal:"ABD'de su kuşları federal yasaya göre yalnızca av tüfeğiyle avlanabilir. Avrupa'da da havalı tüfekle su kuşu avı çoğu yerde yasak ya da önerilmez. Suya giren saçma sekip çok uzağa gidebilir, yaralı ördek suya düşüp kaybolur. Ördek için havalı tüfek kullanma.",
-  art:"duck"}
+  art:"rabbit"}
 ];
 function avArt(kind,kz){
   const zone=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${RED}" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${RED}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2" fill="${RED}"/>`;
