@@ -277,13 +277,27 @@ section{border-bottom:0}
       <p class="small" style="margin:4px 0 10px">1) Hedefi seç ya da boyunu yaz. 2) Retikülde hedefin <b>üstünü</b> bir yatay çizgiye değdir. 3) <b>Altı</b> kaç çizgi aşağıya geliyor, oku (yarım çizgi de olur: 2,5 gibi). Dürbün FFP olduğu için büyütme fark etmez; yine de 24x'te okumak en kolayıdır.</p>
       <div class="fields">
         <label for="mPreset">Hedef<select id="mPreset">
-          <option value="25">Tahtalı güvercin, oturan (≈25 cm)</option>
-          <option value="18">Üveyik, oturan (≈18 cm)</option>
-          <option value="22">Yabani tavşan, oturan, kulak hariç (≈22 cm)</option>
-          <option value="30">Yaban tavşanı, oturan, kulak hariç (≈30 cm)</option>
+          <optgroup label="Kuşlar (oturan / ayakta, baştan ayağa)">
+          <option value="18">Üveyik (≈18 cm)</option>
+          <option value="20">Keklik (≈20 cm)</option>
+          <option value="20.5">Turaç (≈20 cm)</option>
+          <option value="22">Saksağan, kuyruk hariç (≈22 cm)</option>
+          <option value="25" selected>Tahtalı güvercin (≈25 cm)</option>
+          <option value="25.5">Sakarmeke, karada (≈25 cm)</option>
+          <option value="30">Ördek (yeşilbaş), karada (≈30 cm)</option>
+          <option value="30.5">Karga (≈30 cm)</option>
+          <option value="60">Karabatak, dalda dik (≈60 cm)</option>
+          <option value="70">Kaz (boz kaz), ayakta (≈70 cm)</option>
+          </optgroup>
+          <optgroup label="Tavşanlar (oturan, kulak hariç)">
+          <option value="22.5">Yabani tavşan (≈22 cm)</option>
+          <option value="31">Yaban tavşanı (≈30 cm)</option>
+          </optgroup>
+          <optgroup label="Diğer">
           <option value="12">Teneke kutu (≈12 cm)</option>
           <option value="29.7">A4 kâğıt, dik (29,7 cm)</option>
           <option value="">Boyu kendim gireceğim</option>
+          </optgroup>
         </select></label>
         <label for="mSize">Hedef boyu (cm)<input id="mSize" type="number" value="25" step="0.5" min="1"></label>
         <label for="mRead"><span id="mReadL">Retikülde kaç çizgi (MRAD)</span><input id="mRead" type="number" value="2.5" step="0.1" min="0.1"></label>
