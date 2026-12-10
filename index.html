@@ -278,10 +278,12 @@ section{border-bottom:0}
       <div class="fields">
         <label for="mPreset">Hedef<select id="mPreset">
           <optgroup label="Kuşlar (oturan / ayakta, baştan ayağa)">
+          <option value="14">Sığırcık (≈14 cm)</option>
           <option value="18">Üveyik (≈18 cm)</option>
           <option value="20">Keklik (≈20 cm)</option>
           <option value="20.5">Turaç (≈20 cm)</option>
           <option value="22">Saksağan, kuyruk hariç (≈22 cm)</option>
+          <option value="21.5">Kaya güvercini / şehir güvercini (≈22 cm)</option>
           <option value="25" selected>Tahtalı güvercin (≈25 cm)</option>
           <option value="25.5">Sakarmeke, karada (≈25 cm)</option>
           <option value="30">Ördek (yeşilbaş), karada (≈30 cm)</option>
@@ -1154,6 +1156,10 @@ function renderGloss(){$("gloss").innerHTML=GLOSS.map(([a,b])=>`<div><dt>${a}</d
 
 /* ---------- Yurt dışı av ---------- */
 const AV=[
+ {id:"sigircik",name:"Sığırcık",kz:1.5,minE:6,cap:30,p:[2,9,0],
+  zone:"Sadece kafa. Çok küçük bir kuş; 30 m üstünde kafaya isabet zorlaşır, grup testine bak.",
+  legal:"ABD'de istilacı tür sayılır, göçmen kuş yasasının dışındadır; çoğu eyalette izinsiz kontrol edilebilir (yerel kurala bak). AB ve İngiltere'de ise Kuş Direktifi kapsamında korunur, avlanamaz.",
+  art:"bird"},
  {id:"uveyik",name:"Üveyik",kz:2,minE:10,cap:35,p:[2,9,0],
   zone:"Sadece kafa. Kuş küçük olduğu için gövdeye atış yaralar ama hemen öldürmez.",
   legal:"Üveyik (Avrupa kumru türü) nesli azalan bir tür. İngiltere'de koruma altında, birçok AB ülkesinde av yasağı veya kota var. ABD'de üveyik ve kumrular göçmen kuştur ve yalnızca av tüfeğiyle avlanabilir. Büyük ihtimalle gideceğin yerde havalı tüfekle avlanamaz; mutlaka kontrol et.",
@@ -1165,6 +1171,10 @@ const AV=[
  {id:"turac",name:"Turaç",kz:2.5,minE:12,cap:40,p:[2,9,0,1,6],
   zone:"Kafa ya da yandan kalp-akciğer. Kekliğe yakın boydadır, aynı kurallar geçerli.",
   legal:"Turaç birçok ülkede korunan ya da kotası olan bir türdür (Türkiye'de koruma altında, Avrupa'da nesli azalıyor). Avlandığı ülkelerde de genellikle yalnızca av tüfeğine izin verilir. Bu kart, turaç boyundaki kuşlar için hesap referansıdır.",
+  art:"bird"},
+ {id:"kayaguvercini",name:"Kaya güvercini (şehir güvercini)",kz:2.5,minE:10,cap:40,p:[2,9,0,1],
+  zone:"Kafa ya da yandan kalp-akciğer. Tahtalı güvercinden küçüktür.",
+  legal:"İngiltere'de genel lisansla zararlı türü olarak (arazi sahibinin izniyle) kontrol edilebilir; ABD'de göçmen kuş yasasının dışındadır. Genelde bina, çatı ve ahır çevresinde bulunur: arkası beton, kiremit ya da metal olan kuşa ateş etme, saçma seker. Yerleşim yakınında atış çoğu ülkede yasaktır.",
   art:"bird"},
  {id:"guvercin",name:"Tahtalı güvercin",kz:3,minE:12,cap:45,p:[2,9,0,1,10],
   zone:"Kafa ya da yandan kanadın birleştiği yerin hemen önü (kalp-akciğer). Göğsün önünden atışta kursak saçmayı tutabilir.",
