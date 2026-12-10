@@ -211,6 +211,13 @@ footer{padding-block:28px;color:var(--muted);font-size:.84rem}
 .shot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:760px){.shot{grid-template-columns:1fr}}
 .shot-art svg{width:100%;height:auto;display:block}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0 12px}
+.seg button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--bg);color:var(--ink);border:0;border-radius:0;padding:10px;font-weight:700}
+.seg button small{font-weight:400;font-size:.75rem;opacity:.8}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+details.mbox{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+details.mbox summary{cursor:pointer;font-weight:700;font-size:1rem}
+details.mbox[open] summary{margin-bottom:8px}
 .gw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
 .gw button{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px;text-align:center;font-size:.8rem;line-height:1.25;font-weight:400}
 .gw button b{font-size:.9rem}.gw button svg{width:72px;height:56px}
@@ -271,34 +278,11 @@ section{border-bottom:0}
       <div class="fields">
         <label for="sPellet">Saçma<select id="sPellet"></select></label>
         <label for="sDist">Hedef mesafesi (m)<input id="sDist" type="number" value="100" min="5" max="150" step="1"></label>
-        <label for="sSide">Rüzgar nereden esiyor<select id="sSide"><option value="r">Sağdan</option><option value="l">Soldan</option></select></label>
-        <label for="sWind">Yan rüzgar (km/s)<input id="sWind" type="number" value="10" min="0" step="1"></label>
-        <label for="sShot">Atış yönün<select id="sShot"></select></label>
       </div>
-      <div class="sim-row" style="margin-top:10px">
-        <button type="button" id="sLoc">Rüzgarı konumdan al</button>
-        <button type="button" class="ghost" id="sCompass">Atış yönünü pusuladan al</button>
-      </div>
-      <div class="sim-msg" id="sWindBox" style="margin-top:10px">Rüzgar bekleniyor…</div>
       <div class="quick" id="sQuick"></div>
-      <p class="small" id="sWindNote" style="margin-top:6px"></p>
-      <p class="small" id="sTrueNote"></p>
-    </div>
-    <div class="panel">
-      <h3>İnternet yok mu? Rüzgarı gözle tahmin et</h3>
-      <p class="small" style="margin:4px 0 8px">Hedefin çevresindeki çimene, yapraklara ve dallara bak; en çok benzeyen resme dokun. Yön için önce rüzgarın nereden estiğini seç. Değer yukarıdaki "Yan rüzgar" kutusuna yazılır ve klikler yeniden hesaplanır.</p>
-      <div class="fields">
-        <label for="gDir">Rüzgar hedefe göre nereden<select id="gDir">
-          <option value="1">Tam yandan (saat 3 ya da 9 yönü)</option>
-          <option value="0.7">Çapraz (saat 1–2, 4–5, 7–8, 10–11)</option>
-          <option value="0">Tam önden ya da arkadan</option>
-        </select></label>
-      </div>
-      <div class="gw" id="gWind"></div>
-      <p class="small" style="margin-top:8px">Rüzgarın sağdan mı soldan mı estiğini yukarıdaki "Rüzgar nereden esiyor" kutusundan seç. Senin bulunduğun yerle hedefin yanındaki rüzgar farklı olabilir; ikisine de bak, hedefe yakın olanı daha önemlidir.</p>
-    </div>
-    <div class="panel">
-      <h3>Mesafeyi bilmiyor musun? Retikülle ölç</h3>
+      <p class="small" id="sTrueNote" style="margin-top:6px"></p>
+      <details class="mbox">
+      <summary>Mesafeyi bilmiyor musun? Retikülle ölç</summary>
       <p class="small" style="margin:4px 0 10px">1) Hedefi seç ya da boyunu yaz. 2) Retikülde hedefin <b>üstünü</b> bir yatay çizgiye değdir. 3) <b>Altı</b> kaç çizgi aşağıya geliyor, oku (yarım çizgi de olur: 2,5 gibi). Dürbün FFP olduğu için büyütme fark etmez; yine de 24x'te okumak en kolayıdır.</p>
       <div class="fields">
         <label for="mPreset">Hedef<select id="mPreset">
@@ -339,6 +323,43 @@ section{border-bottom:0}
       <div class="sim-row" style="margin-top:8px"><button type="button" id="mUse">Bu mesafeyle hesapla</button></div>
       <p class="small"><b>Sudaki kuş:</b> boy, su çizgisinden başın tepesine kadar ölçülür; dalga ve kuşun boynunu uzatması okumayı değiştirir. Bu sadece mesafe ölçmek içindir; su üstündeki kuşa ateş etme, saçma sudan seker.</p>
       <p class="small">Hayvan boyları yaklaşıktır; tahmin ±%15 sapabilir. Okuma ne kadar küçükse (uzak hedef) hata o kadar büyür. Mümkünse mesafe ölçer kullan.</p>
+      </details>
+    </div>
+
+    <div class="panel">
+      <h3>Rüzgar</h3>
+      <div class="seg" role="tablist" aria-label="Rüzgar modu">
+        <button type="button" role="tab" data-mode="oto">Otomatik<small>konum + internet</small></button>
+        <button type="button" role="tab" data-mode="man">Manuel<small>elle ya da gözle</small></button>
+      </div>
+      <div id="sAuto">
+        <div class="fields">
+          <label for="sShot">Atış yönün (hedefe bakış)<select id="sShot"></select></label>
+        </div>
+        <div class="sim-row" style="margin-top:10px">
+          <button type="button" id="sLoc">Rüzgarı konumdan al</button>
+          <button type="button" class="ghost" id="sCompass">Atış yönünü pusuladan al</button>
+        </div>
+        <div class="sim-msg" id="sWindBox" style="margin-top:10px">Rüzgar bekleniyor…</div>
+        <p id="sAutoSum" style="margin-top:8px"></p>
+        <p class="small" id="sWindNote"></p>
+      </div>
+      <div id="sMan" hidden>
+        <div class="fields">
+          <label for="sSide">Rüzgar nereden esiyor<select id="sSide"><option value="r">Sağdan</option><option value="l">Soldan</option></select></label>
+          <label for="sWind">Yan rüzgar (km/s)<input id="sWind" type="number" value="10" min="0" step="1"></label>
+        </div>
+        <p class="small" style="margin:10px 0 0"><b>Bilmiyorsan gözle tahmin et:</b> hedefin çevresindeki çimene, yapraklara ve dallara bak, en çok benzeyen resme dokun. Değer "Yan rüzgar" kutusuna yazılır.</p>
+      <div class="fields">
+        <label for="gDir">Rüzgar hedefe göre nereden<select id="gDir">
+          <option value="1">Tam yandan (saat 3 ya da 9 yönü)</option>
+          <option value="0.7">Çapraz (saat 1–2, 4–5, 7–8, 10–11)</option>
+          <option value="0">Tam önden ya da arkadan</option>
+        </select></label>
+      </div>
+      <div class="gw" id="gWind"></div>
+        <p class="small" style="margin-top:8px">Senin bulunduğun yerle hedefin yanındaki rüzgar farklı olabilir; hedefe yakın olanı daha önemlidir.</p>
+      </div>
     </div>
     <div class="shot">
       <div class="panel shot-steps">
@@ -1342,7 +1363,7 @@ function locate(silent){
 }
 $("wAuto").checked=store.get("autoWind")!==false;
 $("wAuto").addEventListener("change",()=>store.set("autoWind",$("wAuto").checked));
-if(store.get("autoWind")!==false)setTimeout(()=>locate(true),400);
+if(store.get("autoWind")!==false&&store.get("sMode")!=="man")setTimeout(()=>locate(true),400);
 
 /* asistan: rüzgar kutusu ve atış yönü panelle eşlenir */
 {
@@ -1424,6 +1445,7 @@ function renderShot(){
   {const hv=Math.abs(r.hold)<0.05?"Retikül ortasını (yükseklik için) hedefe koy":(r.hold>0?`Merkezin ${fmt(r.hold,1)} ${uL} altındaki çizgiyi hedefe koy`:`Merkezin ${fmt(-r.hold,1)} ${uL} üstündeki çizgiyi hedefe koy`);
    $("sRetText").innerHTML=`<b>Kırmızı halkayı hedefin ortasına koy.</b> ${hv}${Math.abs(windU)>=0.05?`, rüzgar için ${fmt(Math.abs(windU),1)} ${uL} ${fromLeft?"sola":"sağa"} kaydır`:""}. Bunu yaparsan kuleleri 0'da bırakırsın. Kuleleri çevirdiysen tutma yapma, ortayla nişan al.${Math.abs(r.hold)>(u==="mrad"?5:18)?" <b>Tutma retikülün dışına taşıyor; bu mesafede kule çevir.</b>":""}`;}
   $("sAlt").innerHTML=`<b>Kule çevirmeden (tutma ile):</b> ${hold} hedefte, rüzgar için ${fmt(Math.abs(windU),1)} ${uL} ${fromLeft?"sola":"sağa"} tut. ${d} m'de saçma hızı ${Math.round(r.v)} m/s, enerji ${fmt(r.E,0)} J.`;
+  $("sAutoSum").innerHTML=windData?`Hesapta kullanılan yan rüzgar: <b>${windKmh} km/s ${fromLeft?"soldan":"sağdan"}</b>.`:`Otomatik rüzgar henüz gelmedi; hesapta şimdilik <b>${windKmh} km/s ${fromLeft?"soldan":"sağdan"}</b> kullanılıyor. İnternet yoksa <b>Manuel</b>'e geç.`;
   $("sWindNote").textContent=windData?"Rüzgar otomatik geliyor ve 10 dakikada bir yenileniyor. Kutuyu elle değiştirirsen otomatik yenileme durur.":"Program açılınca konumundan rüzgarı kendisi alır (telefon uygulamasında, konum izni verdiysen). Almadıysa yukarıdaki düğmeye bas ya da rüzgarı elle yaz.";
   store.set("sDist",d);
 }
@@ -1459,6 +1481,17 @@ function renderMeasure(){
 $("mPreset").addEventListener("change",()=>{const v=$("mPreset").value;if(v)$("mSize").value=v;else $("mSize").focus();renderMeasure();});
 ["mSize","mRead"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="mSize")$("mPreset").value=[...$("mPreset").options].some(o=>o.value===$("mSize").value)?$("mSize").value:"";renderMeasure();}));
 $("mUse").addEventListener("click",()=>{const d=renderMeasure();if(d>=5&&d<=150){$("sDist").value=Math.round(d);renderShot();$("sSteps").scrollIntoView({behavior:"smooth",block:"start"});}});
+function setMode(m,user){
+  document.querySelectorAll(".seg [data-mode]").forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
+  $("sAuto").hidden=m!=="oto";$("sMan").hidden=m!=="man";store.set("sMode",m);
+  if(m==="man"){if(windData){windData=null;clearInterval(windTimer);$("wOut").className="sim-msg";$("wOut").textContent="Manuel moddasın; rüzgarı elle giriyorsun. Otomatiğe geçince yeniden alınır.";drawCompass();}$("sSide").value=windFromLeft?"l":"r";}
+  else if(user&&!windData)locate(false);
+  renderShot();
+}
+document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(b)setMode(b.dataset.mode,true);});
+{const mw=store.get("manWind");if(store.get("sMode")==="man"&&mw){$("sWind").value=mw.w;$("bWind").value=mw.w;windFromLeft=mw.l;}}
+["sWind","sSide"].forEach(id=>$(id).addEventListener(id==="sWind"?"input":"change",()=>{if(store.get("sMode")==="man")store.set("manWind",{w:+$("sWind").value||0,l:$("sSide").value==="l"});}));
+setMode(store.get("sMode")==="man"?"man":"oto",false);
 $("sPellet").addEventListener("change",()=>{$("bPellet").value=$("sPellet").value;$("bPellet").dispatchEvent(new Event("change"));});
 
 /* ---------- init ---------- */
