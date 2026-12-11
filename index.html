@@ -106,6 +106,18 @@ td.lo{color:var(--warn)} td.hi{color:var(--good)}
 .cols > div{min-width:0}
 .cols ul{margin:6px 0 0;padding-left:18px}
 .small{font-size:.84rem;color:var(--muted)}
+.dcfig{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0}
+.dcfig svg{width:100%;height:auto;display:block}
+.dcfig figcaption{font-size:.84rem;color:var(--muted);margin-top:8px}
+.dcfig text{font-family:var(--f-body);font-size:13px;fill:var(--ink)}
+.dcfig text.m{fill:var(--muted);font-size:12px}
+.dcfig text.w{fill:var(--warn);font-weight:600}
+.dcfig text.a{fill:var(--accent);font-weight:600}
+.dcfig text.h{font-family:var(--f-display);font-size:17px;font-weight:700}
+.dcout b{font-family:var(--f-mono)}
+.dcout table{border-collapse:collapse;margin-top:8px;font-size:.9rem}
+.dcout td{padding:3px 10px 3px 0;border-bottom:1px solid var(--line)}
+.dcout td:last-child{font-family:var(--f-mono);text-align:right}
 footer{padding-block:28px;color:var(--muted);font-size:.84rem}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 /* görsel rehber */
@@ -275,6 +287,7 @@ section{border-bottom:0}
     <a href="#katalog">Dürbün kataloğu</a>
     <a href="#rehber">Yazılı adımlar</a>
     <a href="#yurtdisi">Yurt dışı av</a>
+    <a href="#muhre">Mühre dizilimi</a>
     <a href="#guvenlik">Güvenlik</a>
   </div>
 </nav>
@@ -786,6 +799,257 @@ section{border-bottom:0}
     <div class="note small"><b>Her av türü için geçerli kurallar:</b> Sadece duran hayvana ateş et. Mesafeyi paralaks düğmesiyle ya da mesafe ölçerle bul. Emin değilsen atma. Gövdeye değil, kafaya (veya belirtilen bölgeye) nişan al. Ağaçtaki kuşa yukarı doğru atışta saçma yüzlerce metre gidebilir; arkasında dal ve gövde olmayan kuşa ateş etme.</div>
     <div class="avgrid" id="avGrid"></div>
     <p class="small">Enerji alt sınırları ve mesafe üst sınırları yaygın av önerilerine dayanan genel değerlerdir, yasal sınır değildir. Saçma seçimi bölümüne grup çaplarını girersen "en fazla mesafe" senin isabetine göre hesaplanır: grubun vuruş bölgesinin %80'ine sığdığı son mesafe.</p>
+  </div>
+</section>
+
+<section id="muhre">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Av tüfeğiyle ördek avı · 8 mühre · 100 m misina</div>
+      <h2>Mühre dizilimi: bağlama, suya salma, toplama</h2>
+      <p class="lede">8 ördek mühresini 100 m misinayla iki şekilde bağlayabilirsin: her mühreye ayrı ağırlık (tek tek bağlama) ya da hepsini tek bir hatta dizme (uzun hat). Sığ suda (1,5 m'ye kadar) tek tek bağlama en kolayı; derin ya da akıntılı suda uzun hat daha iyi. Aşağıda önce hesaplayıcı, sonra resimli adımlar var.</p>
+    </div>
+    <div class="note warn"><b>Önce bunlar.</b>
+      <ul class="small" style="margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px">
+        <li><b>Silah:</b> Ördek avı av tüfeğiyle yapılır. Havalı tüfekle su üstündeki ya da suya inen kuşa ateş etme; saçma sudan seker ve yüzlerce metre gider.</li>
+        <li><b>Yasal durum:</b> Türkiye'de ördek avı av tüfeği, avcılık belgesi ve av kartıyla, sadece Merkez Av Komisyonu (MAK) kararında izin verilen tür, gün ve bölgelerde serbest. Her sezon güncel kararı kontrol et.</li>
+        <li><b>Saçma:</b> Birçok ülkede (AB'de 2023'ten beri) sulak alanda kurşunlu saçma yasak; çelik ya da bizmut kullanılıyor. Türkiye'de de MAK kararına bak.</li>
+        <li><b>Su:</b> Soğuk suya tek başına, belinin üstüne gelen derinliğe girme. Çamurlu dipte saplanabilirsin; tulum içine su dolarsa çeker. Can yeleği giy.</li>
+      </ul>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h3 style="margin-top:0">Misina hesaplayıcı</h3>
+        <div class="fields">
+          <label for="dcRig">Bağlama şekli<select id="dcRig"><option value="tek">Tek tek (her mühreye ağırlık)</option><option value="uzun">Uzun hat (tek hatta dizi)</option></select></label>
+          <label for="dcDepth">Su derinliği (m)<input id="dcDepth" type="number" min="0.2" max="6" step="0.1" value="1.2"></label>
+          <label for="dcCount">Mühre sayısı<input id="dcCount" type="number" min="1" max="30" step="1" value="8"></label>
+          <label for="dcGap">Mühre aralığı (m)<input id="dcGap" type="number" min="1" max="5" step="0.5" value="2.5"></label>
+          <label for="dcLine">Elindeki misina (m)<input id="dcLine" type="number" min="10" step="10" value="100"></label>
+        </div>
+        <p class="small" style="margin:8px 0 0">Derinliği bilmiyorsan: kurulacak yere bir taşı ipe bağlayıp sarkıt ya da kancalı sopayı dibe değdir. Kenardan 20–35 m içerisi genelde 0,5–1,5 m olur.</p>
+      </div>
+      <div class="panel dcout" id="dcOut"></div>
+    </div>
+
+    <figure class="dcfig">
+      <svg viewBox="0 0 640 270" role="img" aria-label="Tek mühre bağlama, yandan görünüş">
+        <defs>
+          <symbol id="dcDuck" viewBox="0 0 90 40">
+            <path d="M6 22 Q2 14 14 16 L30 14 Q52 8 70 18 Q74 28 60 32 L20 32 Q8 30 6 22 Z" fill="#7d6448" stroke="#3a2c1d" stroke-width="1.2"/>
+            <path d="M22 18 Q40 14 58 20 Q48 24 30 24 Z" fill="#a8a59a"/>
+            <path d="M58 20 Q60 8 66 4 Q74 0 78 6 Q80 12 72 16 Q66 20 64 24 Z" fill="#2f6b3c" stroke="#1d3d24" stroke-width="1"/>
+            <path d="M77 7 L88 10 L77 12 Z" fill="#d8b23a"/>
+            <circle cx="72" cy="7" r="1.4" fill="#111"/>
+            <path d="M58 22 Q61 18 64 22" stroke="#fff" stroke-width="1.5" fill="none"/>
+          </symbol>
+          <symbol id="dcTop" viewBox="-12 -7 24 14">
+            <ellipse cx="-1" cy="0" rx="9" ry="5" fill="#7d6448" stroke="#3a2c1d" stroke-width=".8"/>
+            <ellipse cx="-1" cy="0" rx="5" ry="2.6" fill="#a8a59a"/>
+            <circle cx="8" cy="0" r="3" fill="#2f6b3c"/>
+            <path d="M10.5 -1 L13 0 L10.5 1 Z" fill="#d8b23a"/>
+          </symbol>
+          <marker id="dcArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker>
+        </defs>
+        <text class="h" x="10" y="22">1 · Tek tek bağlama (yandan)</text>
+        <g style="color:var(--brass)"><line x1="600" y1="44" x2="470" y2="44" stroke="currentColor" stroke-width="2.5" marker-end="url(#dcArr)"/></g>
+        <text class="a" x="482" y="36" style="fill:var(--brass)">Rüzgar</text>
+        <use href="#dcDuck" x="170" y="58" width="110" height="49"/>
+        <rect x="0" y="86" width="640" height="150" fill="rgba(70,130,170,.22)"/>
+        <path d="M0 86 Q20 80 40 86 T80 86 T120 86 T160 86 T200 86 T240 86 T280 86 T320 86 T360 86 T400 86 T440 86 T480 86 T520 86 T560 86 T600 86 T640 86" fill="none" stroke="rgba(70,130,170,.8)" stroke-width="1.5"/>
+        <path d="M0 236 Q60 228 140 234 T300 232 T460 236 T640 232 L640 270 L0 270 Z" fill="rgba(143,99,18,.28)"/>
+        <circle cx="245" cy="100" r="3" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="245" y="102" width="5" height="9" rx="2" fill="var(--muted)"/>
+        <path d="M248 111 L452 226" stroke="var(--ink)" stroke-width="1.5"/>
+        <path d="M444 222 L464 222 L470 236 L438 236 Z" fill="var(--metal)"/>
+        <line x1="580" y1="88" x2="580" y2="234" stroke="var(--warn)" stroke-width="1.5" marker-start="url(#dcArr)" marker-end="url(#dcArr)" style="color:var(--warn)"/>
+        <text class="w" x="588" y="160">D</text><text class="m" x="588" y="176">derinlik</text>
+        <text x="300" y="56">Mühre başını rüzgara çevirir</text>
+        <path d="M296 60 L266 70" stroke="var(--muted)" fill="none"/>
+        <text x="226" y="136" text-anchor="end">Göğüs altındaki ön halka</text>
+        <text class="m" x="226" y="152" text-anchor="end">+ klipsli fırdöndü</text>
+        <path d="M228 130 L243 106" stroke="var(--muted)" fill="none"/>
+        <text class="a" x="318" y="140" transform="rotate(29.4 318 140)">Misina ≈ D × 1,5 + 40 cm</text>
+        <text x="330" y="258">Ağırlık 120–200 g (rüzgar tarafında, dipte)</text>
+      </svg>
+      <figcaption>Misinayı mührenin <b>ön</b> halkasına bağla: ağırlık rüzgar tarafında kalır ve mühre gerçek ördek gibi başını rüzgara çevirir. D × 1,5 kuralı, dalgada mührenin ağırlığı sürüklememesi ve kısa misinada boğulmaması içindir. Akıntılı suda ağırlığı 250–400 g'a çıkar.</figcaption>
+    </figure>
+
+    <figure class="dcfig">
+      <svg viewBox="0 0 640 250" role="img" aria-label="Uzun hat bağlama, yandan görünüş">
+        <text class="h" x="10" y="22">2 · Uzun hat (8 mühre tek hatta)</text>
+        <rect x="0" y="66" width="640" height="150" fill="rgba(70,130,170,.22)"/>
+        <path d="M0 66 Q20 60 40 66 T80 66 T120 66 T160 66 T200 66 T240 66 T280 66 T320 66 T360 66 T400 66 T440 66 T480 66 T520 66 T560 66 T600 66 T640 66" fill="none" stroke="rgba(70,130,170,.8)" stroke-width="1.5"/>
+        <path d="M0 214 Q80 208 160 214 T320 212 T480 216 T640 212 L640 250 L0 250 Z" fill="rgba(143,99,18,.28)"/>
+        <path d="M30 210 L80 208 L560 208 L610 210" stroke="var(--ink)" stroke-width="2" fill="none"/>
+        <path d="M18 202 L42 202 L46 214 L14 214 Z" fill="var(--metal)"/>
+        <path d="M598 202 L622 202 L626 214 L594 214 Z" fill="var(--metal)"/>
+        <path d="M110 208 L116 76" stroke="var(--ink)" stroke-width="1.2"/><circle cx="110" cy="206" r="2.5" fill="var(--accent)"/><use href="#dcDuck" x="92" y="44" width="62" height="28"/>
+        <path d="M170 208 L176 76" stroke="var(--ink)" stroke-width="1.2"/><circle cx="170" cy="206" r="2.5" fill="var(--accent)"/><use href="#dcDuck" x="152" y="44" width="62" height="28"/>
+        <path d="M230 208 L236 76" stroke="var(--ink)" stroke-width="1.2"/><circle cx="230" cy="206" r="2.5" fill="var(--accent)"/><use href="#dcDuck" x="212" y="44" width="62" height="28"/>
+        <path d="M290 208 L296 76" stroke="var(--ink)" stroke-width="1.2"/><circle cx="290" cy="206" r="2.5" fill="var(--accent)"/><use href="#dcDuck" x="272" y="44" width="62" height="28"/>
+        <path d="M350 208 L356 76" stroke="var(--ink)" stroke-width="1.2"/><circle cx="350" cy="206" r="2.5" fill="var(--accent)"/><use href="#dcDuck" x="332" y="44" width="62" height="28"/>
+        <path d="M410 208 L416 76" stroke="var(--ink)" stroke-width="1.2"/><circle cx="410" cy="206" r="2.5" fill="var(--accent)"/><use href="#dcDuck" x="392" y="44" width="62" height="28"/>
+        <path d="M470 208 L476 76" stroke="var(--ink)" stroke-width="1.2"/><circle cx="470" cy="206" r="2.5" fill="var(--accent)"/><use href="#dcDuck" x="452" y="44" width="62" height="28"/>
+        <path d="M530 208 L536 76" stroke="var(--ink)" stroke-width="1.2"/><circle cx="530" cy="206" r="2.5" fill="var(--accent)"/><use href="#dcDuck" x="512" y="44" width="62" height="28"/>
+        <rect x="0" y="66" width="640" height="10" fill="rgba(70,130,170,.22)" opacity=".9"/>
+        <text x="14" y="236" class="m">Uç çapası 1–2 kg</text>
+        <text x="520" y="236" class="m">Uç çapası 1–2 kg</text>
+        <text x="250" y="200" class="a">Ana hat (dipte yatar)</text>
+        <text x="442" y="140" class="m" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px">Kol ≈ D + 80 cm</text>
+        <text x="124" y="32" class="m">aralık 2–3 m</text>
+        <path d="M116 38 L176 38" stroke="var(--muted)" marker-start="url(#dcArr)" marker-end="url(#dcArr)" style="color:var(--muted)"/>
+      </svg>
+      <figcaption>Ana hat dipte iki ağır çapa arasında gergin durur; her mühre kısa bir kolla ve klipsli fırdöndüyle ana hatta takılır. Avantajı: 8 ağırlık yerine 2 çapa, mühreler birbirine dolaşmaz, toplarken tek ucu çekip hepsini sırayla alırsın. Kolları ana hatta 2–3 m arayla <b>kelebek ilmik</b> (aşağıda) atıp ona takarsın.</figcaption>
+    </figure>
+
+    <figure class="dcfig">
+      <svg viewBox="0 0 640 440" role="img" aria-label="8 mühre U dizilimi, kuşbakışı">
+        <text class="h" x="10" y="22">3 · 8 mühre ile U dizilimi (kuşbakışı)</text>
+        <rect x="0" y="34" width="640" height="336" fill="rgba(70,130,170,.22)"/>
+        <path d="M0 370 Q80 360 160 368 T320 364 T480 370 T640 364 L640 440 L0 440 Z" fill="rgba(143,99,18,.28)"/>
+        <g stroke="#6f7f3a" stroke-width="2"><path d="M12 380 Q15 371.0 13 362"/><path d="M34 380 Q37 367.5 35 355"/><path d="M56 380 Q59 364.0 57 348"/><path d="M78 380 Q81 368.5 79 357"/><path d="M100 380 Q103 365.0 101 350"/><path d="M122 380 Q125 369.5 123 359"/><path d="M144 380 Q147 366.0 145 352"/><path d="M166 380 Q169 370.5 167 361"/><path d="M188 380 Q191 367.0 189 354"/><path d="M210 380 Q213 363.5 211 347"/><path d="M232 380 Q235 368.0 233 356"/><path d="M254 380 Q257 364.5 255 349"/><path d="M276 380 Q279 369.0 277 358"/><path d="M298 380 Q301 365.5 299 351"/><path d="M320 380 Q323 370.0 321 360"/><path d="M342 380 Q345 366.5 343 353"/><path d="M364 380 Q367 371.0 365 362"/><path d="M386 380 Q389 367.5 387 355"/><path d="M408 380 Q411 364.0 409 348"/><path d="M430 380 Q433 368.5 431 357"/><path d="M452 380 Q455 365.0 453 350"/><path d="M474 380 Q477 369.5 475 359"/><path d="M496 380 Q499 366.0 497 352"/><path d="M518 380 Q521 370.5 519 361"/><path d="M540 380 Q543 367.0 541 354"/><path d="M562 380 Q565 363.5 563 347"/><path d="M584 380 Q587 368.0 585 356"/><path d="M606 380 Q609 364.5 607 349"/><path d="M628 380 Q631 369.0 629 358"/></g>
+        <g style="color:var(--brass)"><line x1="40" y1="70" x2="150" y2="70" stroke="currentColor" stroke-width="3" marker-end="url(#dcArr)"/></g>
+        <text x="40" y="58" class="a" style="fill:var(--brass)">Rüzgar soldan (yan rüzgar)</text>
+        <rect x="335" y="384" width="54" height="26" rx="4" fill="var(--metal)"/>
+        <text x="362" y="401" text-anchor="middle" style="fill:#fff;font-size:11px">PUSU</text>
+        <ellipse cx="380" cy="215" rx="58" ry="40" fill="none" stroke="var(--good)" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="380" y="210" text-anchor="middle" class="a" style="fill:var(--good)">İniş boşluğu</text>
+        <text x="380" y="226" text-anchor="middle" class="m">4–6 m genişlik</text>
+        <use href="#dcTop" x="234" y="171" width="32" height="18" transform="rotate(180 250 180)"/><use href="#dcTop" x="234" y="231" width="32" height="18" transform="rotate(180 250 240)"/><use href="#dcTop" x="274" y="141" width="32" height="18" transform="rotate(180 290 150)"/><use href="#dcTop" x="314" y="129" width="32" height="18" transform="rotate(180 330 138)"/><use href="#dcTop" x="359" y="131" width="32" height="18" transform="rotate(180 375 140)"/><use href="#dcTop" x="274" y="263" width="32" height="18" transform="rotate(180 290 272)"/><use href="#dcTop" x="314" y="277" width="32" height="18" transform="rotate(180 330 286)"/><use href="#dcTop" x="356" y="281" width="32" height="18" transform="rotate(180 372 290)"/>
+        <path d="M630 90 Q520 110 470 160 Q440 190 410 205" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#dcArr)" style="color:var(--ink)"/>
+        <text x="430" y="56" class="m">Ördekler rüzgara karşı</text>
+        <text x="430" y="72" class="m">uçarak boşluğa iner</text>
+        <g stroke="var(--warn)" stroke-width="1.2" stroke-dasharray="3 4" fill="none" style="color:var(--warn)">
+          <line x1="362" y1="382" x2="362" y2="285"/><line x1="362" y1="382" x2="380" y2="258"/>
+        </g>
+        <g stroke="var(--warn)" stroke-width="1"><path d="M436 306 L388 292"/><path d="M466 262 L432 232"/></g>
+        <text x="440" y="310" class="w">≈ 15 m en yakın mühre</text>
+        <text x="440" y="266" class="w">≈ 25 m iniş boşluğu</text>
+        <text x="240" y="118" class="w">≈ 30–35 m en uzak</text>
+        <text x="20" y="340" class="m">Mühre arası 1,5–3 m · çizim ölçekli değildir</text>
+      </svg>
+      <figcaption>Ördek her zaman <b>rüzgara karşı</b> iner. Rüzgarı yandan alacak şekilde pusunu kur; U'nun kapalı ucu rüzgarın geldiği tarafta, açık ucu rüzgarın gittiği tarafta olsun. Ördekler açık uçtan girip boşluğa, tam pusunun önüne iner. Bütün mühreler başını rüzgara çevirir (ön halka bağlaması bunu kendiliğinden yapar). Rüzgar sırtından esiyorsa U'yu pusuya doğru açarsın; rüzgar yüzüne esiyorsa yer değiştir, ördekler arkandan gelir.</figcaption>
+    </figure>
+
+    <figure class="dcfig">
+      <svg viewBox="0 0 640 210" role="img" aria-label="Mühreyi suya atma, üç adım">
+        <text class="h" x="10" y="22">4 · Kenardan atarak suya salma</text>
+        <g transform="translate(20,40)">
+          <rect width="190" height="160" rx="6" fill="none" stroke="var(--line)"/>
+          <text x="10" y="20" class="a">A · Sar ve tak</text>
+          <use href="#dcDuck" x="35" y="40" width="120" height="53"/>
+          <path d="M70 66 L80 88 M82 64 L92 88 M94 62 L104 88 M106 62 L116 88 M118 64 L126 86" stroke="#e8e2cf" stroke-width="2"/>
+          <path d="M140 58 Q150 70 146 92" stroke="var(--ink)" fill="none" stroke-width="1.4"/>
+          <path d="M138 92 L154 92 L158 104 L134 104 Z" fill="var(--metal)"/>
+          <text x="10" y="128" class="m">Misinayı gövdeye sar,</text>
+          <text x="10" y="144" class="m">ağırlığı boyna as.</text>
+        </g>
+        <g transform="translate(225,40)">
+          <rect width="190" height="160" rx="6" fill="none" stroke="var(--line)"/>
+          <text x="10" y="20" class="a">B · Alttan sallayarak at</text>
+          <circle cx="50" cy="52" r="9" fill="none" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M50 61 L50 105 M50 105 L38 140 M50 105 L62 140 M50 72 L30 90 M50 72 L72 96" stroke="var(--ink)" stroke-width="2" fill="none"/>
+          <path d="M78 104 Q120 120 160 60" fill="none" stroke="var(--brass)" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#dcArr)" style="color:var(--brass)"/>
+          <use href="#dcDuck" x="140" y="38" width="44" height="20"/>
+          <text x="96" y="148" class="m">5–15 m</text>
+        </g>
+        <g transform="translate(430,40)">
+          <rect width="190" height="160" rx="6" fill="none" stroke="var(--line)"/>
+          <text x="10" y="20" class="a">C · Ağırlık iner, misina açılır</text>
+          <rect x="1" y="62" width="188" height="97" fill="rgba(70,130,170,.22)"/>
+          <use href="#dcDuck" x="40" y="44" width="80" height="36"/>
+          <path d="M100 76 Q110 80 104 92 Q96 104 110 114 Q122 124 116 138" stroke="var(--ink)" fill="none" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <path d="M108 138 L124 138 L128 150 L104 150 Z" fill="var(--metal)"/>
+          <path d="M150 100 L150 140" stroke="var(--muted)" marker-end="url(#dcArr)" style="color:var(--muted)"/>
+        </g>
+      </svg>
+      <figcaption><b>A:</b> Misinayı mührenin gövdesine (baştan kuyruğa değil, belinin çevresine) sar, ağırlığı başının üstünden boyna geçir. <b>B:</b> Mühreyi gövdesinden tut, alttan sallayarak 5–15 m at; ağırlık mühreden ayrılır. Önce en uzaktaki mühreleri, sonra yakındakileri at. <b>C:</b> Ağırlık batarken misinayı gövdeden çözer, mühre dönüp başını rüzgara çevirir. Sığ suda (diz boyu) yürüyerek koymak daha düzgün dizilim verir.</figcaption>
+    </figure>
+
+    <figure class="dcfig">
+      <svg viewBox="0 0 640 190" role="img" aria-label="Palomar düğümü dört adım">
+        <text class="h" x="10" y="22">5 · Palomar düğümü (halkaya, fırdöndüye ve ağırlığa)</text>
+        <g transform="translate(10,36)" fill="none" stroke-width="2.2" stroke-linecap="round">
+          <rect width="148" height="146" rx="6" stroke="var(--line)" stroke-width="1"/>
+          <text x="8" y="18" class="a" stroke="none">1 · Katla, geçir</text>
+          <path d="M68 132 L68 62 Q68 34 74 34 Q80 34 80 62 L80 132" stroke="var(--ink)"/>
+          <circle cx="74" cy="56" r="12" stroke="var(--metal2)" stroke-width="4"/>
+          <path d="M74 34 L74 30" stroke="none"/>
+          <text x="96" y="40" class="m" stroke="none">katlı uç</text>
+          <text x="8" y="142" class="m" stroke="none">20 cm ikiye katla</text>
+        </g>
+        <g transform="translate(168,36)" fill="none" stroke-width="2.2" stroke-linecap="round">
+          <rect width="148" height="146" rx="6" stroke="var(--line)" stroke-width="1"/>
+          <text x="8" y="18" class="a" stroke="none">2 · Basit düğüm</text>
+          <circle cx="74" cy="40" r="11" stroke="var(--metal2)" stroke-width="4"/>
+          <path d="M70 50 L70 76 M78 50 L78 76" stroke="var(--ink)"/>
+          <ellipse cx="74" cy="82" rx="10" ry="6" stroke="var(--ink)"/>
+          <path d="M70 88 Q58 122 74 126 Q90 122 78 88" stroke="var(--accent)"/>
+          <path d="M66 86 L44 128 M82 86 L104 128" stroke="var(--ink)"/>
+          <text x="92" y="116" class="m" stroke="none">ilmik</text>
+          <text x="8" y="142" class="m" stroke="none">gevşek bırak</text>
+        </g>
+        <g transform="translate(326,36)" fill="none" stroke-width="2.2" stroke-linecap="round">
+          <rect width="148" height="146" rx="6" stroke="var(--line)" stroke-width="1"/>
+          <text x="8" y="18" class="a" stroke="none">3 · İlmiği aşır</text>
+          <circle cx="74" cy="50" r="11" stroke="var(--metal2)" stroke-width="4"/>
+          <path d="M70 60 L70 80 M78 60 L78 80" stroke="var(--ink)"/>
+          <ellipse cx="74" cy="86" rx="10" ry="6" stroke="var(--ink)"/>
+          <path d="M68 90 Q30 80 40 44 Q52 24 74 26 Q96 24 108 44 Q118 80 80 90" stroke="var(--accent)"/>
+          <path d="M66 90 L44 128 M82 90 L104 128" stroke="var(--ink)"/>
+          <path d="M112 40 L104 30" stroke="var(--accent)" stroke-width="1.4"/>
+          <text x="8" y="142" class="m" stroke="none">halkanın üstünden geçir</text>
+        </g>
+        <g transform="translate(484,36)" fill="none" stroke-width="2.2" stroke-linecap="round">
+          <rect width="148" height="146" rx="6" stroke="var(--line)" stroke-width="1"/>
+          <text x="8" y="18" class="a" stroke="none">4 · Islat, sık, kes</text>
+          <circle cx="74" cy="44" r="11" stroke="var(--metal2)" stroke-width="4"/>
+          <path d="M74 55 L74 132" stroke="var(--ink)"/>
+          <ellipse cx="74" cy="62" rx="6" ry="3" stroke="var(--ink)"/>
+          <ellipse cx="74" cy="69" rx="6" ry="3" stroke="var(--ink)"/>
+          <ellipse cx="74" cy="76" rx="6" ry="3" stroke="var(--ink)"/>
+          <path d="M79 79 L88 86" stroke="var(--ink)"/>
+          <text x="92" y="92" class="m" stroke="none">2–3 mm</text>
+          <text x="8" y="142" class="m" stroke="none">iki uçtan yavaşça çek</text>
+        </g>
+      </svg>
+      <figcaption>Misina kaygandır; basit düğüm çözülür. Palomar en sağlamıdır: <b>1)</b> Misinanın ucundan 20 cm'yi ikiye katla, katlı ucu halkadan geçir. <b>2)</b> İki kat misinayla gevşek bir basit düğüm at, ilmik aşağıda serbest kalsın. <b>3)</b> İlmiği halkanın (fırdöndü, ağırlık) tamamen üstünden aşırıp düğümün üstüne getir. <b>4)</b> Tükürükle ıslat (sürtünme ısısı misinayı zayıflatır), iki uçtan yavaşça sık, fazlayı 2–3 mm bırakarak kes. Uzun hatta kolları takmak için ana hatta <b>kelebek ilmik</b> at: hattı elinin çevresine üç tur sar, ortadaki turu en uca, sonra altından geçirip çek.</figcaption>
+    </figure>
+
+    <div class="cols">
+      <div class="panel">
+        <h3 style="margin-top:0">Elindekiler</h3>
+        <ul class="small">
+          <li><b>8 mühre:</b> Altında ön ve arka halka var mı bak. Sadece bir halka varsa öne yakın olanı kullan.</li>
+          <li><b>100 m misina:</b> Kalınlığı 0,50 mm ve üstüyse tek kat yeter. Daha inceyse eli keser, kolay dolaşır; ağırlık hattında iki kat kullan. Yeşil ya da kahverengi olması iyi, şeffaf da olur.</li>
+        </ul>
+        <h3>Alman gerekenler</h3>
+        <ul class="small">
+          <li><b>Ağırlık:</b> Tek tek bağlamada 8 adet, 120–200 g. Akıntıda 250–400 g. Kurşun yerine çelik/demir (büyük somun, delikli demir) tercih et; kurşun suya karışır. Uzun hatta 2 adet 1–2 kg çapa yeter.</li>
+          <li><b>Klipsli fırdöndü:</b> 8–10 adet, orta boy. Mühre dönerken misinanın burulmasını önler, mühreyi tek hareketle söküp takarsın.</li>
+          <li><b>Kancalı sopa:</b> 2–3 m teleskopik sopa ucunda kanca. Uzağa düşen mühreyi, misinayı çekmeden toplarsın.</li>
+          <li><b>Mühre çantası:</b> File (fileli) çanta; ıslak mühreler kurur, misina dolaşmaz.</li>
+          <li><b>Çizme/bel tulumu:</b> Sığ suda yürüyerek kurmak için. Belinin üstüne çıkan suya girme.</li>
+          <li><b>Kafa feneri:</b> Ördek şafakta gelir; mühreleri karanlıkta, gün ağarmadan 30–45 dk önce kurarsın.</li>
+          <li><b>Çakı/makas, yedek fırdöndü, birkaç yedek ağırlık.</b></li>
+          <li><b>İsteğe bağlı:</b> Ördek düdüğü, kamuflaj ağı, mühre altına numara/isim yazmak için kalıcı kalem.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Sahada sırayla</h3>
+        <ol class="steps">
+          <li><div><h3>Evde hazırla</h3>Misinaları hesaplayıcıdaki boyda kes. Her mühreye fırdöndüyü, fırdöndüye misinayı, misinanın öbür ucuna ağırlığı palomar düğümüyle bağla. Mühreye sarıp çantaya koy.</div></li>
+          <li><div><h3>Rüzgarı bul</h3>Atış asistanındaki otomatik rüzgar ya da kuru otu havaya atmak. Pusuyu rüzgar yandan ya da sırtından gelecek yere kur.</div></li>
+          <li><div><h3>Uzaktakileri koy</h3>U'nun en uzak kolu ve kapalı ucu (rüzgarın geldiği taraf). 30–35 m'yi geçme.</div></li>
+          <li><div><h3>Yakındakileri koy</h3>Yakın kolu 15 m civarına. Ortada 4–6 m boş iniş alanı bırak, tam pusunun önünde olsun.</div></li>
+          <li><div><h3>Kontrol et</h3>Hepsi aynı yöne bakıyor mu? İki mühre birbirine dolaşmış mı? Aralar 1,5–3 m mi? Gerçek ördekler sakin havada dağınık, rüzgarlı havada sık durur.</div></li>
+          <li><div><h3>Topla</h3>Mühreyi kancayla misinasından tut, misinayı gövdeye sararak çek, ağırlığı boyna as. Uzun hatta önce bir uç çapasını kaldır, hattı sararak mühreleri sırayla sök.</div></li>
+        </ol>
+      </div>
+    </div>
+    <p class="small">Mühreler şafaktan sonra ışıkta parlıyorsa üstlerini mat boya; parlayan mühre ördeği kaçırır. Kullanmadığın misinayı (yaklaşık 70–80 m kalır) yedek olarak sakla. Kopan misinayı suda bırakma; kuşlar dolanıp ölür.</p>
   </div>
 </section>
 
@@ -1685,6 +1949,36 @@ $("bUnit").addEventListener("change",renderMeasure);
 ["bV","bBC","bZero","bH","bUnit","bWind","bMax","bTemp","bAlt","bKill"].forEach(id=>$(id).addEventListener("change",()=>{renderBal();if(id==="bZero")renderPellets();renderAv();}));
 ["rSize","rMil"].forEach(id=>$(id).addEventListener("input",renderRange));
 renderCorr();renderBal();renderPellets();renderRange();renderWiz();renderVids();renderKat();renderGloss();renderAv();drawCompass();trueNote();renderMeasure();showZeroDone();
+
+/* ---------- Mühre misina hesaplayıcı ---------- */
+{
+  const g=id=>document.getElementById(id);
+  const f1=x=>(Math.round(x*10)/10).toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1});
+  const up=x=>Math.ceil(x*10)/10;
+  const calc=()=>{
+    const rig=g("dcRig").value,D=Math.max(0.2,+g("dcDepth").value||1.2),n=Math.max(1,Math.round(+g("dcCount").value||8)),gap=Math.max(1,+g("dcGap").value||2.5),L=+g("dcLine").value||100;
+    g("dcGap").closest("label").style.display=rig==="uzun"?"":"none";
+    let rows=[],total,head,notes=[];
+    if(rig==="tek"){
+      const per=up(Math.max(1,D*1.5+0.4));total=per*n;
+      head=`Her mühreye <b>${f1(per)} m</b> misina kes.`;
+      rows=[["Mühre başına misina",f1(per)+" m"],["Toplam misina",f1(total)+" m"],["Ağırlık (120–200 g)",n+" adet"],["Klipsli fırdöndü",n+" adet"]];
+      if(D>1.8)notes.push("Bu derinlikte tek tek bağlama hem çok misina harcar hem dolaşır; <b>uzun hat</b> daha iyi.");
+    }else{
+      const end=up(Math.max(2,D*2)),drop=up(D+0.8),main=up((n-1)*gap+2*end+0.6);total=main+n*drop;
+      head=`Ana hat <b>${f1(main)} m</b>, her kol <b>${f1(drop)} m</b>.`;
+      rows=[["Ana hat (çapadan çapaya)",f1(main)+" m"],["Kol boyu (×"+n+")",f1(drop)+" m"],["Çapa ile ilk mühre arası",f1(end)+" m"],["Toplam misina",f1(total)+" m"],["Uç çapası (1–2 kg)","2 adet"],["Klipsli fırdöndü",n+" adet"]];
+      if(D<0.7)notes.push("Bu kadar sığ suda <b>tek tek bağlama</b> daha pratik.");
+    }
+    const left=L-total;
+    rows.push(["Kalan misina",f1(left)+" m"]);
+    if(left<0)notes.push(`<b style="color:var(--warn)">Misina yetmiyor: ${f1(-left)} m eksik.</b>`);
+    if(D>1.0)notes.push("Bel hizasını geçen derinlik: yürüyerek kurma, kenardan at ya da bot kullan.");
+    g("dcOut").innerHTML=`<h3 style="margin-top:0">Sonuç</h3><p style="margin:0">${head}</p><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>${notes.map(t=>`<p class="small" style="margin:8px 0 0">${t}</p>`).join("")}<p class="small" style="margin:8px 0 0">Ölçülere düğüm payı (≈40 cm) dahil.</p>`;
+  };
+  ["dcRig","dcDepth","dcCount","dcGap","dcLine"].forEach(id=>{g(id).addEventListener("input",calc);g(id).addEventListener("change",calc);});
+  calc();
+}
 
 /* ---------- Sekmeler: sadece seçilen bölüm görünür ---------- */
 {
